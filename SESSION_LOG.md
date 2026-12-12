@@ -3263,3 +3263,7 @@ The Python reference's testing chapter, read while the forge was down: never fix
 ## 2026-12-12 — Fork 377 ruled: deep modules first
 
 He ruled by button, on the evidence of four voices: **deep first, split when two reasons to change actually appear** (Composer, 2026-12-12, untraced). Written on `method/code-architecture.md`; two forks are now ruled (an interface only when something varies; deep modules first) and two stay proposals (refactoring inside the loop; how strict test-first). Card `#377` closed.
+
+## 2026-12-12 — Fork 375 ruled: refactoring inside the loop
+
+He ruled by button: **inside the loop, small and separate** (Composer, 2026-12-12, untraced): tidy what the last test touched; change code or tests, not both; commit before; larger restructuring waits for review. Four of five voices put it inside; the fifth, Pocock's `tdd`, keeps it for review. **A correction:** I had said three voices; it is four, and one outside. Written on `method/code-architecture.md`; three forks ruled, one proposal remains (how strict is test-first, `#376`). Card `#375` closed.

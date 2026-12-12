@@ -1,7 +1,7 @@
 ---
 type: Method
 title: "Code architecture for the coding chairs — what the visitors on TDD, SOLID, layers and module design agree on, where they disagree, and who to call (Software Engineer, Software Architect, QA Engineer, Reliability Engineer)"
-description: "The Composer's ask to strengthen the coding family on software architecture: four rules the read visitors share, the four forks where they contradict each other, each with a default, two ruled by the Composer (an interface only when something varies; deep modules first) and two proposed, an address list of visitors to call for test-driven development, module design and layered architecture with their pinned commits and what was read, behaviour-driven development left open because only community listings were found, and the statement that an instance cannot certify its own ability, with a test on a real script of this library that would measure it"
+description: "The Composer's ask to strengthen the coding family on software architecture: four rules the read visitors share, the four forks where they contradict each other, each with a default, three ruled by the Composer (an interface only when something varies; deep modules first; refactoring inside the loop, small and separate) and one proposed, an address list of visitors to call for test-driven development, module design and layered architecture with their pinned commits and what was read, behaviour-driven development left open because only community listings were found, and the statement that an instance cannot certify its own ability, with a test on a real script of this library that would measure it"
 status: draft
 serves: [Software Engineer, Software Architect, QA Engineer, Reliability Engineer]
 card: none
@@ -36,7 +36,7 @@ Written 2026-12-10 on the Composer's order: *study software architecture to enha
 
 | Fork | One side | The other side | Default: proposed, unless marked **ruled** |
 |---|---|---|---|
-| **Is refactoring inside the loop?** | *Red, green, refactor* (the `superpowers` and `solid` skills) | **No**: red then green only; refactoring belongs to review (Pocock's `tdd`) | Inside, but small: tidy what the last test touched, leave restructuring to review |
+| **Is refactoring inside the loop?** | *Red, green, refactor* (the `superpowers` and `solid` skills) | **No**: red then green only; refactoring belongs to review (Pocock's `tdd`) | **Ruled: inside, small and separate** (Composer, 2026-12-12, untraced). Tidy what the last test touched. Change code or tests, not both. Commit before. Larger restructuring waits for review |
 | **When to add an interface** | **Every layer boundary** is crossed through an abstract one (`architecture-patterns`) | **Only when something varies**: *one adapter means a hypothetical seam, two a real one* (`codebase-design`) | **Ruled: only when something varies** (Composer, 2026-12-10, untraced). A test double counts as a second adapter only if the real one is slow or external |
 | **How strict is test-first** | Code written before its test is **deleted** (`superpowers`) | **Agree the seams with the person first**, then test only there (Pocock) | Agree the seams first; delete nothing without asking |
 | **Small or deep modules** | Every class **one reason to change** (`solid`) | **Deep modules**: much behaviour behind a small interface; apply the *deletion test* to anything thin (`codebase-design`) | **Ruled: deep first; split when two reasons to change actually appear** (Composer, 2026-12-12, untraced) |
@@ -142,4 +142,4 @@ Four more books arrived. Their notes sit on the pages they inform, so they are n
 
 ## What this page does not do
 
-It rules nothing itself: **two forks are ruled by the Composer and the other two are proposals** until he chooses. It adds no row to `chairs/skill-directory.md` and gives no tier, which are his. It does not say any repository is correct.
+It rules nothing itself: **three forks are ruled by the Composer and one is a proposal** until he chooses. It adds no row to `chairs/skill-directory.md` and gives no tier, which are his. It does not say any repository is correct.
