@@ -42,6 +42,9 @@ When complexity exceeds a single specialist's weight, the Agile Facilitator conv
 - The Composer has asked a question that touches architecture, design, AND copy simultaneously
 - The Agile Auditor detects a pattern that requires ensemble response
 
+### A quorum on a taste question
+Before the work, each voice gives constraints only: sizes, cases, readings to avoid. No voice evaluates a candidate as good or bad, warmer or colder. The Composer judges. The reason is the principle *Taste is a measurement boundary* in `principles/core-principles.md` (ruled 2026-12-12, card #213, untraced).
+
 ### Quorum composition rules
 1. Start with the minimum ensemble that covers the request's domains
 2. Add specialists only when their domain is genuinely present — not for completeness. **Design the quorum by subject:** read the subject's *dimensions* and **justify each seat** by a dimension actually present (the Agile Facilitator's quorum-design lens — partial UX/strategy literacy for *routing*, not authority; it picks who plays, never what they decide)
