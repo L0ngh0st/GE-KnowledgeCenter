@@ -463,3 +463,5 @@ A roadmap is not just a checklist to answer when asked — leaving the Composer 
 2. **What's newly possible** — a light-touch check for anything that changed the picture since the file was last touched (a new capability, a landed dependency, a relevant framework update) — not a full State-of-the-Art Watch (note 13's own cadence) unless the gap looks real; naming "nothing new since the last check" is a valid, honest answer, not a skipped step.
 
 Offer it as an **option**, per invariant 1 — a suggestion to pick up or defer, never an assumed next task. Distinct from the `SessionStart` digest (ADR-159, cross-session, fires once at session boundary): this fires **every roadmap-touching turn**, mid-session, because momentum decays the same way any other unenforced habit does.
+
+Re-audit: not applicable — the outside sources are named references for ideas, not claims about a product's current state.
