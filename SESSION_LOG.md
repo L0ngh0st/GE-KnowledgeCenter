@@ -3267,3 +3267,7 @@ He ruled by button, on the evidence of four voices: **deep first, split when two
 ## 2026-12-12 — Fork 375 ruled: refactoring inside the loop
 
 He ruled by button: **inside the loop, small and separate** (Composer, 2026-12-12, untraced): tidy what the last test touched; change code or tests, not both; commit before; larger restructuring waits for review. Four of five voices put it inside; the fifth, Pocock's `tdd`, keeps it for review. **A correction:** I had said three voices; it is four, and one outside. Written on `method/code-architecture.md`; three forks ruled, one proposal remains (how strict is test-first, `#376`). Card `#375` closed.
+
+## 2026-12-12 — Fork 376 ruled: seams first, delete nothing unasked
+
+He ruled by button: agree the seams under test with him, then test first at those seams; code written ahead of its test is flagged, never silently deleted (Composer, 2026-12-12, untraced). Written on `method/code-architecture.md`. **All four forks are now ruled.** Card `#376` closed. The visitor method's second code visit (`GE-Workshop#476`) will be judged against these rulings too.
