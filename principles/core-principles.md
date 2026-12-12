@@ -531,3 +531,5 @@ tried in both directions before a subject is called exhausted.
 **The stakes.** Failed: an untested scale-fit assertion doesn't cost one wrong answer — it compounds silently, because nothing marks it unverified, and it gets built on before anyone re-checks. Succeeded: a tested boundary becomes a *permanent* map, durable in a way a correct-but-untested guess never would have been, even if the guess had happened to be right.
 
 Sources: [Self-similarity](https://en.wikipedia.org/wiki/Self-similarity) · [Atomic Design](https://atomicdesign.bradfrost.com/chapter-2/) · [What is Lean UX?](https://www.oreilly.com/radar/what-is-lean-ux/) · [UXDX Method](https://uxdx.com/method/).
+
+Re-audit: not applicable — the outside sources are named references for ideas (testing theory, design method), not claims about a product's current state.
