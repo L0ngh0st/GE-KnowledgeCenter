@@ -3287,3 +3287,9 @@ The Workshop ran it and posted the result. He preferred the visitor; the visitor
 ## 2026-12-12 — The lead bar amended: evidence and a blind reviewer judge, in every chair
 
 Read on GE-KnowledgeCenter#303 (Composer, 2026-12-12, ADR-414). The Workshop recorded it there with his words. Evidence plus a blind independent strong reviewer judge visits toward the lead bar, in every chair. His own answer is a clarity note and is not counted. Re-judged: #455 a win, #476 a loss; `codebase-design` and `tdd` are out of the running. Re-judging #428, #449 and #451 is open. Written on `method/when-to-call-a-visitor.md` and `chairs/skill-directory.md`.
+
+## 2026-12-12 — End Day GE: the day's checkpoint
+
+**Ruled today (all untraced until the Workshop writes them):** the four code-architecture forks (deep first; refactoring inside the loop, small and separate; seams first, delete nothing unasked; interface only when something varies, from 2026-12-10); the red line for test time (#395); taste as a measurement boundary with the quorum rule (#213); warnings stay warnings in `check_okf.mjs` (#364). **Recorded from the Workshop on #303:** the lead bar is judged by evidence and a blind strong reviewer in every chair, and his answer is a clarity note. All five scored visits were re-judged under it. No visitor is a candidate: `postmortem-writing` out (less accurate), `codebase-design` and `tdd` out (one win, one loss), `triage-issue` and `ux-copy` at 0 of 1. **Learned:** on `ux-copy` the strong reviewer and the fact read disagreed on a fact, so neither is the last word alone.
+
+**Filed:** #409 (five gaps in `check_forecasts.mjs`), #411, #412 and #413 (trace three rulings at the Workshop), #414 (visitor page counts, and the re-judge to write in). **Closed:** #347, #375, #376, #377, #395, #213. **Not done:** the visitor page still counts nine visits and carries the older judging; #414 holds it. The Library's OpenProject access waits on `jkosvr-tower#117`.
