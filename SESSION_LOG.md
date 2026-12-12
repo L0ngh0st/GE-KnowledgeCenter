@@ -3279,3 +3279,7 @@ He ruled by button: every repository with tests states in its agent file the tim
 ## 2026-12-12 — Taste as a measurement boundary ruled (#213)
 
 He ruled by button: the principle is adopted and the split reaches the quorum protocol (Composer, 2026-12-12, untraced). A taste quorum gives constraints before the work and never evaluates. Written as a section on `principles/core-principles.md` and a short subsection on `protocols/orchestra-protocols.md`. Card #213 closed; the Workshop is asked to trace it.
+
+## 2026-12-12 — The second code visit read (GE-Workshop#476)
+
+The Workshop ran it and posted the result. He preferred the visitor; the visitor was less accurate (two false claims, a first test that passes on the unchanged script). By his bar of 2026-12-10, `codebase-design` and `tdd` stand at one of three and can no longer qualify unless he rules otherwise. Recorded on `method/when-to-call-a-visitor.md` and `chairs/skill-directory.md`; tier and verdict unchanged. Five gaps in `check_forecasts.mjs` that neither proposal named are carded.
