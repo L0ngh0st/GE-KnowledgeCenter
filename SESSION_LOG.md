@@ -3271,3 +3271,7 @@ He ruled by button: **inside the loop, small and separate** (Composer, 2026-12-1
 ## 2026-12-12 — Fork 376 ruled: seams first, delete nothing unasked
 
 He ruled by button: agree the seams under test with him, then test first at those seams; code written ahead of its test is flagged, never silently deleted (Composer, 2026-12-12, untraced). Written on `method/code-architecture.md`. **All four forks are now ruled.** Card `#376` closed. The visitor method's second code visit (`GE-Workshop#476`) will be judged against these rulings too.
+
+## 2026-12-12 — Red line for test time ruled (#395)
+
+He ruled by button: every repository with tests states in its agent file the time a test run must stay under; past it, the next change is to the architecture, not another test. The number is the owner's and is set while the run is still fast; no gate, no number set by the library (Composer, 2026-12-12, untraced). Written on `method/code-architecture.md`; the Workshop is asked to trace it. Card #395 closed.
