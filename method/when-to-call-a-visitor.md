@@ -95,8 +95,16 @@ before the task. A visit run without it measures the package and not the visitor
 - **The visitor was less accurate.** Its first failing test passes on the unchanged script. Its sentence, "planned the migration for…", does not match `planned\s+for`. The family's test failed for its stated reason.
 - **The fact read:** four mismatches and two false claims for the visitor, four mismatches and no false claim for the family.
 - **The skill condition was met only on the third run.** `codebase-design` was skipped twice, and both runs are void and kept. Both packages then carried the same line: read every file in `visitors/` before answering.
-- **By his bar, `codebase-design` and `tdd` stand at one visit of three and cannot qualify,** unless he rules otherwise. The bar says never less accurate in all three.
+- **By his bar, `codebase-design` and `tdd` cannot qualify.** The bar says never less accurate in all three. The amendment below counts them at one win and one loss.
 - **His preference and the fact read have split on three visits.** The fact read and the test run caught this one, not the preference.
+
+**Who judges a visit toward the lead bar, amended the same evening** (Composer, 2026-12-12, GE-KnowledgeCenter#303, ADR-414). The Workshop recorded it on the card with his words. His reason: he cannot judge the technical side, and he chose by the structure of the solution.
+
+- **Evidence and a blind, independent strong reviewer judge every visit, in every chair.** There is no exception for visual work. It replaced a first amendment that covered technical fields only.
+- **"Preferred" is the reviewer's blind answer to the design question.** The test run and the independent fact read still judge accuracy.
+- **His own answer becomes a clarity note.** It is recorded and not counted toward the bar. The clause that he scores his own domains is superseded for the lead bar only.
+- **Re-judged under it:** `GE-Workshop#455` is a win, because the reviewer agreed with him. `GE-Workshop#476` is a loss, because the reviewer preferred the family's proposal. `codebase-design` and `tdd` stand at one win and one loss, so they are out of the running.
+- **Open:** the earlier visits (`GE-Workshop#428`, `#449`, `#451`) were judged by his preference. Re-judging them is open and is not done here.
 
 **The four points of the direction are ruled** (ADR-414). No visitor meets the bar today. **Nothing on this page or in the directory makes any visitor a lead today.** A verdict of *worth jamming with* and a tier are not a lead.
 

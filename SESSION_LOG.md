@@ -3283,3 +3283,7 @@ He ruled by button: the principle is adopted and the split reaches the quorum pr
 ## 2026-12-12 — The second code visit read (GE-Workshop#476)
 
 The Workshop ran it and posted the result. He preferred the visitor; the visitor was less accurate (two false claims, a first test that passes on the unchanged script). By his bar of 2026-12-10, `codebase-design` and `tdd` stand at one of three and can no longer qualify unless he rules otherwise. Recorded on `method/when-to-call-a-visitor.md` and `chairs/skill-directory.md`; tier and verdict unchanged. Five gaps in `check_forecasts.mjs` that neither proposal named are carded.
+
+## 2026-12-12 — The lead bar amended: evidence and a blind reviewer judge, in every chair
+
+Read on GE-KnowledgeCenter#303 (Composer, 2026-12-12, ADR-414). The Workshop recorded it there with his words. Evidence plus a blind independent strong reviewer judge visits toward the lead bar, in every chair. His own answer is a clarity note and is not counted. Re-judged: #455 a win, #476 a loss; `codebase-design` and `tdd` are out of the running. Re-judging #428, #449 and #451 is open. Written on `method/when-to-call-a-visitor.md` and `chairs/skill-directory.md`.
