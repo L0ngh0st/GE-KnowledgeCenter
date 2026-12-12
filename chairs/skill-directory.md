@@ -101,6 +101,8 @@ rating of the skill.
 
 His bar for a **candidate** lead (Composer, 2026-12-10, GE-KnowledgeCenter#303): three scored visits in the chair's field on three different real tasks, preferred in two, never less accurate than the family in all three; only his ruling promotes. **Each visited row holds one real task so far, so none is near enough to be a candidate**; `user-interview-synthesis` ran twice on one task, which counts once. The full rule is `method/when-to-call-a-visitor.md`.
 
+**Updated 2026-12-12 (`GE-Workshop#476`).** The second code visit, on `check_forecasts.mjs`: `codebase-design` and `tdd` were preferred and less accurate (two false claims against none). They stand at one visit of three. By his bar they can no longer qualify, unless he rules otherwise. Their tier and verdict, *Critical* and *worth jamming with*, are unchanged: both are his rulings.
+
 ## How a row changes
 
 **Only a scored visit changes a jam result**, and a result comes with the visit's pinned record: the task file, the Library
