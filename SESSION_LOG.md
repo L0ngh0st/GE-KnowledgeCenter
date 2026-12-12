@@ -3275,3 +3275,7 @@ He ruled by button: agree the seams under test with him, then test first at thos
 ## 2026-12-12 — Red line for test time ruled (#395)
 
 He ruled by button: every repository with tests states in its agent file the time a test run must stay under; past it, the next change is to the architecture, not another test. The number is the owner's and is set while the run is still fast; no gate, no number set by the library (Composer, 2026-12-12, untraced). Written on `method/code-architecture.md`; the Workshop is asked to trace it. Card #395 closed.
+
+## 2026-12-12 — Taste as a measurement boundary ruled (#213)
+
+He ruled by button: the principle is adopted and the split reaches the quorum protocol (Composer, 2026-12-12, untraced). A taste quorum gives constraints before the work and never evaluates. Written as a section on `principles/core-principles.md` and a short subsection on `protocols/orchestra-protocols.md`. Card #213 closed; the Workshop is asked to trace it.
