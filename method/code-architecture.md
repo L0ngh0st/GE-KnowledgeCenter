@@ -121,6 +121,15 @@ The Composer gave this book on 2026-12-11 (Harry Percival, O'Reilly, 2025). The 
 
 **On the forks.** Refactoring is inside the loop here too (p. 62), the side `tdd` rejects. Two of the four voices put it inside, and two do not say. So the first fork stays a proposal. The book's *small design when necessary* agrees with the ruled fork: an interface only when something varies. It also admits that boundary interfaces cost something. It adds one thing the library had not stated: choose the red line while the tests are still fast.
 
+## Ruled: a red line for test time
+
+**Ruled by the Composer, 2026-12-12, untraced: every repository that has tests states, in its agent file, the time a test run must stay under.** Past that time, the next change is to the architecture, not another test.
+
+- **The number is the repository owner's.** It is chosen while the run is still fast, because the pain arrives gradually and a line drawn late is drawn under pressure.
+- **The book's example is ten seconds for a local run** (pp. 635–636). It is an example, not a default. The library sets no number for any repository.
+- **It adds no gate.** The agent file carries the line, and a reader or a visitor can check the run against it by hand.
+- **The Workshop records the ruling.** A decision is traced there, not here.
+
 ## Also given on 2026-12-12
 
 Four more books arrived. Their notes sit on the pages they inform, so they are not repeated here.
