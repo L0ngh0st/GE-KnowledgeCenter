@@ -70,14 +70,14 @@ in after the Composer has scored it.
 serve two chairs. **Twenty-two rows: nine visited, thirteen unvisited.** The tiers say how much the Composer wants a chair to know a skill, not
 how well it works.
 
-## Nine visits, read together
+## Ten visits, read together
 
 **The record is `GE-Workshop#397`**, where each visit is pinned: the task, the Library commit, the skill's files by hash, both
 transcripts and the cost of each run. Each visit ran the family's agent, boxed and on the same small model, once alone and
 once with the skill's files bound read-only into its box, and he scored the two drafts blind, without knowing which held
 the skill.
 
-**Five visitors won and four lost.** The rule the Workshop records, in his words of 2026-11-30 (`GE-Workshop#397`, comment 8219):
+**On the nine first visits, five visitors won and four lost, scored by him.** The tenth, a second visit to one row, is in the table on `method/when-to-call-a-visitor.md`. The rule the Workshop records, in his words of 2026-11-30 (`GE-Workshop#397`, comment 8219):
 **a family gains from a visitor where it has no clear, established method to act on the work or to expose its results.** The
 column *Family had its own method* is the Workshop's reading of each visit against that rule, and the Library carries it and does
 not own it. Seven predictions were written before their runs; three held, one, on `user-interview-synthesis`, failed on the first run and held on the rerun, two, on `ux-copy` and on the code-architecture pair, held on structure or design and **failed on accuracy**, and one, on `triage-issue`, **failed on both halves**.
@@ -90,12 +90,12 @@ an explanatory mode loses to a family that does not, even when its method is bet
 
 **A standing ruling reads every row** (Composer, 2026-12-03, GE-KnowledgeCenter#303): a visitor is called for **method and presentation**, where the family has neither, and **its accuracy is never taken on trust**; every visit keeps an independent fact read beside his score. *Preferred* on a row therefore means preferred on how the result is built and shown, never that it is right. **The sixth visit is the case:** the preferred draft of `postmortem-writing` was the less accurate one. **The seventh is the other direction:** the preferred `ux-copy` draft was the more accurate, and both drafts still dropped the only working route, which only the fact read caught.
 
-**What the nine cannot say.** One run each, one scorer, one task per skill, and every agent is the same model family, so agreement between drafts is not corroboration. **Nine is a pattern and not a rate**, and a *visited* row is a finding about one task, not a
+**What the ten cannot say.** One run each, one scorer, one task per skill, and every agent is the same model family, so agreement between drafts is not corroboration. **Ten is a pattern and not a rate**, and a *visited* row is a finding about one task, not a
 rating of the skill.
 
 ## Form, and what a visit can measure
 
-**All nine visits were of instructions-only skills**, which the listing of 2026-12-03 and the folder read on 2026-12-08 confirm: none of the nine visited has a `scripts/` directory. **Eleven of the twenty-two rows are of that form, six bundle scripts and five are tool-backed plugins**, so for eleven rows a visit would measure only their words. A result on a row therefore says how the instructions read to a model, never what the skill's code does, and **a skill whose value is its code (`a11y-audit`, `webapp-testing`) cannot be judged by the read-only box at all.** Visiting those needs a box that can run code, which is a decision of the Workshop and the tower (`GE-Workshop#440` names one case).
+**All ten visits were of instructions-only skills**, which the listing of 2026-12-03 and the folder read on 2026-12-08 confirm: none of the nine visited has a `scripts/` directory. **Eleven of the twenty-two rows are of that form, six bundle scripts and five are tool-backed plugins**, so for eleven rows a visit would measure only their words. A result on a row therefore says how the instructions read to a model, never what the skill's code does, and **a skill whose value is its code (`a11y-audit`, `webapp-testing`) cannot be judged by the read-only box at all.** Visiting those needs a box that can run code, which is a decision of the Workshop and the tower (`GE-Workshop#440` names one case).
 
 ## Toward a chair's lead
 
