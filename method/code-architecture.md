@@ -123,12 +123,12 @@ The Composer gave this book on 2026-12-11 (Harry Percival, O'Reilly, 2025). The 
 
 ## Ruled: a red line for test time
 
-**Ruled by the Composer, 2026-12-12, untraced: every repository that has tests states, in its agent file, the time a test run must stay under.** Past that time, the next change is to the architecture, not another test.
+**Ruled by the Composer, 2026-12-12, traced as ADR-415 (GE-Workshop#482): every repository that has tests states, in its agent file, the time a test run must stay under.** Past that time, the next change is to the architecture, not another test.
 
 - **The number is the repository owner's.** It is chosen while the run is still fast, because the pain arrives gradually and a line drawn late is drawn under pressure.
 - **The book's example is ten seconds for a local run** (pp. 635–636). It is an example, not a default. The library sets no number for any repository.
 - **It adds no gate.** The agent file carries the line, and a reader or a visitor can check the run against it by hand.
-- **The Workshop records the ruling.** A decision is traced there, not here.
+- **The Workshop recorded the ruling** as ADR-415. It set its own number, 30 seconds, in its Stack Key beside the gates. That number is the Workshop's, not a default for other repositories.
 
 ## Also given on 2026-12-12
 
