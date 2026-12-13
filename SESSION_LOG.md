@@ -3317,3 +3317,7 @@ At his word (partial, now), `tools/openproject.md` was written from the 18.0 doc
 ## 2026-12-13 — Each directory row shows its lead-bar standing (#425)
 
 A new column on `chairs/skill-directory.md`: the standing of each of the 22 rows against his lead bar, under the every-chair rule (Composer, 2026-12-12, GE-KnowledgeCenter#303, ADR-414). Read from the Workshop's re-judging on #303, not re-derived. Four visited rows carry a standing (`postmortem-writing` out, `codebase-design` and `tdd` out, `triage-issue` and `ux-copy` 0 of 1). Five rows visited before the rule are marked not re-judged. Thirteen unvisited rows read 0 of 3.
+
+## 2026-12-13 — End Day GE gains a planning-tool step (#427)
+
+On his ruling of 2026-12-13 (GE-Workshop ADR-417), recorded on #427 by the Workshop and checked against his Key, `protocols/triggers.md` now lists the step that brings the planning tool in line with the day: only what the day touched, status applied and structure proposed, under the instance's own account, skipped and said when there is none. It sits after the issues are filed and before the no-loss check, so the later steps are renumbered. The page still lacks the Key's ranking step; that is not part of this change.
