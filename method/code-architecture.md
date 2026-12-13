@@ -15,11 +15,15 @@ sources:
     title: "The architecture-patterns skill, read in full on 2026-12-10"
   - resource: https://github.com/ramziddin/solid-skills
     title: "The solid skill, opening sections read on 2026-12-10"
+  - resource: https://cucumber.io/docs/bdd/
+    title: "Cucumber's own pages on BDD, example mapping, Gherkin and the myths, read in full on 2026-12-13"
 ---
 
 # Code architecture for the coding chairs
 
-Audited 2026-12-10 by User Researcher against https://github.com/mattpocock/skills (**partial**: six skill files read, four of them in full and two only in their opening sections; reference files beside them not read; nothing installed or run; no book or primary author's text was read, so what is said of TDD, SOLID or Clean Architecture is **what these skills say of them**).
+Audited 2026-12-10 by User Researcher against https://github.com/mattpocock/skills (**partial**; the Cucumber pages were read in full on 2026-12-13: six skill files read, four of them in full and two only in their opening sections; reference files beside them not read; nothing installed or run; no book or primary author's text was read, so what is said of TDD, SOLID or Clean Architecture is **what these skills say of them**).
+
+Audited 2026-12-13 by User Researcher against https://cucumber.io/docs/bdd/ (four pages of the project read in full, for the BDD section only; no book; nothing installed or run).
 
 Re-audit: 30 days — default, not measured (one repository changed this folder six days before the reading)
 
@@ -57,7 +61,7 @@ All are **instructions only** (no `scripts/` folder in the folders listed), so t
 
 Also listed, not read: `addyosmani/agent-skills` (`test-driven-development`, `api-and-interface-design`; MIT, 123,882 stars). **Stars measure attention, not correctness.**
 
-**Behaviour-driven development is not covered.** One search found only community listings and no skill from the Cucumber project; one listing's own review reports missing reference files. Nothing was read, so this page says nothing about how to do it.
+**Behaviour-driven development** is covered from the Cucumber project's own pages, in the section further down (read 2026-12-13).
 
 ## Whether GE can do this without a visitor
 
@@ -148,6 +152,31 @@ Four more books arrived. Their notes sit on the pages they inform, so they are n
 - **Test-driven development decides what a unit should do before how.** The book also names behaviour-driven development as a later step in that line. It does not teach it there.
 
 **For this library.** The card for the gate script's defects asks for exactly this order: each defect reproduced by a failing test, then fixed.
+
+## Behaviour-driven development, read from its own source (2026-12-13)
+
+Card #378. Four pages of the Cucumber project were read in full: the BDD overview, example mapping, the Gherkin reference and the myths page. This is what they say, in the library's words. It is the project's own account, not a view on whether it is right.
+
+**Three practices, in this order.**
+
+- **Discovery.** People talk through concrete examples to agree what is expected. The page says to start here if BDD is new.
+- **Formulation.** The agreed examples are written down so that both people and a program can read them. The language is Gherkin.
+- **Automation.** Each example is connected to the system as a test. It fails first, because the behaviour is not built yet. Then the code is written to pass it.
+
+**The order is the point.** The myths page names four mistakes. Doing the practices in any order is one. Automating scenarios after the code exists is another: the page calls that reasonable test automation, and says it is not BDD. Using the tool is a third. Having no real conversation is the fourth. Its ranking is that talking matters more than writing down, which matters more than automating.
+
+**Example mapping** is a short conversation held before a story is built. A story goes on a yellow card. Each rule goes on a blue card under it. Each example goes on a green card under its rule. A question nobody can answer goes on a red card and the group moves on. The group stops when the scope is clear or time runs out. The page names no time limit and no list of attendees.
+
+**Given, When, Then.** Given sets the starting context. When is an event or action. Then is the expected result. The reference recommends three to five steps per example. It asks for examples with no assumption about technology or screens, and puts the implementation detail in the step definitions. It says to keep a shared Background short and to keep scenarios few.
+
+**What this means for the coding family.** These are readings, not rulings.
+
+- **The first practice needs people.** An agent can write a scenario. The page says that without a real conversation first, it is not BDD. So an agent that writes scenarios alone is formulating without discovering.
+- **Red cards fit the library's habit of asking one thing.** An open question is recorded, not guessed at.
+- **It is a close cousin of the first-test habit above.** Automation is test-first at the level of a behaviour the team agreed on. The fork on seams, ruled on 2026-12-12, already says to agree the seams with the Composer first.
+- **The Gherkin keywords are a form a script can check.** A scenario with no Then is a rule a check could run. So is one with over five steps. None is built or proposed here.
+
+**Not read.** The pages do not say who attends a mapping session or how long it lasts. The BDD overview does not say what Given, When and Then are for. A book on BDD was not read. Nothing was installed or run.
 
 ## What this page does not do
 

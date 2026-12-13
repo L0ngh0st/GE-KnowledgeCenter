@@ -3301,3 +3301,7 @@ The Workshop verified the ruling on this page and on #395 and recorded it as ADR
 ## 2026-12-13 — The predicted-visit count made one number (#419)
 
 The visitor page counted six predicted visits among the first nine and the directory counted seven, with three that held. Rebuilt from the visitor page's own table, which names each visit's prediction and result: two held, one failed then held on the rerun, two held on design and failed on accuracy, one failed on both. That is six. The tenth visit was predicted too and held on design and failed on accuracy, so seven in all. Both pages now say so. The count rests on the table, not on a fresh read of every card on `GE-Workshop#397`.
+
+## 2026-12-13 — BDD read from its own source (#378)
+
+Four Cucumber pages read in full (BDD overview, example mapping, Gherkin reference, myths). `method/code-architecture.md` gains a dated section: three practices in a fixed order, the four named mistakes, example mapping's four cards, the Gherkin keywords and what the readings mean for the coding family. It also says what was not read: attendees and time box for mapping, and any book. Nothing adopted, nothing installed. The old line saying BDD was not covered now points to the section.
