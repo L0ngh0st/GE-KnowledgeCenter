@@ -3313,3 +3313,7 @@ The review shape was run on real work: the check of `method/tracing-a-ruling.md`
 ## 2026-12-13 — The OpenProject tool page, from the documentation (#422)
 
 At his word (partial, now), `tools/openproject.md` was written from the 18.0 documentation read through a read-only reader. It holds types, parent and child, versions, the four authentication routes, roles, and the pull-request integrations (GitHub and GitLab; none for Gitea or Forgejo on the pages read). **Nothing was called.** The page lists what a live reading must close: the create and update statuses, the `lockVersion` conflict, whether a write reads back, the installed types and rate limits. No instance detail of any estate is on it. The Workshop owns the epics and was told.
+
+## 2026-12-13 — Each directory row shows its lead-bar standing (#425)
+
+A new column on `chairs/skill-directory.md`: the standing of each of the 22 rows against his lead bar, under the every-chair rule (Composer, 2026-12-12, GE-KnowledgeCenter#303, ADR-414). Read from the Workshop's re-judging on #303, not re-derived. Four visited rows carry a standing (`postmortem-writing` out, `codebase-design` and `tdd` out, `triage-issue` and `ux-copy` 0 of 1). Five rows visited before the rule are marked not re-judged. Thirteen unvisited rows read 0 of 3.
