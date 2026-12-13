@@ -3297,3 +3297,7 @@ Read on GE-KnowledgeCenter#303 (Composer, 2026-12-12, ADR-414). The Workshop rec
 ## 2026-12-13 — The red line is traced as ADR-415
 
 The Workshop verified the ruling on this page and on #395 and recorded it as ADR-415 (GE-Workshop#482), with its own number of 30 seconds. `method/code-architecture.md` now cites the address instead of `untraced`. Card #411 closed.
+
+## 2026-12-13 — The predicted-visit count made one number (#419)
+
+The visitor page counted six predicted visits among the first nine and the directory counted seven, with three that held. Rebuilt from the visitor page's own table, which names each visit's prediction and result: two held, one failed then held on the rerun, two held on design and failed on accuracy, one failed on both. That is six. The tenth visit was predicted too and held on design and failed on accuracy, so seven in all. Both pages now say so. The count rests on the table, not on a fresh read of every card on `GE-Workshop#397`.
