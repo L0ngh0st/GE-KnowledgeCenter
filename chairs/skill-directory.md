@@ -80,7 +80,7 @@ the skill.
 **On the nine first visits, five visitors won and four lost, scored by him.** The tenth, a second visit to one row, is in the table on `method/when-to-call-a-visitor.md`. The rule the Workshop records, in his words of 2026-11-30 (`GE-Workshop#397`, comment 8219):
 **a family gains from a visitor where it has no clear, established method to act on the work or to expose its results.** The
 column *Family had its own method* is the Workshop's reading of each visit against that rule, and the Library carries it and does
-not own it. Seven predictions were written before their runs; three held, one, on `user-interview-synthesis`, failed on the first run and held on the rerun, two, on `ux-copy` and on the code-architecture pair, held on structure or design and **failed on accuracy**, and one, on `triage-issue`, **failed on both halves**.
+not own it. Seven predictions were written before their runs, counting the tenth visit. Two held. One, on `user-interview-synthesis`, failed on the first run and held on the rerun. Three held on structure or design and **failed on accuracy**: `ux-copy` and the code-architecture pair, twice. One, on `triage-issue`, **failed on both halves**.
 
 **Why the first run of that visitor failed, in his words (2026-11-30):** the drafters were handed what he said and *not the existing
 world*, so they wrote from a blank world. **The packaging rule that follows binds every visit: the existing world goes first**,
