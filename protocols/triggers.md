@@ -151,7 +151,7 @@ Any numbered list or table you present (a `#` column suffices) is a *Program sel
 **Mechanism (honest):** the model runs the orchestra and cannot switch itself. So Fortissimo either (a) asks the Composer to switch the session with `/model`, or (b) spawns a subagent on the strong model for the scoped task and returns its judgment. Product Owner/Software Engineer own the model call; if the right tier is ambiguous, present the two tiers as a yes/no-style choice. A spawned subagent is a spawn like any other and keeps the consent gate (`protocols/orchestra-protocols.md`). *Musical: ff is the fullest voice — used where it counts, not everywhere.*
 
 ## Open score / Close score — open is the default, and it is silent `[standing]`
-**Open score is the resting state (Composer, 2026-08-27), and nothing announces it.** Routing is
+**Open score is the resting state (Composer, 2026-08-27, untraced), and nothing announces it.** Routing is
 shown as part of the work — which chairs a subject convenes and why — not as a mode that was
 switched on. There is **no mode echo for it**: invariant 4 echoes what is *active against the
 default*, and this is the default.

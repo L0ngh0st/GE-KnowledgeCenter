@@ -139,7 +139,7 @@ before the task. A visit run without it measures the package and not the visitor
 
 ## How results reach him
 
-**Terse and executive, with issue numbers as the handles, and not an account of the process** (Composer, 2026-11-30). A visitor
+**Terse and executive, with issue numbers as the handles, and not an account of the process** (Composer, 2026-11-30, GE-Workshop#397). A visitor
 that exposes results in an explanatory mode loses to a family that does not, even when its method is better; the fifth visitor's
 first run said as much, and he reported that the detail of one version lost him to the point of redoing his brief. A jam's result,
 and this directory's entries, are written for the reader who acts.
@@ -157,7 +157,7 @@ and this directory's entries, are written for the reader who acts.
 
 ## What a jam ends in
 
-**A jam is for learning, and it ends in a directory entry or in sharing back** (Composer, 2026-12-01). *Stay a visitor* and *join
+**A jam is for learning, and it ends in a directory entry or in sharing back** (Composer, 2026-12-01, untraced). *Stay a visitor* and *join
 the Library* are **the same choice in the end**: *"Know a visitor worth jamming with is the method knowledge worth keeping in
 library."* So the entry is the knowledge, **worth jamming with, for a named kind of work**, or **visited, not needed where the
 family has a method**, and **no skill content is copied into the Library**. **The third end is sharing back to the visitor's author**

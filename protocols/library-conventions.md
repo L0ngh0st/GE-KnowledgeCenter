@@ -212,7 +212,7 @@ is a session whose subject is a machine.
 who is asking before they read it, not after. Same reason these rules sit in this file rather than
 in a protocol page: a marker read after the text it qualifies has already failed.
 
-**Six roles are named so far** (Composer, 2026-09-04 for the first four, 2026-09-05 for the rest):
+**Six roles are named so far** (Composer, 2026-09-04 for the first four, 2026-09-05 for the rest, untraced):
 **Workshop** · **Library** · **Watcher** · **Tool Worker** · **Project Key** · and the **Worker** on the
 tower — *"the fourth named GE for the moment"* was said when there were four, and **the set is open
 and expected to grow** exactly as that predicted. It grew twice within a day of being written. Each
@@ -222,7 +222,7 @@ at a time rather than needing anyone to remember it.
 
 **What defines the set is a capability, not the list.** These are the instances that **can hold a
 discussion through GitHub** — open an issue, open a pull request, comment on one, and be answered by
-another instance (Composer, 2026-09-04: *"who can discuss through Git Issue and PR and Comment"*).
+another instance (Composer, 2026-09-04: *"who can discuss through Git Issue and PR and Comment"*, untraced).
 That is what a role is for here, and it is why the list is worth writing down at all: an instance
 that can be argued with needs to be identifiable, and one that never speaks does not. **So the
 membership test is not "is it on the list" but "does it converse here"** — which is also why the list

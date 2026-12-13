@@ -51,7 +51,7 @@ of a word, and an English word with a literal meaning can name a protocol, a clo
 - **Program Notes / Full Score (documents)** — retired 2026-07-04 (ADR-90). The root-level "two faces" (`PROGRAM_NOTES.md`, `FULL_SCORE.md`) were never seen by an actual skill user (`scripts/build_skill.py` only ever packages `skill/grand-ensemble/`) and had drifted badly stale while unmaintained. `docs-site/` — actively kept current, with the Simple/Complete toggle serving both audiences from one surface — is now the sole reference for anyone browsing the repository. `brain/` and `agents/` remain the source of truth beneath it.
 - **Note** — a single actionable item: a finding, fix, or option on the stand.
 - **The stand** — the current set of notes/options presented, awaiting the Composer's decision.
-- **Concert** — a project the orchestra was built to deliver. Concerts live in `project/`, never in the core: a project is what each Composer carries on their own, like their Key (Composer, 2026-08-22).
+- **Concert** — a project the orchestra was built to deliver. Concerts live in `project/`, never in the core: a project is what each Composer carries on their own, like their Key (Composer, 2026-08-22, untraced).
 - **Chair spec** — the definition of who (human or AI) may occupy a **chair**. *(Reworded 2026-09-02: it read "a musician's role", which inverts the split above — the chair is the role, the musician is the occupant.)*
 
 ## Surfaces (where knowledge sits, and how it is reached)
