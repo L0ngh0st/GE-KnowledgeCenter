@@ -21,7 +21,7 @@ sources:
 
 Audited 2026-12-13 by User Researcher against https://www.openproject.org/docs/api/ (**partial and documentation only**: the 18.0 documentation was read through a read-only reader; nothing was called, written or installed; the work-package update section and the second half of two long endpoint pages were not readable; no account exists yet for a live reading).
 
-Re-audit: 30 days — default, not measured (no release interval was observed; the live reading is the next audit)
+Re-audit: 30 days — chosen short on purpose, not measured: this is a first reading of documentation only, and the live reading is the next audit
 
 **Chair:** Product Owner — the planning lever above the issue tracker. Also serves the Agile Facilitator (routing a request to a level of work) and the Software Architect (a decision linked to the work it changes).
 
