@@ -38,7 +38,7 @@ speed-up.
 
 ## Critical (verified this session)
 
-- **The work runs unwatched, and that is the surface's defining constraint** (Composer, 2026-08-03):
+- **The work runs unwatched, and that is the surface's defining constraint** (Composer, 2026-08-03, untraced):
   *"the problem of cowork, it's doing on it's own, here I can see the render in claude internal
   browser if I want, not on cowork pass."* In Claude Code the Composer can watch a render as it
   happens — the Browser pane is right there, and this session used it repeatedly to verify graph

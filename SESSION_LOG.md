@@ -3305,3 +3305,7 @@ The visitor page counted six predicted visits among the first nine and the direc
 ## 2026-12-13 — BDD read from its own source (#378)
 
 Four Cucumber pages read in full (BDD overview, example mapping, Gherkin reference, myths). `method/code-architecture.md` gains a dated section: three practices in a fixed order, the four named mistakes, example mapping's four cards, the Gherkin keywords and what the readings mean for the coding family. It also says what was not read: attendees and time box for mapping, and any book. Nothing adopted, nothing installed. The old line saying BDD was not covered now points to the section.
+
+## 2026-12-13 — Rulings given an address or `untraced` (#390)
+
+The review shape was run on real work: the check of `method/tracing-a-ruling.md` read over every page. Strict form `(Composer, <date>`: 69 rulings, 17 end in neither an address nor `untraced`. With the looser `(the Composer,` form: 84 and 31. Neither reproduces the earlier 61 and 16, whose pattern was not recorded. Nine rulings on pages were fixed: one got `GE-Workshop#397`, checked on the card where he said it; eight got `untraced`, after a search of that card and the Workshop's decisions log found nothing. Left alone: one example inside a code span, the floor's `CLAUDE.md` rulings and the canvas pages. The `(the Composer,` form is invisible to the check by design.

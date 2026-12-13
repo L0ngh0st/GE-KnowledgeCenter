@@ -208,7 +208,7 @@ older method and was written from a different surface.
 
 **Any musician routed to execute on the Figma canvas.** The Agile Facilitator routes the task; **the musician
 picks up this skill and chooses its own instruments** — tool choice is the musician's, never the
-Agile Facilitator's (Composer, 2026-07-29). Under ADR-198 this document *is* a chair's **reach** into the
+Agile Facilitator's (Composer, 2026-07-29, untraced). Under ADR-198 this document *is* a chair's **reach** into the
 Figma venue: its Yang seed, filled.
 
 **Loads** the first time the orchestra deploys onto Figma in a session — User Researcher audits the surface
