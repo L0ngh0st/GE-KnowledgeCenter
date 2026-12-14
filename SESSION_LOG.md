@@ -3339,3 +3339,7 @@ On the Workshop's proposal, which the Composer approved by button, `build_manife
 ## 2026-12-14 — The research shape run on a real page (#383)
 
 The research shape's four checks were run on `tools/openproject.md` and counted over the library. The page passes the two that apply; the first two do not apply to a documentation audit. Over 81 pages with an outside source, 36 have no dated source title and 35 have no dated audit line; twelve of those are bibliographies. A proposal, not a ruling: the dating check should read the audit line and skip plain reference lists. Written on `method/research-shape.md`. The research shape moves to used once on real work, for #383's measure.
+
+## 2026-12-14 — The review shape run on a real review (#383)
+
+A real review of the refused publish of 2026-12-12 was written in the review shape and its checks run by hand: three apply and pass; the fourth, on rulings, does not apply. One change to the shape is proposed, not ruled: the owner check should accept an instance as well as a person. Written on `method/review-shape.md`. The action from the review, running the outside-claims check before a pull request, has been done on every pull request since.
