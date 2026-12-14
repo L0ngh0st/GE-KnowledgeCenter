@@ -3331,3 +3331,7 @@ On his ruling of 2026-12-13 (GE-Workshop ADR-417), recorded on #427 by the Works
 ## 2026-12-14 — The ranking step added to End Day GE (#429)
 
 His Key carries a step the trigger page lacked: after the planning-tool step, rank only what the session touched, without reading the open tickets (Composer, 2026-09-17, untraced). It is now step 7 of *End Day GE* on `protocols/triggers.md`; the no-loss check is step 8 and the close step 9, and `method/closing-a-session.md` points at step 8. No new ruling: the page now agrees with the Key.
+
+## 2026-12-14 — The manifest lists drawings and HTML pages (#432)
+
+On the Workshop's proposal, which the Composer approved by button, `build_manifest.mjs` now lists the seven drawings and the two HTML variant pages beside the pages: 172 entries, nine of them not pages. The read-only server already checks any file that has an entry, so the nine files stop answering *cannot say*. Only `.svg` and `.html` joined; no other file type did. The `--check` run passes. The wording of the script's messages says *files* where it said *pages*.
