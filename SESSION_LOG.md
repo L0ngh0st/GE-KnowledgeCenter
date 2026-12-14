@@ -3343,3 +3343,7 @@ The research shape's four checks were run on `tools/openproject.md` and counted 
 ## 2026-12-14 — The review shape run on a real review (#383)
 
 A real review of the refused publish of 2026-12-12 was written in the review shape and its checks run by hand: three apply and pass; the fourth, on rulings, does not apply. One change to the shape is proposed, not ruled: the owner check should accept an instance as well as a person. Written on `method/review-shape.md`. The action from the review, running the outside-claims check before a pull request, has been done on every pull request since.
+
+## 2026-12-14 — A standard for commands a saved approval can match (#435)
+
+On the Workshop's proposal, made on the Composer's word the same day, `method/commands-a-saved-approval-can-match.md` records five rules: one program per call with absolute paths, a fixed helper per tracker using its own credential, bodies from a file, daily git allowed and destructive git asking. The evidence cited on the card was checked: the Workshop's helper pull request, its log, and the Watcher's thread exist as described. The page says what is not observed: a full working day without prompts. **This instance's own settings still carry two rules the standard rejects (`git *` and `python3 -`), added on 2026-12-13 at his word; changing them waits for his word.**
