@@ -3335,3 +3335,7 @@ His Key carries a step the trigger page lacked: after the planning-tool step, ra
 ## 2026-12-14 — The manifest lists drawings and HTML pages (#432)
 
 On the Workshop's proposal, which the Composer approved by button, `build_manifest.mjs` now lists the seven drawings and the two HTML variant pages beside the pages: 172 entries, nine of them not pages. The read-only server already checks any file that has an entry, so the nine files stop answering *cannot say*. Only `.svg` and `.html` joined; no other file type did. The `--check` run passes. The wording of the script's messages says *files* where it said *pages*.
+
+## 2026-12-14 — The research shape run on a real page (#383)
+
+The research shape's four checks were run on `tools/openproject.md` and counted over the library. The page passes the two that apply; the first two do not apply to a documentation audit. Over 81 pages with an outside source, 36 have no dated source title and 35 have no dated audit line; twelve of those are bibliographies. A proposal, not a ruling: the dating check should read the audit line and skip plain reference lists. Written on `method/research-shape.md`. The research shape moves to used once on real work, for #383's measure.
