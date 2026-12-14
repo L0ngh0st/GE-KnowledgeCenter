@@ -1,7 +1,7 @@
 ---
 type: Tool
 title: "Tool: OpenProject"
-description: "The planning surface above the issue tracker, read from its 18.0 documentation and not yet run: how a request authenticates, work-package types and parent and child links, versions as a roadmap, roles, which pull-request integrations exist, and the long list of what the documentation leaves open until a live account reads it"
+description: "The planning surface above the issue tracker, read from its 18.0 documentation and by a read-only live account: how a request authenticates, work-package types and parent and child links, versions as a roadmap, roles, which pull-request integrations exist, and what only a write can settle"
 status: draft
 serves: [Product Owner, Agile Facilitator, Software Architect]
 card: none
@@ -21,7 +21,9 @@ sources:
 
 Audited 2026-12-13 by User Researcher against https://www.openproject.org/docs/api/ (**partial and documentation only**: the 18.0 documentation was read through a read-only reader; nothing was called, written or installed; the work-package update section and the second half of two long endpoint pages were not readable; no account exists yet for a live reading).
 
-Re-audit: 30 days — chosen short on purpose, not measured: this is a first reading of documentation only, and the live reading is the next audit
+Audited 2026-12-14 by User Researcher against the tower's live instance (**partial, read only**: one non-admin account with a read role in one project; nothing was created, updated or deleted; the roadmap, write behaviour and rate limits were not measured).
+
+Re-audit: 30 days — chosen short on purpose, not measured: the write half is still unread, and a write reading is the next audit
 
 **Chair:** Product Owner — the planning lever above the issue tracker. Also serves the Agile Facilitator (routing a request to a level of work) and the Software Architect (a decision linked to the work it changes).
 
@@ -35,7 +37,7 @@ A project-planning tool. It holds work at several levels, with versions that gro
 
 - **Product Owner** — A work package has a **type**. The documentation lists task, feature, bug, phase and milestone as examples. An administrator configures types under *Administration → Work packages → Types*. The same type can differ between projects.
 - **Product Owner** — Work packages link as **parent and child**, and separately as **relations**. Relations are things like follows or blocks. The `parent` field is writable. `children` is read only. A parent's dates and estimates are derived from its children when scheduling is automatic.
-- **Product Owner** — Release 18.0 added **type variants**: a variant can inherit its type's settings or be configured alone. Whether the hierarchy epic, story, task and sub-task can be modelled with types or variants is not read.
+- **Product Owner** — Release 18.0 added **type variants**: a variant can inherit its type's settings or be configured alone. Whether variants are needed is not read: the live instance already has the types Epic and User story (see the live reading below).
 - **Product Owner** — A **version** groups work packages into one unit of delivery. Its fields are a name of at most 60 characters, a description, a start and an end date, a status and a sharing scope. The sharing scope runs from `none` (the defining project only) up to `system`. A work package points at versions through `targetVersions`.
 - **Software Architect** — Creating a version is `POST /api/v3/versions`. The documentation says it returns **201** and needs the *Manage versions* permission.
 - **Software Engineer** — Authentication has four routes: a session, an API token as a bearer header, basic authentication with the user name `apikey`, and OAuth 2. One endpoint refuses OAuth and needs the token header. **An administrator must enable API tokens first.** This came from a summary of the page, not a verbatim read.
@@ -66,11 +68,27 @@ This is the list a live reading with an account must close. It is also the lesso
 | Whether an update without the current `lockVersion` is refused, and with which status | The field is read only and documented as optimistic locking. The conflict status is unread. |
 | Whether 409 and 422 occur | Neither appears on any page read. |
 | Whether a write is visible when read back | The only proof a write happened. Re-read it. |
-| Which types the installed instance has | An administrator sets them per instance. |
-| Rate limits | No statement on any page read. |
-| Whether `version` is deprecated beside `targetVersions` | One summary said so. The verbatim text did not. |
-| The status values of a version | The write schema lists `open`, `locked`, `closed`. The property table lists `open`, `finished`, `closed`. They disagree. |
-| The Library's own token | Its request is open with the tower. |
+| ~~Which types the installed instance has~~ | **Read 2026-12-14:** seven, listed in the live reading below. |
+| Rate limits | No statement on any page read. One response carried no rate-limit header. |
+| ~~Whether `version` is deprecated beside `targetVersions`~~ | **Reported by the Workshop, not reproduced:** `version` is silently dropped on write. `targetVersions` works. |
+| The status values of a version | The write schema lists `open`, `locked`, `closed`. The property table lists `open`, `finished`, `closed`. They disagree. The four live versions all read `open`, so the disagreement is unsettled. |
+| ~~The Library's own token~~ | **Read 2026-12-14:** it exists and authenticates. |
+
+## Read live, 2026-12-14 (read only, on the tower's instance)
+
+**Measured here, with a non-admin account holding a read role in one project:**
+
+- **The account authenticates** with basic authentication, user name `apikey` and the token as the password. It reads as active and not an administrator.
+- **It sees three projects**, one of them the estate's own, which carries ten work packages. All ten are of type Epic, status "Nouveau", and each targets version 2.0 through `targetVersions`. The `version` link is empty on all ten.
+- **Types and statuses are labelled in French**, by the server language: seven types (Tâche, Étape, Récapitulatif, Fonctionnalité, Epic, User story, Bug) and fourteen statuses, from "Nouveau" to "Clôturé", plus "En attente" and "Rejeté". **A rule or a script must match the French names, or read the identifiers.**
+- **Four versions exist, all `open` with sharing `none`.** Two are named 2.0, one in each of two projects, so a version name alone does not identify one.
+- **A read role stops short of the roles list and of a work-package form**: both returned 403. An empty create request was also refused with 403 and `MissingPermission`, which is the identifier the documentation lists. **The refusal is the evidence the account cannot write.**
+- **The root document gave no core version**, so the release is not read from it. One response carried no rate-limit header.
+
+**Reported by the Workshop, measured on the same instance, not reproduced here** (peer message, 2026-12-14):
+
+- A new work package that carries `_links.version` is answered 201 and the field is **silently dropped**. The field that works is `_links.targetVersions`, a list, on create and on update with `lockVersion`. It was caught only because every write was read back.
+- A project created directly in the database has **no work-package types enabled**, so every create returns 422 `PropertyConstraintViolation` until an administrator enables types. The API cannot enable them.
 
 ## Known issues
 
@@ -84,5 +102,5 @@ This is the list a live reading with an account must close. It is also the lesso
 
 ## Recommended (Composer to accept or decline)
 
-- **Product Owner** — a first live reading with the account. First read the instance's types. Then create one scratch work package and read it back. Then update it with and without `lockVersion`, and try a child under a parent. Delete the scratch work. Status: proposed.
-- **Product Owner** — model the hierarchy with the scope-cut shape (`method/scope-cut.md`) once the types are read. Status: proposed.
+- **Product Owner** — a write reading, which needs a role that may write. Create one scratch work package and read it back. Update it with and without `lockVersion`, and try a child under a parent. Delete the scratch work. Status: proposed, blocked on a write role.
+- **Product Owner** — model the hierarchy with the scope-cut shape (`method/scope-cut.md`). The types Epic and User story already exist. Status: proposed.
