@@ -1,7 +1,7 @@
 ---
 type: Tool
 title: "Tool: Figma — code layers"
-description: "Figma's code layers, the interactive code that sits on the canvas: what Figma's help page says they are, the five ways in, editing, extracting back to design layers, the MCP import, access and AI credits, the limits it states and the long list it does not — read from first-party pages on 2026-11-11 and never probed, with the status held at open beta"
+description: "Figma's code layers, the interactive code that sits on the canvas: what Figma's help page says they are, the five ways in, editing, extracting back to design layers, the MCP import, access and AI credits, the limits it states and the long list it does not — read from first-party pages on 2026-11-11 and probed once on 2026-12-14 (one import accepted, preview not verified), with the status held at open beta"
 status: draft
 claim_level: documented
 card: tools/figma.md
@@ -18,9 +18,7 @@ sources:
 
 # Tool: Figma — code layers
 
-Re-audit: 30 days — inherits the Figma clock. **No probe has run on this page**: every statement below
-is what Figma's pages say, at the level stated beside it, and the `Audited` line other Figma pages carry
-does not exist here because nothing was driven.
+Re-audit: 30 days — inherits the Figma clock. **Two probes ran on 2026-12-14 (an account flag read and one tiny import, both below); every other statement is what Figma's pages say**, at the level stated beside it. The `Audited` line other Figma pages carry stays absent here: the import's outcome was not confirmed.
 
 ## Status — read this before anything else
 
@@ -33,6 +31,8 @@ meant he answered *"open beta reached my account"*. That is one account's observ
 change of status. The page says *open beta* until a first-party page says otherwise.
 
 **Account check, 2026-12-14 (the first probe below, partly run):** `whoami` returned `code_layers_enabled` **true on all three plans** of the audited account, where it was false on every plan on 2026-10-24. This is a flag read, not a code layer made; whether the Code tool shows in the toolbar was not checked, and no import was run.
+
+**Import, 2026-12-14 (the second probe below, partly run):** a static HTML project (one `index.html`, a button with a click counter, a 6 KB archive) was imported with `send_code_to_figma` into a blank Design file the Composer named, with a Full seat on its plan. The first call (no upload) returned `awaiting_agent_upload` with upload instructions; after the upload the second call returned **`setup_pending`**, an import receipt `imported`, a code layer at node `4:3`, and **`preview: not_verified`**. **Not established:** whether the layer renders and runs (the tool says not to poll or screenshot and to leave opening the file to the user), how long setup took, and the credit balance before and after (not read). The tool did not mention credits for the import, which agrees with this page's *an MCP import uses no credits* and does not measure it.
 
 **The router's account flag is the live test** (`tools/figma.md`, *Before planning around a feature*):
 read `code_layers_enabled` on the account in front of you. It was false on every plan on 2026-10-24 and
@@ -104,7 +104,7 @@ only. That is a measurement about Make, not about code layers, and says nothing 
 
 1. **Account check, no credits:** on the Composer's tenant, confirm the **Code** tool (key B) exists and
    whether a beta badge shows; read `code_layers_enabled` from `whoami`.
-2. **A tiny import:** import a small local project through the remote MCP, recording the credit balance
+2. **A tiny import (partly run 2026-12-14, see above):** import a small local project through the remote MCP, recording the credit balance
    before and after, how long it took, and whether it ran.
 3. **The Plugin API:** read a code-layer node with a plugin and record its type and any reachable source.
 
