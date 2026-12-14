@@ -32,6 +32,8 @@ lists code layers as open beta. **No general-availability notice was found.**
 meant he answered *"open beta reached my account"*. That is one account's observation of access, not a
 change of status. The page says *open beta* until a first-party page says otherwise.
 
+**Account check, 2026-12-14 (the first probe below, partly run):** `whoami` returned `code_layers_enabled` **true on all three plans** of the audited account, where it was false on every plan on 2026-10-24. This is a flag read, not a code layer made; whether the Code tool shows in the toolbar was not checked, and no import was run.
+
 **The router's account flag is the live test** (`tools/figma.md`, *Before planning around a feature*):
 read `code_layers_enabled` on the account in front of you. It was false on every plan on 2026-10-24 and
 is a fact about that date only.

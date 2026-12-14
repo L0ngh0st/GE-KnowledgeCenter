@@ -58,8 +58,7 @@ flags, never the identity (the screening rule on `tools/figma-mcp-remote.md`).
 | the seat on each plan (View, Collab, Dev, Full) | whether writing to the canvas outside drafts is allowed at all (Full seat) | `figma-mcp-remote.md`, *Seats & rate limits* | a View or Collab seat is read-only here; the documented monthly cap on those seats is unverified |
 | the plan tier | the plan Figma bills AI credits against | `figma-surface.md` | image generation and, after 2026-11-04, code-layer tasks use credits: ask before running either |
 
-**Measured once, on 2026-10-24, on one account:** the call succeeded, `code_layers_enabled` was false
-on every plan, and `specs_enabled` was true on two of three. **The flags are per account and move
+**Measured twice on one account.** On 2026-10-24 `code_layers_enabled` was false on every plan and `specs_enabled` was true on two of three. **On 2026-12-14 both were true on all three plans** (`figma-mcp-remote.md`, sixth pass). **The flags are per account and move
 as Figma rolls features out gradually, so a value read on that date is a fact about that date.** Read
 it again; do not carry it forward from a page.
 

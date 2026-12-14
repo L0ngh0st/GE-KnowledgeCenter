@@ -185,7 +185,7 @@ Config 2026 shipped surfaces next to this canvas method ([Config 2026 recap](htt
 - **Shader fills/effects** — **MCP-reachable now**: `list_shaders`, `get_shader`, `create_shader`, `update_shader`, `list_file_shaders`. Read-only became full CRUD in the 2026-08-25→09-22 interval. `create_shader`/`update_shader` both require the `figma-shaders` skill loaded first — same *"causes common, hard-to-debug failures if skipped"* shape as `figma-use`.
 - **Generative Plugins** — **MCP-reachable now**: `list_generative_plugins`, `get_generative_plugin`, `create_generative_plugin`, `update_generative_plugin`. This family did not exist on the connector at all as of 2026-08-25. Requires the `figma-generative-plugins` skill first, same pattern.
 - **Figma Motion** — **partially MCP-reachable**: `get_motion_context` (read keyframe data) and `export_video` (render to MP4) exist; authoring a timeline is still canvas-only. `method/figma-motion.md` carries the keyframe/timing fundamentals recorded from a reference document, not yet verified against this live API.
-- **Code Layers** and the **enhanced Figma Agent** (custom skills + connectors) — **still not MCP-reachable**, checked live 2026-09-22: no `code_layer`-shaped tool exists on the connector, and the Agent's connectors are a product-UI feature, not a tool a session calls. These remain the two genuinely UI-only items on this list.
+- **Code Layers** — **superseded 2026-10-24**: the 2026-09-22 check found no `code_layer`-shaped tool, but `send_code_to_figma` is in the connector's live listing (read, not run; see `tools/figma-mcp-remote.md`, fifth and sixth passes, and `tools/figma-code-layers.md`). The **enhanced Figma Agent**'s connectors remain a product-UI feature, not a tool a session calls, so the agent is the one item here that is still UI-only.
 
 Steer with the feature's real name — and for the first three, that now means the actual tool name, not just naming the surface and reaching for `use_figma` to hand-build it.
 
@@ -398,8 +398,7 @@ a 1920×1080 frame goes through at 2× (8.3 MP) and is refused at 3× (18.7 MP) 
 full screen and 3× as available for crops — see `method/design-review.md` for why the floor is 2×.
 
 **25. A `replace()` with no match is a silent no-op, and text nodes are where this bites.**
-*Reported by the design-review source document (`method/design-review.md`), not reproduced here —
-mark it as claimed, not verified.* `string.replace()` returns the original string unchanged when the
+*Reported by the design-review source document (`method/design-review.md`). **The JavaScript half was reproduced 2026-10-26 (ledger below); the Figma-specific half, text nodes where it bites, was not run.*** `string.replace()` returns the original string unchanged when the
 search string does not match — no error, no throw. In a long text node, one differing character
 (curly vs. straight quote, em-dash vs. hyphen, a trailing space) makes the call succeed and do
 nothing. The stated countermeasure: read the actual text content before writing replacement code —
@@ -414,8 +413,7 @@ operation across "the annotations" or "the findings" on a frame, enumerate all t
 relevant subtree and treat each independently — do not assume the visual grouping is a data
 grouping.
 
-**27. Auto-layout grows the child's content, not always the parent frame.** *Same provenance and
-verification state as rules 25–26.* Adding even a short string (a bracketed tag, a status marker) to
+**27. Auto-layout grows the child's content, not always the parent frame.** *Partly reproduced 2026-10-27 (ledger below): the text grew and the fixed-height parent did not, but the overflow the rule warns of was not reached.* Adding even a short string (a bracketed tag, a status marker) to
 text near a frame's wrap boundary can push content below the frame's edge — auto-layout resizes the
 element that grew, but a fixed-height ancestor does not resize with it. Keep additions to
 already-tight text short, and re-screenshot after the edit rather than assuming a small text change
@@ -427,11 +425,11 @@ is a safe one.
 2. **Text styling overrides:** the plugin API's `overrides[].overriddenFields` lists `fontName` and `textStyleId` on some layers where REST lists only `characters` and `fills`. **A plugin-API reader is stricter, never looser.**
 3. **Broken component sets throw on read.** `componentProperties` on an instance whose component set Figma reports broken throws *"Component set for node has existing errors"* (1,651 instances on the 29-slide file), and uncaught it stops the whole reading. REST still returns properties for them. **Wrap the read per instance** and count the failures instead of letting them end the run.
 
-**29. `skipInvisibleInstanceChildren` was `true` inside `use_figma`, and it hides the layers a reviewer most needs.** *Same provenance and verification state as rule 28.* With it on, the invisible layers inside instances are skipped: **77 of 113 texts on one slide were missing** from a reading. A reader that must see hidden layers sets `figma.skipInvisibleInstanceChildren = false` explicitly, as its first line. This is the same trap as rule 16, a silent smaller result rather than an exception, and it is the reason a count taken through `use_figma` can disagree with one taken through REST. It **may** also bear on the 22% of instances that this library's own measurement found empty (`tools/figma-mcp-remote.md`, *Prototype edges exist in the data model*), since that scan ran through `use_figma`; that link is a question, not a finding.
+**29. `skipInvisibleInstanceChildren` was `true` inside `use_figma`, and it hides the layers a reviewer most needs.** *Reported in issue #66; **reproduced 2026-10-27** (ledger below): `findAll` counted 1 text with the flag on and 2 with it set to `false`.* With it on, the invisible layers inside instances are skipped: **77 of 113 texts on one slide were missing** from a reading. A reader that must see hidden layers sets `figma.skipInvisibleInstanceChildren = false` explicitly, as its first line. This is the same trap as rule 16, a silent smaller result rather than an exception, and it is the reason a count taken through `use_figma` can disagree with one taken through REST. It **may** also bear on the 22% of instances that this library's own measurement found empty (`tools/figma-mcp-remote.md`, *Prototype edges exist in the data model*), since that scan ran through `use_figma`; that link is a question, not a finding.
 
 **30. Two smaller observations about the `use_figma` environment, not verified beyond it.** *Same provenance.* `figma.root.name` returned `"Document"` rather than the file's name, so a script that keys on it needs a fallback. ~~**A `use_figma` return is cut at 20 kB**~~ **Not seen on 2026-10-27, on the remote connector from a Claude Code session: a 30,000-character return arrived whole** (the ledger below). It may still hold in the reporting estate's environment, so a script that returns a full inventory should still write a digest and return the digest: a large return costs the caller its context whether or not it is cut.
 
-## Reproduction ledger — which rules here are reported and not yet run (2026-10-26)
+## Reproduction ledger — which rules here were reported, and what the first run found (2026-10-26 and 27)
 
 **Rules 25 to 30, and the two failure modes under rule 20, were written down from another estate's
 report and marked *reported, not verified*.** That is rung 1 on the ladder in `tools/README.md`
