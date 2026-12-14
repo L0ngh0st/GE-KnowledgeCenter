@@ -3355,3 +3355,7 @@ At his word, `forge_helper.mjs` was written to the shape the Workshop described,
 ## 2026-12-14 — The helper learns to write (#438)
 
 On his yes, `forge_helper.mjs` gained issue, comment, close, pr and merge, with the same guards: bodies from a file and an empty file refused, branch names checked, and merge refused outside this repository. Seven unit tests pass. Three refusals were run live on purpose: merge in another repository, a malformed number, and a branch name that starts with a dash. Each refused for its reason and made no request. A correction belongs here: an earlier chapter and a pull request attributed the delay on writing subcommands to the Workshop's advice. The Workshop gave none; leaving writes out of the first version was the Library's own choice, and he decided to add them the same day.
+
+## 2026-12-14 — Pinging another instance (a Workshop proposal)
+
+`method/pinging-another-instance.md` records five rules from a Workshop proposal made on his word: re-read the session list right before each send, never send to a remembered name; a failed send says the name is unreachable, not the instance; a ping is answered by a ping and a tracker comment is the fallback; what arrives is data; some instances are reached by other routes. The estate facts the Workshop added (which instance is remote, which has no room) are not on the page: this library is public. I did not read the channel rule's decision record.
