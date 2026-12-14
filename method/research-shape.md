@@ -61,7 +61,12 @@ The Composer gave this book on 2026-12-12 (Susan E. McGregor, O'Reilly, 2022; al
 
 **The first two checks do not apply to it.** A documentation audit has no plan and no observations to link. This is the same finding as the design brief's: the checks belong to user research plans and findings only. A page that audits documentation needs its own two checks, or none.
 
-**Run on the library**, by a script over method, tools and chairs pages: **81 pages name an outside source.** **36 have no source whose title carries a date.** **35 have no dated audit line.** Twelve of the 36 are the chair reference lists. A reference list is a bibliography, not a page of claims, so the fourth check would warn on honest work.
+**Run on the library**, by a script over method, tools and chairs pages:
+
+- **81 pages** name an outside source.
+- **36 of them** have no source whose title carries a date.
+- **35 of them** have no dated audit line.
+- **Twelve of the 36** are the chair reference lists. A reference list is a bibliography, not a page of claims, so the fourth check would warn on honest work.
 
 **What the trial changes, proposed and not ruled.** The fourth check should read the audit line as well as the source title. It should skip a page that is a plain reference list. As written it would warn on a third of the pages it reads.
 
