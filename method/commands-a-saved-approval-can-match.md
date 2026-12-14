@@ -14,7 +14,7 @@ Written 2026-12-14 on a proposal from the Workshop (`GE-KnowledgeCenter#435`), m
 
 ## Why it exists
 
-On 2026-12-13 the Composer said that working with an agent prompted him so often that it was "more painful than any use of GE on other subject". The cause was the same in all four instances. A saved approval matches one exact command string. A command chained with `cd`, a pipe, `timeout` or a variable export is a new string every time. A long inline script is another. So no approval ever matched, and he was asked again.
+On 2026-12-13 the Composer said the prompts made working with an agent "more painful than any use of GE on other subject". The cause was the same in all four instances. A saved approval matches one exact command string. A command chained with `cd`, a pipe, `timeout` or a variable export is a new string every time. A long inline script is another. So no approval ever matched, and he was asked again.
 
 ## The standard
 
