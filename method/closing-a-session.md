@@ -32,7 +32,7 @@ nowhere has not yet looked.
 | 3 | **Turn what remains into issues**, on the tracker of the repository each item belongs to, **one card per deliverable or decision**, linking the record that holds its reasoning and never paraphrasing it. A deferral with no issue is a drop | `protocols/triggers.md`, *End Day GE*, steps 3 to 6; the floor, section 5 (*atomic by default*) |
 | 4 | **Send what is for his hands through his browser**: a forge link, a page served from the tower or an artifact, never a path on the tower, whose folders are working storage. A task for his hands is written as a Use Case | `method/hand-task-use-case.md` |
 | 5 | **Trace each decision where the record lives**, with its address: the Workshop holds the ADR log, and a ruling the Library records ends in `(Composer, <date>, <address>)` | the floor, section 5; `method/tracing-a-ruling.md` |
-| 6 | **Run the no-loss check last**: reconcile everything named this session against every tracker, and file what has no home. An unverified *not filing* is a loss, not a decision | `protocols/triggers.md`, *End Day GE*, step 7 |
+| 6 | **Run the no-loss check last**: reconcile everything named this session against every tracker, and file what has no home. An unverified *not filing* is a loss, not a decision | `protocols/triggers.md`, *End Day GE*, step 8 |
 | 7 | **Before stating what is still open, still his, or not yet done, read the trackers, not your own log**: the open list, bodies and comments both; a card with a comment newer than your last has changed under you | `method/reading-a-tracker.md` |
 | 8 | **End the turn on the close and offer nothing after it** | `protocols/endings.md` |
 
