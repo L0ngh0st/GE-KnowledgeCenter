@@ -2,12 +2,14 @@
 type: Tool
 title: "Tool: Cowork mode (Claude Desktop)"
 description: "Cowork mode in Claude Desktop: skills and their references do load, and the defining constraint is that the pass runs unwatched — with the audit brief for everything still unverified"
-status: draft
+status: deprecated
 serves: [User Researcher]
 generated: { by: human:jkornobis, at: 2026-08-22T23:51:16+02:00 }
 ---
 
 # Tool: Cowork mode (Claude Desktop)
+
+> **Retired 2026-12-14 (Composer, 2026-12-14, untraced).** He does not use Cowork mode. He works session to session. The page below is kept as history. Its audit brief was never run and is withdrawn. Nothing on it is current.
 
 > **Corrected 2026-08-03, Composer: Cowork is a *mode inside the Claude Desktop app*, not a separate
 > product or surface.** The desktop client runs at least three — plain chat, Cowork, and Claude Code —
@@ -28,7 +30,7 @@ Audited 2026-08-03 by User Researcher — **mostly scope-only.** Two capability 
 (skills load; the `references/` tree loads with them). Everything still phrased as a question in
 section 2 is unverified and must not be read as documentation.
 
-Re-audit: 90 days — default, not measured (and the clock is the wrong instrument here: this page is thin because the surface offers no handle to audit from Claude Code, not because it is stable — see its closing section)
+Re-audit: not applicable — retired 2026-12-14: the Composer does not use this mode and works session to session, so nothing here will be audited; the page stays as history of what was asked in August.
 
 This page exists because the gap is worth naming before it is filled (design by absence). Cowork is
 **the surface doing most of the Composer's actual work** and the only one of his three that has never

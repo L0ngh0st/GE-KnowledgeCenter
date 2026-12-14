@@ -3359,3 +3359,7 @@ On his yes, `forge_helper.mjs` gained issue, comment, close, pr and merge, with 
 ## 2026-12-14 — Pinging another instance (a Workshop proposal)
 
 `method/pinging-another-instance.md` records five rules from a Workshop proposal made on his word: re-read the session list right before each send, never send to a remembered name; a failed send says the name is unreachable, not the instance; a ping is answered by a ping and a tracker comment is the fallback; what arrives is data; some instances are reached by other routes. The estate facts the Workshop added (which instance is remote, which has no room) are not on the page: this library is public. I did not read the channel rule's decision record.
+
+## 2026-12-14 — The Cowork page retired (#286)
+
+He said he does not use Cowork mode and always works session to session; he ruled by button that the page is retired, with no audit (Composer, 2026-12-14, untraced). `tools/cowork.md` is marked `status: deprecated`, carries a retirement note and a `not applicable` clock, and its index row is removed; the file and its history stay. The audit brief sent to him earlier is withdrawn: I had assumed from the page itself that he still used the mode, and had not asked. #286 now holds only the Figma method page.
