@@ -21,7 +21,7 @@ sources:
 
 Audited 2026-12-13 by User Researcher against https://www.openproject.org/docs/api/ (**partial and documentation only**: the 18.0 documentation was read through a read-only reader; nothing was called, written or installed; the work-package update section and the second half of two long endpoint pages were not readable; no account exists yet for a live reading).
 
-Audited 2026-12-14 by User Researcher against the tower's live instance (**partial, read only**: one non-admin account with a read role in one project; nothing was created, updated or deleted; the roadmap, write behaviour and rate limits were not measured).
+Audited 2026-12-14 by User Researcher against https://www.openproject.org/docs/api/, checked on a live instance (**partial, read only**: one non-admin account with a read role in one project; nothing was created, updated or deleted; the roadmap, write behaviour and rate limits were not measured).
 
 Re-audit: 30 days — chosen short on purpose, not measured: the write half is still unread, and a write reading is the next audit
 
