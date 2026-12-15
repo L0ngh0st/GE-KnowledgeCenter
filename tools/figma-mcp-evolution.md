@@ -18,6 +18,8 @@ sources:
 
 # Tool: Figma MCP — how the server grew
 
+Audited 2026-12-14 by User Researcher against https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (**partial**: the live tool listing and one scratch file; the earlier steps are copied from this library's own pages, not re-run).
+
 Re-audit: 30 days — inherits the Figma clock. Every count below comes from a page of this library or from a call made on 2026-12-14; the earlier steps are copied from those pages, not re-run.
 
 ## What Figma dates, and what it does not

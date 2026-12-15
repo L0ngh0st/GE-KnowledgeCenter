@@ -35,8 +35,7 @@ not partial.
 | calling the **remote** MCP server — `fileKey` + `nodeId` | [`figma-mcp-remote.md`](figma-mcp-remote.md) | **working**, re-audited 2026-09-22 — 37 tools, Generative Plugins now a full family; **2026-10-24 live listing: 42 tools, one call run (`whoami`); new tools not yet run** |
 | calling the **desktop** MCP server — current selection by default, no `fileKey` | [`figma-mcp-desktop.md`](figma-mcp-desktop.md) | **working from the Composer's own machine**, live-audited 2026-10-24 — 10 tools, two reads verified, writes not called; **still unreachable from the tower** (loopback-scoped) |
 | the product surface — Skills UI, plugins, connectors, driven by eyes and hands | [`figma-surface.md`](figma-surface.md) | **partial**, probes 1 and 3 run 2026-10-02 on one tenant, probe 4 pending; **code layers (open beta 2026-10-15) and the generally available agent added 2026-10-24 from Figma's pages, read not probed**. Adopted 2026-10-02 and **rewritten for this library** (`#189`): it was kept home because it named an employer's systems, and the rewrite removes them |
-| code layers — code that sits on the canvas: how to create one, what it costs, what Figma states and does not | [`figma-code-layers.md`](figma-code-layers.md) | **documented; one import accepted 2026-12-14, preview not verified**; open beta per Figma's help page, read 2026-11-11; no general-availability notice found |
-| how the MCP server grew, July to December 2026: counts per audit, what each step added, beta flags, a tool-by-tool run table | [`figma-mcp-evolution.md`](figma-mcp-evolution.md) | **observed 2026-12-14 on one scratch file**; Figma dates no tool change, so the dates are this library's audit dates |
+| code layers — code that sits on the canvas: how to create one, what it costs, what Figma states and does not | [`figma-code-layers.md`](figma-code-layers.md) | **documented, never probed**; open beta per Figma's help page, read 2026-11-11; no general-availability notice found |
 | reviewing a multi-screen design system, or judging when it's too early to | [`../method/design-review.md`](../method/design-review.md) | recorded from a source document, screened, **not independently verified** |
 | a surface where an assistant proposes actions between a person and a process | [`../method/ai-assistant-patterns.md`](../method/ai-assistant-patterns.md) | recorded, the Composer's own rulings on one product — **not tested on a second** |
 | timeline animation — keyframes, easing, Figma Motion specifically | [`../method/figma-motion.md`](../method/figma-motion.md) | recorded from a reference sheet — **not run against the live API** |
@@ -59,7 +58,8 @@ flags, never the identity (the screening rule on `tools/figma-mcp-remote.md`).
 | the seat on each plan (View, Collab, Dev, Full) | whether writing to the canvas outside drafts is allowed at all (Full seat) | `figma-mcp-remote.md`, *Seats & rate limits* | a View or Collab seat is read-only here; the documented monthly cap on those seats is unverified |
 | the plan tier | the plan Figma bills AI credits against | `figma-surface.md` | image generation and, after 2026-11-04, code-layer tasks use credits: ask before running either |
 
-**Measured twice on one account.** On 2026-10-24 `code_layers_enabled` was false on every plan and `specs_enabled` was true on two of three. **On 2026-12-14 both were true on all three plans** (`figma-mcp-remote.md`, sixth pass). **The flags are per account and move
+**Measured once, on 2026-10-24, on one account:** the call succeeded, `code_layers_enabled` was false
+on every plan, and `specs_enabled` was true on two of three. **The flags are per account and move
 as Figma rolls features out gradually, so a value read on that date is a fact about that date.** Read
 it again; do not carry it forward from a page.
 

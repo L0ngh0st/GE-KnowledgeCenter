@@ -56,12 +56,14 @@ sources:
     title: "Atomic Design"
   - resource: https://www.smashingmagazine.com/design-systems-book/
     title: "Design Systems"
+  - resource: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/
+    title: "Figma MCP server, tools and prompts: the connector the reproduction ledger runs through, first-party, no date"
 card: tools/figma.md
 ---
 
 # The Figma method — how a design surface is actually played
 
-Audited 2026-12-14 (**partial**: seven of the ledger's ten rows were run again through the remote connector on a scratch file; the other three could not be, and nothing else on this page was re-checked), 2026-10-27 (**partial**, same scope) and 2026-09-22 by User Researcher — a full-page sweep against that day's live re-audit of the remote server (commit `e535f41`).
+Audited 2026-12-14 against https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (**partial**: seven of the ledger's ten rows were run again through the remote connector on a scratch file; the other three could not be, and nothing else on this page was re-checked), 2026-10-27 (**partial**, same scope) and 2026-09-22 by User Researcher — a full-page sweep against that day's live re-audit of the remote server (commit `e535f41`).
 
 Re-audit: 30 days — measured; inherits the Figma clock, like the two connector pages, because a Figma release is what invalidates a rule here.
 

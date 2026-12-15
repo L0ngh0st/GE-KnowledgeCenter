@@ -18,7 +18,9 @@ sources:
 
 # Tool: Figma — code layers
 
-Re-audit: 30 days — inherits the Figma clock. **Two probes ran on 2026-12-14 (an account flag read and one tiny import, both below); every other statement is what Figma's pages say**, at the level stated beside it. The `Audited` line other Figma pages carry stays absent here: the import's outcome was not confirmed.
+Audited 2026-12-14 by User Researcher against https://help.figma.com/hc/en-us/articles/44193259600535-Code-layers-in-Figma-Design (**partial**: one account-flag read and one import whose preview was not verified; every other statement is Figma's page as read on 2026-11-11).
+
+Re-audit: 30 days — inherits the Figma clock. **Two probes ran on 2026-12-14 (an account flag read and one tiny import, both below); every other statement is what Figma's pages say**, at the level stated beside it. The audit is partial because the import's outcome was not confirmed.
 
 ## Status — read this before anything else
 

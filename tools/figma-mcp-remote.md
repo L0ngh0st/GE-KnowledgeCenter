@@ -24,7 +24,7 @@ card: tools/figma.md
 
 # Tool: Figma MCP — the remote servers
 
-Audited 2026-12-14 (**partial**: the tool listing, `whoami`, `create_session`, `get_metadata`, nine `use_figma` calls and one `send_code_to_figma`, the last ten on one scratch file; no other tool run — see the sixth pass), 2026-10-24 (**partial**, same scope — fifth pass) and 2026-09-22 by User Researcher (re-audit; first pass 2026-08-25, superseded below). MCP-mediated, `fileKey` + `nodeId` scoped. Authenticated — verified by a live successful call this session, not by the environment's own connector-status banner, which is a finding in itself (see below).
+Audited 2026-12-14 against https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (**partial**: the tool listing, `whoami`, `create_session`, `get_metadata`, nine `use_figma` calls and one `send_code_to_figma`, the last ten on one scratch file; no other tool run — see the sixth pass), 2026-10-24 (**partial**, same scope — fifth pass) and 2026-09-22 by User Researcher (re-audit; first pass 2026-08-25, superseded below). MCP-mediated, `fileKey` + `nodeId` scoped. Authenticated — verified by a live successful call this session, not by the environment's own connector-status banner, which is a finding in itself (see below).
 
 Re-audit: 30 days — measured; authority `agents/tools/yang/ux_designer.md` (four Config 2026 capabilities landed inside one audit interval, and this pass found more of the same shape)
 
