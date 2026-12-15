@@ -23,7 +23,9 @@ Audited 2026-12-13 by User Researcher against https://www.openproject.org/docs/a
 
 Audited 2026-12-14 by User Researcher against https://www.openproject.org/docs/api/, checked on a live instance (**partial, read only**: one non-admin account with a read role in one project; nothing was created, updated or deleted; the roadmap, write behaviour and rate limits were not measured).
 
-Re-audit: 30 days — chosen short on purpose, not measured: the write half is still unread, and a write reading is the next audit
+Audited 2026-12-15 by User Researcher against https://www.openproject.org/docs/api/, checked by writes in a private throwaway project (**partial**: one project, one account, one pass; the roadmap writes, rate limits and a real-size run were not measured).
+
+Re-audit: 30 days — chosen short on purpose, not measured: a first write pass in one scratch project is thin, and the next audit repeats it
 
 **Chair:** Product Owner — the planning lever above the issue tracker. Also serves the Agile Facilitator (routing a request to a level of work) and the Software Architect (a decision linked to the work it changes).
 
@@ -64,12 +66,12 @@ This is the list a live reading with an account must close. It is also the lesso
 
 | Open question | Why it matters |
 |---|---|
-| Which status a create returns, and which an update returns | The create status is unconfirmed: one summary said 200 and another said that belonged elsewhere. |
-| Whether an update without the current `lockVersion` is refused, and with which status | The field is read only and documented as optimistic locking. The conflict status is unread. |
-| Whether 409 and 422 occur | Neither appears on any page read. |
-| Whether a write is visible when read back | The only proof a write happened. Re-read it. |
+| ~~Which status a create returns, and which an update returns~~ | **Measured 2026-12-15:** a create returned 201, an update with the current `lockVersion` returned 200. |
+| ~~Whether an update without the current `lockVersion` is refused~~ | **Measured 2026-12-15:** refused with 409 and `UpdateConflict`, and so is an update with a stale `lockVersion`. |
+| ~~Whether 409 and 422 occur~~ | **Measured 2026-12-15:** both occur. 422 came from a type not enabled in the project. |
+| ~~Whether a write is visible when read back~~ | **Measured 2026-12-15:** each create and update was read back and matched. The proof is still the read back. |
 | ~~Which types the installed instance has~~ | **Read 2026-12-14:** seven, listed in the live reading below. |
-| Rate limits | No statement on any page read. One response carried no rate-limit header. |
+| Rate limits | No statement on any page read. No response carried a rate-limit header, in about 20 requests. A limit was not tested. |
 | ~~Whether `version` is deprecated beside `targetVersions`~~ | **Reported by the Workshop, not reproduced:** `version` is silently dropped on write. `targetVersions` works. |
 | The status values of a version | The write schema lists `open`, `locked`, `closed`. The property table lists `open`, `finished`, `closed`. They disagree. The four live versions all read `open`, so the disagreement is unsettled. |
 | ~~The Library's own token~~ | **Read 2026-12-14:** it exists and authenticates. |
@@ -90,6 +92,18 @@ This is the list a live reading with an account must close. It is also the lesso
 - A new work package that carries `_links.version` is answered 201 and the field is **silently dropped**. The field that works is `_links.targetVersions`, a list, on create and on update with `lockVersion`. It was caught only because every write was read back.
 - A project created directly in the database has **no work-package types enabled**, so every create returns 422 `PropertyConstraintViolation` until an administrator enables types. The API cannot enable them.
 
+## Written live, 2026-12-15 (a throwaway project, on the tower's instance)
+
+**Measured here.** The account was made administrator of one private project created for the test, with two types enabled, Task and Epic. Each write below was read back. Everything made was deleted.
+
+- **Create** returned **201**, with `lockVersion` 0, status "Nouveau" and the type asked for. The path used was `/workspaces/{id}/work_packages`, the one the documentation names. The deprecated project path was not tried.
+- **Update** needs the current `lockVersion`. Without it the answer was **409** `UpdateConflict`. With it the answer was **200** and `lockVersion` went from 0 to 1. A second update with the old value was **409** again, and the read back showed only the first change.
+- **A child** made with a `parent` link was created with **201**. The parent's `children` link then listed it, read only, as the documentation says.
+- **A type not enabled in the project** was refused with **422** `PropertyConstraintViolation`. This reproduces the Workshop's second finding in its visible form.
+- **Delete** returned **204**, and a read afterwards returned **404**. Only the project administrator role could delete.
+- **A create carrying a `version` link** was answered **201**. I did not read it back before deleting it, so **I did not see the field dropped**. The Workshop's first finding stays reported, not reproduced. The version I pointed at belongs to the estate project, which this account may only read. The test work package was deleted at once.
+- **No rate-limit header** appeared on any response.
+
 ## Known issues
 
 **Not read.** The project's issue tracker and its Stack Overflow tag were not opened. This page's friction class is therefore not named. An empty reading is a finding: the next audit should open both and say which class a row came from.
@@ -102,5 +116,5 @@ This is the list a live reading with an account must close. It is also the lesso
 
 ## Recommended (Composer to accept or decline)
 
-- **Product Owner** — a write reading, which needs a role that may write. Create one scratch work package and read it back. Update it with and without `lockVersion`, and try a child under a parent. Delete the scratch work. Status: proposed, blocked on a write role.
+- **Product Owner** — repeat the `version` write and read it back before deleting, to settle whether the field is dropped. Status: proposed.
 - **Product Owner** — model the hierarchy with the scope-cut shape (`method/scope-cut.md`). The types Epic and User story already exist. Status: proposed.
