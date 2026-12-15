@@ -24,7 +24,7 @@ card: tools/figma.md
 
 # Tool: Figma MCP — the remote servers
 
-Audited 2026-10-24 (**partial**: the tool listing and one live call, `whoami`; no other tool run — see the fifth pass) and 2026-09-22 by User Researcher (re-audit; first pass 2026-08-25, superseded below). MCP-mediated, `fileKey` + `nodeId` scoped. Authenticated — verified by a live successful call this session, not by the environment's own connector-status banner, which is a finding in itself (see below).
+Audited 2026-12-14 against https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (**partial**: the tool listing, `whoami`, `create_session`, `get_metadata`, nine `use_figma` calls and one `send_code_to_figma`, the last ten on one scratch file; no other tool run — see the sixth pass), 2026-10-24 (**partial**, same scope — fifth pass) and 2026-09-22 by User Researcher (re-audit; first pass 2026-08-25, superseded below). MCP-mediated, `fileKey` + `nodeId` scoped. Authenticated — verified by a live successful call this session, not by the environment's own connector-status banner, which is a finding in itself (see below).
 
 Re-audit: 30 days — measured; authority `agents/tools/yang/ux_designer.md` (four Config 2026 capabilities landed inside one audit interval, and this pass found more of the same shape)
 
@@ -309,6 +309,26 @@ a full MCP surface; another gained write; one previously-verified tool could not
 **What this changes about #68.** That issue's premise is that the fileKey connector *refused* the user's identity, so from a personal Claude account it was unusable. **Today this connector authenticated** (`whoami` succeeded) in a session on a personal Claude account. How the Figma grant was made is not known from here, so this does not say the refusal was wrong when it happened; it says the premise is **not stable** and the page-JavaScript route should not be written up as the only write path.
 
 **Still owed:** running one new tool end to end (`send_code_to_figma` is the code-layer one, and needs an account where the flag is true), and the Weave link state.
+
+## Sixth pass — 2026-12-14, live: the listing and `whoami` (partial)
+
+**Scope, stated first: wider than the fifth pass, still partial.** The tool listing was read, `whoami` was called, and later the same day a scratch file the Composer named took the probes listed under *Run later the same day*. Tools not named there are still schema-read, and the re-audit clock is only partly met.
+
+**The connector is live and authenticated** — `whoami` returned a full result (the oracle: a call, not a banner). Identity and plan values are not recorded, per the standing rule. **The flags moved since 2026-10-24, and flags are a fact about the day they were read:** `code_layers_enabled` is **true on all three plans** (it was false on every plan on 2026-10-24), and `specs_enabled` is **true on all three** (it was true on two of three). Plan the next code-layer probe from this; the flag does not say whether an import will work.
+
+**The listing:** the session was told **56** Figma tool names were available; a hand count of the names shown gives **55** (41 outside Weave, 14 Weave). The one-name gap is unreconciled, so a per-tool diff is accurate to about one name. Against the documentation list in the fourth pass:
+
+| Direction | Names |
+|---|---|
+| in the listing, not in the 2026-10-24 documentation list | `create_branch`, `create_custom_skill`, `edit_custom_skill`, `generate_vector_illustration`, `get_comments`, `get_interaction_context`, `save_file_version`, `set_comment_resolved_state` |
+| Weave: 14 against the nine recorded | new: `weave_build_workflow`, `weave_get_node_catalog`, `weave_get_workflow`, `weave_request_report`, `weave_search_workspace` |
+| recorded earlier, **not in this listing** | `generate_figma_design`, `html_to_figma`, `create_design_system_rules`, `list_file_components_for_code_connect` |
+
+**Read the last row as registration, not removal.** The same session saw the Figma server connect, disconnect and reconnect, and this page already recorded (third pass, point 4) that a documented tool can be absent from one session's list. Test a tool directly before concluding either way.
+
+**Run later the same day, on a scratch file the Composer named (2026-12-14):** `create_session`, `get_metadata` (listed the file's one page, empty), nine `use_figma` calls (the ledger's second run in `tools/figma-method.md`) and `send_code_to_figma` once (`tools/figma-code-layers.md`). Every call returned. The scratch file was empty again afterward, except for the code layer the import created.
+
+**Still owed:** the other tools new since 2026-10-24 (`create_branch`, `save_file_version`, `get_comments`, `generate_vector_illustration` and the rest of the table above); the Weave link state; a run of `use_figma` on a Starter-plan file that refuses annotation writes, to tell a file-level refusal from a plan-level one.
 
 ### Generative plugins — what the vendor skill rules out (reported 2026-09-30, issue #66)
 

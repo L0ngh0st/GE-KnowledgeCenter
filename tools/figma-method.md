@@ -56,12 +56,14 @@ sources:
     title: "Atomic Design"
   - resource: https://www.smashingmagazine.com/design-systems-book/
     title: "Design Systems"
+  - resource: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/
+    title: "Figma MCP server, tools and prompts: the connector the reproduction ledger runs through, first-party, no date"
 card: tools/figma.md
 ---
 
 # The Figma method — how a design surface is actually played
 
-Audited 2026-10-27 (**partial**: the reproduction ledger's rules were run through the remote connector, seven of its ten rows, and nothing else on this page was re-checked) and 2026-09-22 by User Researcher — a full-page sweep against that day's live re-audit of the remote server (commit `e535f41`).
+Audited 2026-12-14 against https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (**partial**: seven of the ledger's ten rows were run again through the remote connector on a scratch file; the other three could not be, and nothing else on this page was re-checked), 2026-10-27 (**partial**, same scope) and 2026-09-22 by User Researcher — a full-page sweep against that day's live re-audit of the remote server (commit `e535f41`).
 
 Re-audit: 30 days — measured; inherits the Figma clock, like the two connector pages, because a Figma release is what invalidates a rule here.
 
@@ -185,7 +187,7 @@ Config 2026 shipped surfaces next to this canvas method ([Config 2026 recap](htt
 - **Shader fills/effects** — **MCP-reachable now**: `list_shaders`, `get_shader`, `create_shader`, `update_shader`, `list_file_shaders`. Read-only became full CRUD in the 2026-08-25→09-22 interval. `create_shader`/`update_shader` both require the `figma-shaders` skill loaded first — same *"causes common, hard-to-debug failures if skipped"* shape as `figma-use`.
 - **Generative Plugins** — **MCP-reachable now**: `list_generative_plugins`, `get_generative_plugin`, `create_generative_plugin`, `update_generative_plugin`. This family did not exist on the connector at all as of 2026-08-25. Requires the `figma-generative-plugins` skill first, same pattern.
 - **Figma Motion** — **partially MCP-reachable**: `get_motion_context` (read keyframe data) and `export_video` (render to MP4) exist; authoring a timeline is still canvas-only. `method/figma-motion.md` carries the keyframe/timing fundamentals recorded from a reference document, not yet verified against this live API.
-- **Code Layers** and the **enhanced Figma Agent** (custom skills + connectors) — **still not MCP-reachable**, checked live 2026-09-22: no `code_layer`-shaped tool exists on the connector, and the Agent's connectors are a product-UI feature, not a tool a session calls. These remain the two genuinely UI-only items on this list.
+- **Code Layers** — **superseded 2026-10-24**: the 2026-09-22 check found no `code_layer`-shaped tool, but `send_code_to_figma` is in the connector's live listing (read, not run; see `tools/figma-mcp-remote.md`, fifth and sixth passes, and `tools/figma-code-layers.md`). The **enhanced Figma Agent**'s connectors remain a product-UI feature, not a tool a session calls, so the agent is the one item here that is still UI-only.
 
 Steer with the feature's real name — and for the first three, that now means the actual tool name, not just naming the surface and reaching for `use_figma` to hand-build it.
 
@@ -321,9 +323,8 @@ loop and the QA Engineer's gate above stand unopposed, unchanged, and were never
 is an array on `FRAME` and on `TEXT`, empty by default — **verified read-only 2026-09-02** on a live
 file. An annotation is `{ labelMarkdown, categoryId }`, and it travels with the node through moves,
 renames and relayouts, which is what separates it from a comment beside the design. **Two failure
-modes are reported by the estate that hit them and are *not* reproduced here, so they are marked and
-not asserted:** cloning a node whose annotations carry **both** `label` and `labelMarkdown` throws
-*"Only one of label or labelMarkdown should be given"* — so set annotations fresh on a clone; and
+modes were reported by the estate that hit them. The first was reproduced 2026-12-14 (ledger below):** cloning a node whose annotations carry **both** `label` and `labelMarkdown` throws
+*"Only one of label or labelMarkdown should be given"*, and an annotation written with `labelMarkdown` alone reads back with both fields, so a plain copy fails — set annotations fresh on a clone. **The second is still reported, not reproduced:**
 categories created inside a script that later fails are orphans, since a failed `use_figma` is atomic.
 
 **20a. The category API exists, and this rule said it did not.** The claim corrected: *"no annotation
@@ -398,8 +399,7 @@ a 1920×1080 frame goes through at 2× (8.3 MP) and is refused at 3× (18.7 MP) 
 full screen and 3× as available for crops — see `method/design-review.md` for why the floor is 2×.
 
 **25. A `replace()` with no match is a silent no-op, and text nodes are where this bites.**
-*Reported by the design-review source document (`method/design-review.md`), not reproduced here —
-mark it as claimed, not verified.* `string.replace()` returns the original string unchanged when the
+*Reported by the design-review source document (`method/design-review.md`). **Reproduced in both halves: the JavaScript on 2026-10-26, and on a Figma text node on 2026-12-14 (ledger below).*** `string.replace()` returns the original string unchanged when the
 search string does not match — no error, no throw. In a long text node, one differing character
 (curly vs. straight quote, em-dash vs. hyphen, a trailing space) makes the call succeed and do
 nothing. The stated countermeasure: read the actual text content before writing replacement code —
@@ -414,8 +414,7 @@ operation across "the annotations" or "the findings" on a frame, enumerate all t
 relevant subtree and treat each independently — do not assume the visual grouping is a data
 grouping.
 
-**27. Auto-layout grows the child's content, not always the parent frame.** *Same provenance and
-verification state as rules 25–26.* Adding even a short string (a bracketed tag, a status marker) to
+**27. Auto-layout grows the child's content, not always the parent frame.** *Reproduced 2026-12-14 (ledger below): the text grew to 375 px inside a parent that stayed at 120 px and ran past its bottom edge. The first run, 2026-10-27, had not reached the overflow.* Adding even a short string (a bracketed tag, a status marker) to
 text near a frame's wrap boundary can push content below the frame's edge — auto-layout resizes the
 element that grew, but a fixed-height ancestor does not resize with it. Keep additions to
 already-tight text short, and re-screenshot after the edit rather than assuming a small text change
@@ -427,11 +426,11 @@ is a safe one.
 2. **Text styling overrides:** the plugin API's `overrides[].overriddenFields` lists `fontName` and `textStyleId` on some layers where REST lists only `characters` and `fills`. **A plugin-API reader is stricter, never looser.**
 3. **Broken component sets throw on read.** `componentProperties` on an instance whose component set Figma reports broken throws *"Component set for node has existing errors"* (1,651 instances on the 29-slide file), and uncaught it stops the whole reading. REST still returns properties for them. **Wrap the read per instance** and count the failures instead of letting them end the run.
 
-**29. `skipInvisibleInstanceChildren` was `true` inside `use_figma`, and it hides the layers a reviewer most needs.** *Same provenance and verification state as rule 28.* With it on, the invisible layers inside instances are skipped: **77 of 113 texts on one slide were missing** from a reading. A reader that must see hidden layers sets `figma.skipInvisibleInstanceChildren = false` explicitly, as its first line. This is the same trap as rule 16, a silent smaller result rather than an exception, and it is the reason a count taken through `use_figma` can disagree with one taken through REST. It **may** also bear on the 22% of instances that this library's own measurement found empty (`tools/figma-mcp-remote.md`, *Prototype edges exist in the data model*), since that scan ran through `use_figma`; that link is a question, not a finding.
+**29. `skipInvisibleInstanceChildren` was `true` inside `use_figma`, and it hides the layers a reviewer most needs.** *Reported in issue #66; **reproduced 2026-10-27** (ledger below): `findAll` counted 1 text with the flag on and 2 with it set to `false`.* With it on, the invisible layers inside instances are skipped: **77 of 113 texts on one slide were missing** from a reading. A reader that must see hidden layers sets `figma.skipInvisibleInstanceChildren = false` explicitly, as its first line. This is the same trap as rule 16, a silent smaller result rather than an exception, and it is the reason a count taken through `use_figma` can disagree with one taken through REST. It **may** also bear on the 22% of instances that this library's own measurement found empty (`tools/figma-mcp-remote.md`, *Prototype edges exist in the data model*), since that scan ran through `use_figma`; that link is a question, not a finding.
 
-**30. Two smaller observations about the `use_figma` environment, not verified beyond it.** *Same provenance.* `figma.root.name` returned `"Document"` rather than the file's name, so a script that keys on it needs a fallback. ~~**A `use_figma` return is cut at 20 kB**~~ **Not seen on 2026-10-27, on the remote connector from a Claude Code session: a 30,000-character return arrived whole** (the ledger below). It may still hold in the reporting estate's environment, so a script that returns a full inventory should still write a digest and return the digest: a large return costs the caller its context whether or not it is cut.
+**30. Two smaller observations about the `use_figma` environment, not verified beyond it.** *Same provenance.* `figma.root.name` returned `"Document"` rather than the file's name, so a script that keys on it needs a fallback. ~~**A `use_figma` return is cut at 20 kB**~~ **Not seen on 2026-10-27, on the remote connector from a Claude Code session: a 30,000-character return arrived whole**, **and again on 2026-12-14** (the ledger below). It may still hold in the reporting estate's environment, so a script that returns a full inventory should still write a digest and return the digest: a large return costs the caller its context whether or not it is cut.
 
-## Reproduction ledger — which rules here are reported and not yet run (2026-10-26)
+## Reproduction ledger — which rules here were reported, and what the first run found (2026-10-26 and 27)
 
 **Rules 25 to 30, and the two failure modes under rule 20, were written down from another estate's
 report and marked *reported, not verified*.** That is rung 1 on the ladder in `tools/README.md`
@@ -455,7 +454,21 @@ does not. Neither word is written from memory.
 
 **First run, 2026-10-27.** Through the remote connector from a Claude Code session, on a scratch file the Composer allowed, in a Starter-plan team where he holds a Full seat. **Reproduced: 24, 25, 29 and the `"Document"` half of 30. Partly: 27. Contradicted on this route: the 20 kB cut in 30. Tried and not reproduced: 28.3. Blocked: 20. Unrunnable as a script: 26. Not run: 28.1 and 28.2, which need a REST token and a slot property.**
 
-**What the run changes.** Rule 29 is now a measured fact on this route and the one that matters most: a hidden text inside an instance is simply not counted until the flag is set to `false`. Rule 24 is a measured limit: stay under about 16 MP for `createImage`. **Rule 30's 20 kB cut did not happen here**, which does not make the Workshop wrong: its environment may differ from this one (another client, another return path). A claim that holds in one environment and not another is recorded as both, with each environment named.
+**Second run, 2026-12-14.** Through the remote connector from a Claude Code session, on **one scratch file the Composer named** (one empty page before and after; page children counted 0 at the end). Nine `use_figma` calls, each creating and removing its own scratch nodes. **Where a row above and a row here disagree, this run is the later reading.**
+
+| Rule | Quoted result |
+|---|---|
+| 20 | **Reproduced.** The write was *accepted* on this file (the 2026-10-27 file refused it). Read back, `[{"label":"note one","labelMarkdown":"note one"}]`: an annotation written with `labelMarkdown` alone returns **both** fields. Copying it onto a clone threw *"in set_annotations: Property "annotations" failed validation: Only one of label or labelMarkdown should be given. at index 0"*. `figma.annotations.getAnnotationCategoriesAsync()` returned 4 categories. **20c (a refused write) was not met on this file, so it is a property of the file or plan, not of the API** |
+| 24 | **Reproduced identically.** `exportAsync` 2× gave 37,517 bytes and `createImage` on it 3840×2160; `exportAsync` 3× gave 80,565 bytes and `createImage` on it threw *"in createImage: Image is too large"* |
+| 25 | **Figma half now reproduced.** On a text node holding a curly quote and an em-dash, `replace()` with a straight quote and with a hyphen each left the text unchanged, with no throw |
+| 27 | **Reproduced, overflow reached.** Parent fixed at 120 px: the text measured 15, then 60, then **375 px**, with its bottom at 383 px, while the parent stayed 120. The 2026-10-27 run had stopped at 75 px, inside the padding |
+| 28.3 | **Still not reproduced, four more conditions tried:** variants named `P=A` and `P=A`; two non-property names; mismatched property names `A=1` and `B=2`; mixed `P=A` and `no-equals`. `componentProperties` read without a throw on an instance of each set. The condition that produces the error is still unknown here |
+| 29 | **Reproduced again.** The flag read `true`; one visible and one hidden text counted 1 with it on and 2 with it off; restored |
+| 30 | **Again `"Document"`** for `figma.root.name` (the file is named AUDIT-Figma), and a **30,000-character return arrived whole**, `[00]` to `[29]` |
+
+**Not run:** 26 (not a script), 28.1 and 28.2 (need a REST token and a slot property). **Row status after two runs:** reproduced 20, 24, 25, 27, 29, and the `"Document"` half of 30; contradicted on this route, twice, the 20 kB cut in 30; not reproduced 28.3; unrunnable 26; not run 28.1 and 28.2.
+
+**What the first run changes.** Rule 29 is now a measured fact on this route and the one that matters most: a hidden text inside an instance is simply not counted until the flag is set to `false`. Rule 24 is a measured limit: stay under about 16 MP for `createImage`. **Rule 30's 20 kB cut did not happen here**, which does not make the Workshop wrong: its environment may differ from this one (another client, another return path). A claim that holds in one environment and not another is recorded as both, with each environment named.
 
 **Two deviations from the scripts printed below, for the record.** S30 returned a chunked 30,000-character string so the cut point would be readable, instead of the single 25,000-character string. S24 was run twice: once as printed, which passed at both scales as the ledger warned, and once feeding the exported PNGs to `createImage`, which is where the budget lives.
 
