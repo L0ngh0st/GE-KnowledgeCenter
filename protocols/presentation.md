@@ -103,6 +103,24 @@ shows everything and wrong on one that folds, where it would spend the only visi
 talking. **On a folding surface the claim comes first and attribution travels with it or below it.**
 A rendering preference does not outrank the reader's ability to see the point.
 
+## Calibration by reader domain — three bins for each detail
+
+*Added 2026-12-17 from issue #456. Whether a detail belongs is a function of who reads it and what it changes, so the test sorts each detail before it is written.*
+
+Every detail in a message falls into one of three bins:
+
+| Bin | What it is | Where it goes |
+|---|---|---|
+| **Taste** | a choice of look, tone, naming, structure or direction, where the reader has judgement | Show, at the depth the choice needs |
+| **Consequence** | a fact that changes a decision, a result or a risk the reader must act on | Show, briefly: what it does and what it costs |
+| **Implementation** | how the thing was built, checked or debugged, where only the builder needs it | **Tell** only, or the record |
+
+**Chair perspectives follow the same test.** A chair's view appears in a message only when it changes the answer or helps find a new way on the task. A chair's agreement with another chair adds nothing and is not shown.
+
+**An expert domain is not a reason to show more.** Where the reader is expert in a domain, detail in that domain is shown when it is a taste question. Where the reader is not, the consequence is shown and the mechanism is cut.
+
+This page sets no shape. How many lines, and which detail is shown first, stays with the reader's own Key.
+
 ## Relationship to existing surfaces
 Auditorium and Program are already "show" surfaces — numbered, ranked (descending), actionable. This generalizes that posture to *every* decision and result. The **Composer-authors invariant** is the *why*; this is *how it looks*.
 
