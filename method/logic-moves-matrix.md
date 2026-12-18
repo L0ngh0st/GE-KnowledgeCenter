@@ -33,14 +33,14 @@ Re-audit: 30 days — chosen short on purpose: the matrix is new and its empty c
 | Determinable, or his | **filled** | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched |
 | Admit, record, tell | **filled** | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched |
 | Recycle, never drop | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | **filled** |
-| Minimum Duet | **filled** | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched |
+| Minimum Duet | **filled** | not searched | not searched | **filled** | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched |
 | Interpret what an utterance does | **filled** | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched | not searched |
 
 Key: AF Agile Facilitator · AA Agile Auditor · UXD UX Designer · DE Design Engineer · AS Accessibility Specialist · SE Software Engineer · QA QA Engineer · UR User Researcher · SA Software Architect · RE Reliability Engineer · CD Content Designer · PO Product Owner.
 
 ## What the matrix shows, and what it does not
 
-Only five of sixty cells are filled: four in the Agile Facilitator's column and one in the Product Owner's. All five come from two pages; the other chair pages were not searched for each move. That shows how much of the chair pages has not been read against the moves, not how the chairs compare.
+Only six of sixty cells are filled: four in the Agile Facilitator's column, one in the Product Owner's, and one in the Design Engineer's. The Design Engineer cell comes from a machine-derived binding in `chairs/references-candidates.md`, which names the chair's corpus bindings; it is not a recommendation. The other fifty-four cells are not searched: the chair definitions and reference pages were searched for each move's wording and held no further assignment. That shows how much of the chair pages has not been read against the moves, not how the chairs compare.
 
 ## Recommended (Composer to accept or decline)
 
