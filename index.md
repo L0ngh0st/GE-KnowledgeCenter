@@ -487,3 +487,5 @@ validate a claim.**
 | `check_links.mjs` cannot tell a **route** from a **provenance marker** — when first counted, 111 bare names existed nowhere here: 108 provenance, and 3 links a reader would follow. **Re-counted 2026-09-24: 132** (119 on main, plus 13 once `#147` made the check read capitals). The 108/3 split was not re-derived | whether a markdown-linked bare name should fail the check while a cited one does not |
 
 Licensed CC BY-SA 4.0.
+
+| `method/chair-presentation-cards.md` | A first draft of one card per chair for the quorum that decides what reaches the Composer: the Agile Facilitator, the Content Designer and the Product Owner. Each card states the level the chair works at, the format it uses, and the mistake it makes when it goes too deep, drawn from the chair definitions and marked where it is an inference | Agile Facilitator, Content Designer, Product Owner | 2026-12-18 |
