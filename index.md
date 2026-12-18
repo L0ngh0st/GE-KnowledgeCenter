@@ -489,3 +489,4 @@ validate a claim.**
 Licensed CC BY-SA 4.0.
 
 | `method/chair-presentation-cards.md` | A first draft of one card per chair for the quorum that decides what reaches the Composer: the Agile Facilitator, the Content Designer and the Product Owner. Each card states the level the chair works at, the format it uses, and the mistake it makes when it goes too deep, drawn from the chair definitions and marked where it is an inference | Agile Facilitator, Content Designer, Product Owner | 2026-12-18 |
+| `method/logic-moves.md` | The first draft of a shared vocabulary of named logic moves, each drawn from a page already in the library, with the chairs that carry it. It is the bridge between chairs and the Composer; the matrix of chairs and moves is generated from it, not kept by hand | Agile Facilitator, Content Designer, Product Owner | 2026-12-18 |
