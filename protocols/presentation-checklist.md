@@ -16,6 +16,8 @@ sources:
 
 # The pre-send gate
 
+Re-audit: not applicable — this page is a gate whose checks are each derived in place; its one-word changes are checked against the presentation page, which carries its own clock.
+
 *The ten checks below are not ten rules. They are one rule under ten pressures. Seven are derived in full below; 9 to 11 joined on 2026-11-09 and sit after the pre-send list.*
 
 ---
