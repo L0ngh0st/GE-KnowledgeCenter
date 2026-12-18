@@ -189,11 +189,11 @@
   },
   {
    "path": "introduction.md",
-   "bytes": 6453,
-   "chars": 6449,
+   "bytes": 6468,
+   "chars": 6464,
    "lines": 79,
    "tail": "ot yet been run by a new Composer, and says so.\\n",
-   "sha256": "b22d06512dd5ea6b5c6970ef93071a415ec69b619b24f01f4b90b873e4f83140"
+   "sha256": "74afc90131922d38db25870ab24255e48512bc553169ee6bbc2aa34a4430d9c7"
   },
   {
    "path": "mandalas/border-chairs-principles.md",
@@ -1005,11 +1005,11 @@
   },
   {
    "path": "protocols/presentation-checklist.md",
-   "bytes": 17818,
-   "chars": 17679,
+   "bytes": 17833,
+   "chars": 17694,
    "lines": 308,
    "tail": "erent rendering transposes it in their own key.\\n",
-   "sha256": "b7474d70fda8401811139d15fdad5d8a420a00ad03086a9e9b208c54de63b554"
+   "sha256": "b99fbe1d92a31f76e357087de7496a1be719e0bfb1c19cabb5c8931abfd7ce08"
   },
   {
    "path": "protocols/presentation-surfaces.md",
@@ -1405,11 +1405,11 @@
   },
   {
    "path": "tutorial/your-first-session.md",
-   "bytes": 6230,
-   "chars": 6214,
+   "bytes": 6260,
+   "chars": 6244,
    "lines": 69,
    "tail": "w was not what it says. That has not been done.\\n",
-   "sha256": "4460d38e2c5bbab9e6f45e85b19725c0d804017436ad047786dc4b9b246724b8"
+   "sha256": "3338af209982d6104666c022a324c85b8ee95a22e14fd7ee4f3976872e4769d4"
   }
  ]
 }

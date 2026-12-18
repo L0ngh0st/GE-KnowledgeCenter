@@ -183,7 +183,7 @@ answer to that is to finish reading.
 
 **Count what renders**, not what was written: a wrapped line is a line, a table row is a line. **Code
 blocks, tables and artifacts are not counted** — the gate is on the prose around an artifact. **A
-`Tell` suspends it entirely.**
+`Tell` or `elaborate` suspends it entirely.**
 
 **So does a question from the Composer.** The count is on work handed back. An answer he asked for
 is given first, in full sentences, with its reasoning (core rule 6, `start.md` §4, added 2026-10-02).
