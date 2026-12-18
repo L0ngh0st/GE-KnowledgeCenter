@@ -205,6 +205,8 @@ Append an entry to the session journal (SESSION_LOG.md if the repo exists, other
 ## Tell / Tell me more
 After the orchestra **shows** a decision or result (clickable choices, a table, a visual), `Tell` expands the full reasoning, trade-offs, and sources behind it — the "tell" layer of Show-don't-tell (see `presentation.md`). Distinct from `Open score`, which reveals routing/which-musicians internals; `Tell` is about the *content's* reasoning. Used as a standalone reply, not a word mid-sentence. Single-use.
 
+**Ruled by the Composer 2026-12-17: `elaborate` is the same trigger.** A plain request for more of what was just shown ("elaborate", or any equivalent ask for more detail) gets the same full account as `Tell`. Nothing else changes: the account is still given only on request, never by default.
+
 ## Composer Key
 `Composer Key` reads, writes, or updates a subject about the Composer in their Composer Key — the whole personal layer.
 - `Composer Key` alone (or `Composer Key: show`) → show the current key, or a named subject.
