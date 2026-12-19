@@ -11,12 +11,14 @@ sources:
     title: "The pre-send gate, as this library holds it"
   - resource: https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/chairs/the-twelve-chairs.md
     title: "The twelve chairs, as this library holds them"
+  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/method/agile_auditor_catalog.md
+    title: "The Agile Auditor's detection catalog, which names the breaches of two moves"
 card: none
 ---
 
 # Logic moves matrix
 
-Audited 2026-12-19 against the two pages named in the list, with the chair reference pages searched by wording.
+Audited 2026-12-19 against the two pages named in the list and the Agile Auditor's catalog, with the chair reference pages searched by wording.
 
 Re-audit: 30 days — chosen short on purpose: the matrix is new and its empty cells are the work still to do.
 
@@ -31,17 +33,17 @@ Re-audit: 30 days — chosen short on purpose: the matrix is new and its empty c
 
 | Move | AF | AA | UXD | DE | AS | SE | QA | UR | SA | RE | CD | PO |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Determinable, or his | **filled** | none found | none found | none found | fits (half) | none found | none found | fits (half) | none found | none found | none found | none found |
+| Determinable, or his | **filled** | **filled** (watches for breaches) | none found | none found | fits (half) | none found | none found | fits (half) | none found | none found | none found | none found |
 | Admit, record, tell | **filled** | none found | none found | none found | none found | none found | none found | none found | none found | fits (admit, record; no chair holds "tell") | none found | none found |
 | Recycle, never drop | none found | none found | none found | none found | none found | none found | none found | none found | fits | none found | none found | **filled** |
-| Minimum Duet | **filled** | none found | fits | **filled** | none found | none found | fits (partial) | none found | none found | none found | none found | none found |
+| Minimum Duet | **filled** | **filled** (watches for breaches) | fits | **filled** | none found | none found | fits (partial) | none found | none found | none found | none found | none found |
 | Interpret what an utterance does | **filled** (discipline flagged unproven) | none found | none found | none found | none found | none found | none found | none found | none found | none found | none found | none found |
 
 Key: AF Agile Facilitator · AA Agile Auditor · UXD UX Designer · DE Design Engineer · AS Accessibility Specialist · SE Software Engineer · QA QA Engineer · UR User Researcher · SA Software Architect · RE Reliability Engineer · CD Content Designer · PO Product Owner.
 
 ## What the matrix shows, and what it does not
 
-Six of sixty cells are filled and six more fit by reading. The Design Engineer's filled cell rests on its definition in `chairs/the-twelve-chairs.md`: "Never plays solo — stricter than the general Minimum Duet, always paired with the UX Designer". The other forty-eight cells read "none found", which is not "no": a chair may use the move without a page saying so.
+Eight of sixty cells are filled and six more fit by reading. Two of the eight are the Agile Auditor's: `method/agile_auditor_catalog.md` lists "Minimum Duet violated" and "Determinable decision offered as a choice" among the patterns it fires on, so a library page names it as the chair that watches for a breach of each move. That is a watching role, not the carrying role the other cells name. The Design Engineer's filled cell rests on its definition in `chairs/the-twelve-chairs.md`: "Never plays solo — stricter than the general Minimum Duet, always paired with the UX Designer". The other forty-six cells read "none found", which is not "no": a chair may use the move without a page saying so.
 
 The six fits, each with the phrase it rests on:
 
@@ -52,7 +54,7 @@ The six fits, each with the phrase it rests on:
 - **Minimum Duet, UX Designer:** "self-triggers an Accessibility Specialist check before finalizing". A second voice before output.
 - **Minimum Duet, QA Engineer (partial):** "self-certification is a protocol violation". It bars self-certifying, not every single-voice message.
 
-The Agile Auditor was proposed for Determinable and dropped: its rule polices authority violations; it never asks whether a question is determinable. The Agile Facilitator's "Interpret" discipline is flagged unproven in its own definition.
+The Agile Auditor was first proposed for Determinable from its definition and dropped, because a policing rule does not ask whether a question is determinable. The catalog page above later named it as the watcher of that breach, which is why the cell is filled as a watching role. The Agile Facilitator's "Interpret" discipline is flagged unproven in its own definition.
 
 This matrix is the second pass after `method/logic-moves.md`, which names one source chair per move and left wider claims out. A strong reader proposed the fits from the definitions and reviewed this page; the Composer chose to record the source-backed cells by button in the 2026-12-19 session (untraced).
 
