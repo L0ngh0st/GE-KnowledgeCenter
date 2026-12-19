@@ -39,12 +39,18 @@ sources:
     title: "Cloudflare, Browser Run: a hosted browser for agents and what it says about bot identity, read on 2026-12-15"
   - resource: https://proxidize.com/api/md/blog/firecrawl-self-host-proxies/
     title: "A vendor post reporting 403 on a self-hosted Firecrawl, found by search, not read in full"
+  - resource: https://github.com/unclecode/crawl4ai/issues/2639
+    title: "Crawl4AI issue 2639, a user reports 'Blocked by anti-bot protection', unanswered, read on 2026-12-19"
+  - resource: https://github.com/unclecode/crawl4ai/issues/2616
+    title: "Crawl4AI issue 2616, a request to sign requests with Web Bot Auth, read on 2026-12-19"
+  - resource: https://developers.cloudflare.com/bots/concepts/bot/verified-bots/
+    title: "Cloudflare, verified bots and agent access policies, read on 2026-12-19"
 card: none
 ---
 
 # Why an agent's web request is refused, and the routes a site accepts
 
-Audited 2026-12-15 by User Researcher against https://blog.cloudflare.com/signed-agents/ (**partial**: sixteen pages and issue threads were read through a reading agent, not a browser; nothing was installed, run or sent to any site; comparison pages were seen only as search results).
+Audited 2026-12-19 by User Researcher against https://blog.cloudflare.com/signed-agents/ and https://github.com/unclecode/crawl4ai/issues/2616 (**partial**: twenty-two pages and issue threads were read through a reading agent, not a browser; nothing was installed, run or sent to any site; comparison pages were seen only as search results).
 
 Re-audit: 30 days — chosen short on purpose, not measured: Cloudflare pages changed as recently as 2026-07-15, and most of this page rests on them.
 
@@ -88,13 +94,17 @@ Stealth browsers and rotating proxies exist to defeat a block. That is getting a
 
 | Not read | What it would settle |
 |---|---|
-| Crawl4AI's own issue tracker | Whether its users meet the same refusals. Only forks and downstream projects turned up. |
 | Forums outside GitHub | Whether the feedback matches the issue threads. |
-| Cloudflare's bot-management FAQ | Whether a general Browser Run session identifies itself as a bot. The post says only its crawl feature is a signed agent that "does not bypass" bot protections. |
-| A person's own browser session | Whether it is treated like a person. One comparison says anti-bot systems flag even real browsers. |
-| Jina's hosted terms of use | What the hosted service permits commercially. |
+| A person's own browser session | Whether it is treated like a person. The Cloudflare pages read on 2026-12-19 do not say; they classify automation, not whether a human is present. One comparison says anti-bot systems flag even real browsers. |
+| Cloudflare's default for an unverified agent | The three bot pages read on 2026-12-19 state no default action for it. The bots FAQ address returned HTTP 404. |
+| Jina's hosted terms of use | What the hosted service permits commercially. The address tried, `jina.ai/terms/`, returned HTTP 404. |
+
+## Read on 2026-12-19, from the card's open items
+
+- **Crawl4AI's own tracker, page one of a search of 163 results:** the refusal pattern is **partly confirmed**. Issue 2639 reports "Blocked by anti-bot protection" and has no answer, and its error comes from Crawl4AI's own check for script-only pages, so it does not show a site refusing. Issue 2616 asks for Web Bot Auth signing so sites can verify the crawler; a maintainer replied "We'll discuss it as a team and get back to you here once we've decided", so nothing is decided. No 403 or Cloudflare refusal was confirmed. Pages two onward were not read.
+- **Cloudflare, verified bots:** a verified bot is one that "is transparent about who it is and what it does" and obeys robots.txt and reasonable rates; all customers can set "AI Crawler and Agent access policies" to block or allow. An agent is "Automated activity acting in real time on a person's behalf". This supports the page's reading that identity is what a site checks.
 
 ## Recommended (Composer to accept or decline)
 
-- **User Researcher** — read the "Not read" rows from primary sources, then write one partial tool page per candidate. Status: proposed.
+- **User Researcher** — read the remaining "Not read" rows from primary sources, then write one partial tool page per candidate. Status: proposed.
 - **Software Engineer** — give any agent of this estate that fetches pages an honest identity first, and sign it only if it is operated as a service. Status: proposed.
