@@ -3391,3 +3391,7 @@ He asked me to check GitHub for the Figma audit from his professional account. I
 ## 2026-12-15 — The Figma router page's clock ruled (#450)
 
 He ruled by button that `tools/figma.md` carries `Re-audit: not applicable`, since a router holds no finding of its own and each row's clock lives on the page it points to (Composer, 2026-12-15, untraced). The three edits left out of the audit merge are applied: the code-layers row, a row for the evolution page, and the account flags read true on all three plans on 2026-12-14. The old open question in `index.md`, "does a router page owe an Audited date", is removed as decided. The 30-day line the page used to carry is gone; `tools/README.md` no longer asserted it.
+
+## 2026-12-19 — Logic moves matrix: seven cells filled from the chair definitions (PR open)
+
+He asked a strong reader to propose which chairs carry the five logic moves. Its proposals rested on cut quotes, so I read the twelve definitions in full and searched the ten reference pages by wording; the pages are outside field notes and added nothing. The full lines changed two proposals: the Software Architect carries Recycle (it surfaces open objectives at pauses), and the Agile Auditor guards the "his" half of Determinable. He chose all source-backed cells (Composer, 2026-12-19, untraced). The matrix now holds 13 of 60 filled; the rest read "none found". Two caveats stay in the page: no chair holds "tell", and the Agile Facilitator's Interpret discipline is flagged unproven in its own definition. Not merged until he reads it.
