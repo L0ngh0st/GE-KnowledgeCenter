@@ -41,7 +41,7 @@ Key: AF Agile Facilitator · AA Agile Auditor · UXD UX Designer · DE Design En
 
 ## What the matrix shows, and what it does not
 
-Six of sixty cells are filled and six more fit by reading. The Design Engineer's filled cell comes from a machine-derived binding in `chairs/references-candidates.md`, which may not meet "assigns"; that is flagged, not changed here. The other forty-eight cells read "none found", which is not "no": a chair may use the move without a page saying so.
+Six of sixty cells are filled and six more fit by reading. The Design Engineer's filled cell rests on its definition in `chairs/the-twelve-chairs.md`: "Never plays solo — stricter than the general Minimum Duet, always paired with the UX Designer". The other forty-eight cells read "none found", which is not "no": a chair may use the move without a page saying so.
 
 The six fits, each with the phrase it rests on:
 
