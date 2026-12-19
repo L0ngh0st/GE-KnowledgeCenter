@@ -40,7 +40,7 @@ Each move is drawn from a page in the library, and the source column names where
 
 - The matrix of chairs against moves. It is generated from this list once the list is agreed.
 - Moves from pages not yet merged. The three-bin section of `protocols/presentation.md` (PR #457) and the intake method (PR #459) are not yet in the library and are not used here.
-- Any claim about which chair uses a move beyond the one named in its source.
+- Any claim about which chair uses a move beyond the one named in its source. The later pass is `method/logic-moves-matrix.md`, which marks such readings as "fits", never "filled".
 
 ## Recommended (Composer to accept or decline)
 
