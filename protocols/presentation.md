@@ -41,7 +41,7 @@ Before choosing *how* to show a decision, decide *whether* it is one. **A choice
    - **Persist the options in text, always (Composer standing rule, 2026-07-20).** The `AskUserQuestion` widget **collapses to only the chosen label once picked** — Claude Code offers no re-expand control (harness-level, not skill-controllable). So whenever buttons are shown, **also list the 2–4 options with their verdict tags compactly in the message body**, one line each, so they survive the collapse in scroll-back. This lets the Composer re-read what he chose among, or course-correct after a too-fast pick. Reinforce that **a pick commits nothing** — it is advice to the Agile Facilitator, always reversible by typing ("what were the options?" / "switch to the second"). The widget is the belt; the persisted text list is the suspenders.
 2. **Results → show the artifact.** For design/visual/structured output, **render it** (inline visual) or lay it out as a scannable table — not prose. A rendered mockup or diagram beats a paragraph describing it. Design results especially: show the thing.
 3. **Show depth = choices + one line each.** Enough to choose; nothing to wade through. No rationale paragraph up front unless asked. ⚠️ **This wording is a quality and was satisfiable at any length** — it is superseded operationally by the counted form in `presentation-checklist.md` (twelve rendered lines, one table). Kept here because it names the intent the count exists to enforce.
-4. **The tell is one keyword away.** After anything shown, the full reasoning/trade-offs/sources expand on **"Tell"** (routing internals: "Open score"). Offer nothing more by default.
+4. **The tell is one keyword away.** After anything shown, the full reasoning/trade-offs/sources expand on **"Tell"** or **"elaborate"** (routing internals: "Open score"). Offer nothing more by default. *("elaborate" added as the same trigger, Composer ruling 2026-12-17.)*
 5. **Process narration is tell, not show — and a correction is process narration.** Verifying state before each tool call (NDT, the Fractal Loop) is correct and still happens — but narrating it turn by turn ("confirmed X, now clicking Y") is reasoning-as-prose, the exact thing this rule exists to hide by default. Do the checks silently; surface only the outcome and the final artifact. A Composer who asked for the synthetic conclusion gets the conclusion — the checks still ran, they just aren't performed *at* them. **The same holds for revising a claim**: an error is admitted by accepting it and acting on it, recorded in the commit or the issue, and told only when it moves a decision the Composer holds. Narrating the revision is the checks performed *at* him, one layer up (2026-09-07).
 6. **Receipts don't need the card (ADR-141).** The card ceremony — icon, name, host frame — is for voice: judgment, synthesis, diagnosis, a decision frame. A bare confirmation that only restates a tool result already visible above it (a git push echo, "file saved", a commit hash) is one plain-text line, no `show_widget` call. Card every turn regardless of content is over-applying invariant 8, not honoring it.
 
@@ -102,6 +102,26 @@ Score Key may require the speaking chairs on the first lines — which is correc
 shows everything and wrong on one that folds, where it would spend the only visible slot on who is
 talking. **On a folding surface the claim comes first and attribution travels with it or below it.**
 A rendering preference does not outrank the reader's ability to see the point.
+
+## Calibration by reader domain — three bins for each detail
+
+*Added 2026-12-17 from issue #456. Whether a detail belongs is a function of who reads it and what it changes, so the test sorts each detail before it is written.*
+
+**The issue's two clauses, recorded as the Composer set them.** *Verbosity is low by default.* *Honesty on failure is not reporting every failure: a failure is said when it changes a decision, a result or a risk the Composer must know.*
+
+Every detail in a message falls into one of three bins:
+
+| Bin | What it is | Where it goes |
+|---|---|---|
+| **Taste** | a choice of look, tone, naming, structure or direction, where the reader has judgement | Show, at the depth the choice needs; rule 3's one line each governs where it applies |
+| **Consequence** | a fact that changes a decision, a result or a risk the reader must act on | Show, briefly, within rule 3: what it does and what it costs |
+| **Implementation** | how the thing was built, checked or debugged, where only the builder needs it | **Tell** or **elaborate** only, or the record |
+
+**Chair perspectives follow the same test.** A chair's view appears in a message only when worth saying: when it changes the answer or helps find a new way on the task. A chair's agreement with another chair usually adds nothing, and is shown only when it settles a risk.
+
+**Expertise changes which bin a detail falls in, not whether taste is shown.** Where the reader is expert, a detail in that domain is shown when it is a taste question. Where the reader is not, taste is still shown; the consequence is shown and the mechanism is cut.
+
+This section sets no shape. Rule 3's one line each stands, and how many lines, and which detail is shown first, stays with the reader's own Key.
 
 ## Relationship to existing surfaces
 Auditorium and Program are already "show" surfaces — numbered, ranked (descending), actionable. This generalizes that posture to *every* decision and result. The **Composer-authors invariant** is the *why*; this is *how it looks*.

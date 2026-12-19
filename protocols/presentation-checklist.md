@@ -16,6 +16,8 @@ sources:
 
 # The pre-send gate
 
+Re-audit: not applicable — this page is a gate whose checks are each derived in place; its one-word changes are checked against the presentation page, which carries its own clock.
+
 *The ten checks below are not ten rules. They are one rule under ten pressures. Seven are derived in full below; 9 to 11 joined on 2026-11-09 and sit after the pre-send list.*
 
 ---
@@ -183,7 +185,7 @@ answer to that is to finish reading.
 
 **Count what renders**, not what was written: a wrapped line is a line, a table row is a line. **Code
 blocks, tables and artifacts are not counted** — the gate is on the prose around an artifact. **A
-`Tell` suspends it entirely.**
+`Tell` or `elaborate` suspends it entirely.**
 
 **So does a question from the Composer.** The count is on work handed back. An answer he asked for
 is given first, in full sentences, with its reasoning (core rule 6, `start.md` §4, added 2026-10-02).

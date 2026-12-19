@@ -45,7 +45,7 @@ You write in plain language. These words are worth knowing first; each is define
 | a chair's name alone, e.g. `UX Designer` | Talks to that one chair, unmixed, until you type `Dismiss` |
 | `Auditorium` | One question, twelve ideas, ranked, so you see what the whole room would say |
 | `Program: 3, 1` | Plays numbered options you were shown, in that order; the others are postponed, not lost |
-| `Tell` | Expands the reasoning behind what you were just shown; the orchestra shows the result first and keeps the long account back until you ask |
+| `Tell` or `elaborate` | Expands the reasoning behind what you were just shown; the orchestra shows the result first and keeps the long account back until you ask |
 | `Play mute` / `Play loud` | Advising only, nothing executed / back to normal |
 | `Fortissimo` | Uses the strongest reasonable model for a decision that carries real stakes |
 | `Make it so` | Executes the plan you just agreed, without asking again |

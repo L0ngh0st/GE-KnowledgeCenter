@@ -46,7 +46,7 @@ Reply with two numbers from the table, for example `Program: 3, 1`. **You should
 
 ## 7. Ask for the reason
 
-Right after a result, type `Tell`. **You should see** the longer account behind it: the reasoning, trade-offs and sources. The orchestra shows you the result first and keeps the long account back; `Tell` is how you ask for it.
+Right after a result, type `Tell` or `elaborate`. **You should see** the longer account behind it: the reasoning, trade-offs and sources. The orchestra shows you the result first and keeps the long account back; `Tell` or `elaborate` is how you ask for it.
 
 ## 8. Ask for counsel without action
 
