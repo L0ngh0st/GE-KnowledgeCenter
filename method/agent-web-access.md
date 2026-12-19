@@ -49,6 +49,14 @@ sources:
     title: "Crawl4AI pull request 2723, whose description states the anti-bot check's size and text thresholds, read on 2026-12-19"
   - resource: https://developers.cloudflare.com/bots/concepts/bot/
     title: "Cloudflare, bot concepts, where an agent is defined, read on 2026-12-19"
+  - resource: https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/
+    title: "Cloudflare, AI Crawler and Agent access policies, read on 2026-12-19"
+  - resource: https://developers.cloudflare.com/bots/concepts/bot-score/
+    title: "Cloudflare, bot scores, read on 2026-12-19"
+  - resource: https://jina.ai/legal/
+    title: "Jina, legal page holding the terms and conditions, read on 2026-12-19"
+  - resource: https://jina.ai/reader/
+    title: "Jina, the Reader page with its limits, read on 2026-12-19"
 card: none
 ---
 
@@ -56,7 +64,7 @@ card: none
 
 Audited 2026-12-15 by User Researcher against https://blog.cloudflare.com/signed-agents/ (**partial**: sixteen pages and issue threads were read through a reading agent, not a browser; nothing was installed, run or sent to any site; comparison pages were seen only as search results).
 
-Partial follow-up 2026-12-19: through a reading agent, six pages read (Crawl4AI issues 2639 and 2616 and pull request 2723, and Cloudflare's bots overview, bot concepts and verified-bots pages), with each quoted string checked verbatim against its page; then Crawl4AI's search pages two to seven, and issues 170 and 1493, whose key strings were checked verbatim by a second reading agent. Issues 1757, 1019 and 278 are the first agent's report, paraphrased and not checked. The audit date above is not moved, because the sixteen earlier pages were not read again.
+Partial follow-up 2026-12-19: through a reading agent, six pages read (Crawl4AI issues 2639 and 2616 and pull request 2723, and Cloudflare's bots overview, bot concepts and verified-bots pages), with each quoted string checked verbatim against its page; then Crawl4AI's search pages two to seven, and issues 170 and 1493, whose key strings were checked verbatim by a second reading agent. Issues 1757, 1019 and 278 are the first agent's report, paraphrased and not checked. The Cloudflare access-policy and bot-score pages and Jina's legal and Reader pages were read the same day through reading agents and are not checked verbatim. The audit date above is not moved, because the sixteen earlier pages were not read again.
 
 Re-audit: 30 days — chosen short on purpose, not measured: Cloudflare pages changed as recently as 2026-07-15, and most of this page rests on them.
 
@@ -101,15 +109,18 @@ Stealth browsers and rotating proxies exist to defeat a block. That is getting a
 | Not read | What it would settle |
 |---|---|
 | Forums outside GitHub | Whether the feedback matches the issue threads. |
-| A person's own browser session | Whether it is treated like a person. The Cloudflare pages read on 2026-12-19 do not say; they classify automation, not whether a human is present. One comparison says anti-bot systems flag even real browsers. |
+| A person's own browser session | Whether it is treated like a person. The Cloudflare pages read on 2026-12-19 name no rule for it. They define an agent as automation acting on a person's behalf, and say a bot score of 99 means Cloudflare is quite certain a request came from a human. One comparison says anti-bot systems flag even real browsers. |
 | Whether a general Browser Run session identifies itself as a bot | Still unread: the bots FAQ address returned HTTP 404. The Browser Run post says only its crawl feature is a signed agent that "does not bypass" bot protections. |
-| Cloudflare's default for an unverified agent | The three bot pages read on 2026-12-19 state no default action for it. |
-| Jina's hosted terms of use | What the hosted service permits commercially. The address tried, `jina.ai/terms/`, returned HTTP 404. |
+| What an unverified agent meets on a site with default settings | Partly answered: see the section below. The pages state the AI access policy defaults for new domains and say each policy covers matching unverified bots, but not how a bot is matched, and other Cloudflare bot features were not read. So the gap exists on default sites too. |
+| Jina's other terms and the Reader FAQ | The terms were read, not a Reader FAQ: the Reader page has none, and no acceptable use page was found in the part of the legal page that was read. |
 
 ## Read on 2026-12-19, from the card's open items
 
 - **Crawl4AI's own tracker, search pages one to seven (163 results; page eight returned none):** the refusal pattern is **confirmed in two older threads** and **not seen in the newest**. Of the 31 threads about blocking on pages two to seven, two show a real site refusing the crawler, and their key strings were checked verbatim against the pages: issue 170 (October 2024), whose headers read `status_code=403` and `'server': 'AkamaiGHost'`, and issue 1493 (September 2025), whose log reads "Verifying you are human. This may take a few seconds." The maintainer's closing comment on 1493, dated 2026-03-07, reads "Cloudflare bot detection is site-specific and not a crawl4ai bug." and goes on to name stealth mode, the undetected browser adapter and a CAPTCHA solving service. On 170 the maintainer said the site could be crawled with headless turned off. Issues 1757 and 1019 describe a Cloudflare block as reported by the reading agent, with no log or status code attached; issue 278 is a 403 from the user's own Crawl4AI server, as the agent reported, and is not a site refusal. About ten of the newest threads, judged from their titles only, appear to concern Crawl4AI's own anti-bot check and the 403 its server returns to its own callers when the check fires; if so, they are not site refusals. Issue 2639 is one of the newest, and its error, "Structural: no_content_elements, script_heavy_shell (7464 bytes, 95 chars visible)", comes from that check, which pull request 2723 describes as treating "a page under 5 KB with fewer than 50 visible characters as blocked". Issue 2616 asks for Web Bot Auth signing so sites can verify the crawler; a maintainer replied "We'll discuss it as a team and get back to you here once we've decided", so nothing is decided. **Not checked:** 26 of the 31 threads were read from their listing line only, and the contents of issues 1757, 1019 and 278 are the reading agent's report, not checked verbatim.
 - **Cloudflare, verified bots:** a verified bot is one that "is transparent about who it is and what it does" and obeys robots.txt and reasonable rates; all customers can set "AI Crawler and Agent access policies" to block or allow. An agent is "Automated activity acting in real time on a person's behalf". This supports that Cloudflare's verification rests on declared identity together with behaviour: the same page requires that the bot "obeys `robots.txt` and crawl directives, maintains reasonable request rates".
+
+- **Cloudflare, AI Crawler and Agent access policies and bot scores, read through a reading agent and not checked verbatim:** for a new domain the Search, Agents and Training policies all default to allow. Each policy applies to verified bots with that behaviour and to matching unverified bots; the page does not say how an unverified bot is matched. Personal Agents inherit the Agents policy by default, and Cloudflare recommends allowing them. A request with a missing or empty User-Agent header gets a bot score of 1 from the Heuristics engine, which applies to Enterprise Bot Management only. This page infers that a new domain left on the default AI access policies does not block agents by those policies. The defaults are stated for new domains only, and other Cloudflare bot features, such as Bot Fight Mode, firewall rules and rate limits, were not read.
+- **Jina's terms, read through a reading agent and not checked verbatim, at https://jina.ai/legal/ (last modified 2026-05-04; the page itself says the terms were written before Jina GmbH was acquired by Elastic and may no longer reflect current data processing):** the terms bar using automated methods to extract data from Jina's own website or services, which this page reads as aimed at Jina's site and not at what Reader fetches; they make the customer solely responsible for checking that fetched material is lawfully accessible, and they bar using the output to build a competing service. The Reader page states its rate limits (20 requests a minute without a key, 500 with a free key). Neither the Reader page nor the part of the legal page that was read (about 40,000 of its 65,359 characters, including the terms) says anything about robots.txt, honoring a site's blocks, or fetching logged-in content. The rest of the legal page was not read. **A search summary said Reader does not circumvent site defences and honors blocks; what was read does not say so, so this page does not state it.**
 
 ## Recommended (Composer to accept or decline)
 
