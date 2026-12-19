@@ -50,7 +50,7 @@ The six fits, each with the phrase it rests on:
 
 - **Determinable, Accessibility Specialist (half):** "state no criterion number or ratio without verifying it this session". It covers the "found by looking" half, not the hand-over to the Composer.
 - **Determinable, User Researcher (half):** "Output: findings + options + sources — never a recommendation". It covers the "his to decide" half.
-- **Admit, record, tell, Reliability Engineer:** "incident response with blameless postmortems". It covers admit and record; no chair holds "tell only when it moves a decision".
+- **Admit, record, tell, Reliability Engineer:** "incident response with blameless postmortems", and its page `method/reliability-shape.md` step 4: "A written record of the incident, its impact, what was done, root causes and follow-up actions; blameless". It covers admit and record, for service incidents; reading it as the orchestra's own errors is this page's author's reading, which is why the cell stays "fits". No chair holds "tell only when it moves a decision".
 - **Recycle, Software Architect:** "surfaces them at natural pauses". It keeps open objectives alive; it does not record what a quorum left out.
 - **Minimum Duet, UX Designer:** "self-triggers an Accessibility Specialist check before finalizing". A second voice before output.
 - **Minimum Duet, QA Engineer (partial):** "self-certification is a protocol violation". It bars self-certifying, not every single-voice message.
