@@ -1,7 +1,7 @@
 ---
 type: Method
 title: "Page size on first read: what the Library measures, what no surface has yet been measured to cut, and the budget it will not set until one is"
-description: "The index grew from 78,136 to 93,992 bytes in fifteen days, and the one surface known to cut pages was tested at the smaller size. This page records the sizes, states the cut point is unmeasured, and proposes a budget set from a measured cut and a warning check, not a guessed number"
+description: "The index grew from 78,136 to 93,992 bytes in fifteen days, and the Quick page reader, the open case, is untested on it. This page records the sizes, states that no cut point is measured, and proposes a budget set from a measured cut and a warning check, not a guessed number"
 status: draft
 serves: [Software Architect, Reliability Engineer, Agile Facilitator]
 card: none
@@ -24,22 +24,22 @@ Re-audit: 30 days — chosen short on purpose: the index grows with every merged
 
 A session that cannot run a shell reads a page through a reader that may cut it. The Library proves a page arrived whole with the manifest, which holds the length and the tail of each page. That proof works only if the reader reaches the page at all.
 
-The first page a surface reaches is the one it cannot skip. `index.md` says it is the only route into the library, so a cut index hides every page below the cut.
+The first page a surface reaches is the one it cannot skip. `index.md` line 84 says: "This index remains the only route into the library". If that holds, a cut index would hide every page below the cut.
 
 ## What is measured
 
 Sizes on 2026-12-20, from `manifest.json`, in bytes.
 
-| Page | Bytes | Why it is read first |
+| Page | Bytes | Why listed |
 |---|---|---|
-| `index.md` | 93,992 | The only route in |
-| `mandalas/border-chairs-protocols.md` | 76,881 | A map, read when a chair or a protocol is looked up |
-| `tools/figma-method.md` | 56,631 | A tool page |
-| `principles/core-principles.md` | 52,842 | The principles every session reads |
-| `mandalas/border-protocols-principles.md` | 51,379 | A map |
-| `start.md` | 14,569 | The routing card, fetched first by the detection step |
+| `index.md` | 93,992 | The index says it is the only route in |
+| `mandalas/border-chairs-protocols.md` | 76,881 | Large; a map |
+| `tools/figma-method.md` | 56,631 | Large; a tool page |
+| `principles/core-principles.md` | 52,842 | Large; a principles page |
+| `mandalas/border-protocols-principles.md` | 51,379 | Large; a map |
+| `start.md` | 14,569 | The routing card the detection step fetches |
 
-On 2026-12-05 the index was 78,136 bytes, the figure the Workshop recorded when the Quick page reader was tested. It is 15,856 bytes larger today, 20 per cent more in fifteen days.
+On 2026-12-05 the index was 78,136 bytes, the figure on the Workshop's card GE-Workshop#445, which calls the Quick page reader on the index the open case. It is 15,856 bytes larger today, 20 per cent more in fifteen days.
 
 ## What is not measured
 
@@ -60,4 +60,7 @@ It does not split or shrink the index. That changes how every instance reaches a
 
 - **Composer** — run the Quick reader against `index.md` and report where it stops. Status: proposed.
 - **Software Architect** — once a cut point is known, set the budget and the margin with the Composer. Status: proposed.
+- **Workshop** — rule whether the detection step should probe the index as well as the card, which changes the floor's text. Status: proposed.
+- **Reliability Engineer** — own the warning check's proof line, so a page past budget cannot go unseen. Status: proposed.
+- **Agile Facilitator** — carry the hand step to the Composer and the ruling to the Workshop. Status: proposed.
 - **Software Engineer** — add the warning check to `check_okf.mjs` after the budget exists, through an open PR for a strong read. Status: proposed.
