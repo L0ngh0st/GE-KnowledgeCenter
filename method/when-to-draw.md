@@ -52,6 +52,20 @@ The first use is the reply that carried this page's request: the study's map of 
 
 **A measure, written before use, which he may change.** *We'll know it worked when, over the next five layout or proportion choices put to him, he answers the first question without asking for a restatement, read on 2026-12-22.* A restatement request counts as a miss. **The loop closes only if the five are counted from the record, not remembered** (`method/build-measure-learn.md`), and **five choices on one scorer is a pattern, not a rate.**
 
+## The reading of 2026-12-22: the five were not reached
+
+**Three clear layout choices were found since this page was written, not five, so the measure cannot be read.** Counted from the session transcripts on the Composer's machine: the button questions since 2026-12-08, filtered by layout words. Choices asked in plain prose, or on another surface, were not searched.
+
+All three were about the home dashboard, on 2026-12-11, in the Tower instance's session:
+
+| Choice | Drawn | Restatement asked | What happened |
+|---|---|---|---|
+| Browser zoom, or cut the board to five rows | No | No | He picked zoom, then showed that zoom did not fit the board: the options were wrong |
+| Move one section beside another, or accept the scroll | No | No | He did not pick; he proposed a new board instead |
+| One flat grid, or four section frames | No | No | He picked at once |
+
+**No restatement was asked, and nothing was drawn, so these three say nothing about drawing.** What they do show: the rule did not reach the choices it was written for. This page is fetched, not resident, and whether that session had read it was not checked. A fourth question, whether to start a clean board, was left out as a go-ahead and not a layout choice.
+
 ## What this page does not do
 
 It does not decide a layout, rank a drawing tool or add a gate. **It does not claim the example's product behaviour beyond the screenshot he sent**: that the reply drew inline is read from the picture, not from the product's documentation.

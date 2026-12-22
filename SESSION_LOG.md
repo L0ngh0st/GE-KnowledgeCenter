@@ -3419,3 +3419,7 @@ The Composer started one fresh session to work #446 alone, so the two-session ru
 ## 2026-12-22 — E7, what the Library could still author (GE-Workshop#334, #445, Forgejo)
 
 He asked to continue the Knowledge Center's epic; this session took that as E7. Two questions the Workshop had put to the Library on the skill card on 2026-11-21 were still unanswered and are answered there as a proposal: an activation count only where a host chooses the skill itself, and three countable cases, with and without the skill, on three model tiers. On the reader card, one finding on the Workshop's proposed index check: it rests on a manifest that no gate keeps current. Left in E7: the Quick reader hand step, the skill upload (GE-Workshop#243) and the Workshop's and his answers.
+
+## 2026-12-22 — The when-to-draw measure, read on its date (#346)
+
+He chose this subject over the epic. The measure asked for five layout choices put to him since 2026-12-08; three were found in the button questions of the local transcripts, all on the home dashboard on 2026-12-11. None was drawn and none drew a restatement request, so the measure is not read and says nothing about drawing. The result is on `method/when-to-draw.md`. What happens to the card is his.
