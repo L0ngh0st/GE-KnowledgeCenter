@@ -435,7 +435,7 @@ Serendipity is a method, not idle drift: some of the best work has no fixed targ
 
 ## Taste is a measurement boundary — walls, never warmer or colder (2026-12-12)
 
-**Ruled by the Composer, 2026-12-12 (card #213, untraced).** The Composer Principle says the human judges taste. This gives it a mechanism, not only a courtesy.
+**Ruled by the Composer, 2026-12-12 (card #213, ADR-420, GE-KnowledgeCenter#412).** The Composer Principle says the human judges taste. This gives it a mechanism, not only a courtesy.
 
 His words, 2026-09-03: *"Taste is feeling the chaos theory variable without analysing it — knowing the quantic state without probing and fixing it."*
 
