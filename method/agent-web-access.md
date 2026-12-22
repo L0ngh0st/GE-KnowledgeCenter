@@ -1,7 +1,7 @@
 ---
 type: Method
 title: "Why an agent's web request is refused, and the routes a site accepts"
-description: "The site's side of agent web access: three reasons a plain request fails, the routes a site accepts (an API, a signed agent, markdown on request, declared rules, payment), what two open-source and hosted crawlers do when a site says no, and the workaround this library does not write up"
+description: "The site's side of agent web access: three reasons a plain request fails, the routes a site accepts (an API, a signed agent, markdown on request, declared rules, payment), what two open-source and hosted crawlers do when a site says no, what an unverified agent meets on a Cloudflare site, and the workaround this library does not write up"
 status: draft
 claim_level: documented
 serves: [User Researcher, Software Engineer]
@@ -104,7 +104,7 @@ Audited 2026-12-15 by User Researcher against https://blog.cloudflare.com/signed
 
 Partial follow-up 2026-12-19: through a reading agent, six pages read (Crawl4AI issues 2639 and 2616 and pull request 2723, and Cloudflare's bots overview, bot concepts and verified-bots pages), with each quoted string checked verbatim against its page; then Crawl4AI's search pages two to seven, and issues 170 and 1493, whose key strings were checked verbatim by a second reading agent. Issues 1757, 1019 and 278 were then the first agent's report, paraphrased and not checked; all three were read as excerpts on 2026-12-22, with these results: 278 is the 403 of the user's own Crawl4AI server, as the maintainer explains in the thread, and is not a site refusal; 1019 reports a Cloudflare check on one site, with no log or status code seen in the excerpt, and is not counted below; 1757 is quoted below. The Cloudflare access-policy and bot-score pages and Jina's legal and Reader pages were read the same day through reading agents and are not checked verbatim; the tail of Jina's legal page was read in a second fetch that, as the agent reported, returned its text directly. The audit date above is not moved, because the sixteen earlier pages were not read again.
 
-Second follow-up 2026-12-22, one session with no reading agent: the pages were fetched as text with a plain HTTP client that named itself as a research reader, so requests did reach those sites, and a script called GitHub's API. Cloudflare's feature pages, two n8n forum threads in part, were read, and every Crawl4AI issue the search returns was fetched and scanned by script; the quoted strings below were matched against the fetched text. Cloudflare's own community forum answered that client with HTTP 403 and a "Just a moment..." page, and was not tried again.
+Second follow-up 2026-12-22, one session with no reading agent: the pages were fetched as text with a plain HTTP client that named itself as a research reader, so requests did reach those sites, and a script called GitHub's API. Cloudflare's feature pages were read, two n8n forum threads were read in part, and every Crawl4AI issue the search returns was fetched and scanned by script; the quoted strings below were matched against the fetched text. Cloudflare's own community forum answered that client with HTTP 403 and a "Just a moment..." page, and was not tried again.
 
 Re-audit: 30 days — chosen short on purpose, not measured: Cloudflare pages changed as recently as 2026-07-15, and most of this page rests on them.
 
