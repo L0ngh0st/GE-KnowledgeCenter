@@ -1,7 +1,7 @@
 ---
 type: Method
 title: "When to draw — a layout, a proportion or a comparison is drawn and not described, with three lines beside it (UX Designer, Agile Facilitator, Content Designer)"
-description: "The Composer's rule that GE shows information the most effective way and says more in fewer words: when a choice is about layout, proportion, structure, flow or a comparison of options, draw the options with the current state as the first, then write three lines (the recommendation, why, and the one question); what counts as a drawing on each surface this estate works on, what a drawing is not (not evidence, not a replacement for the fact read), the visitors trained on the drawing tools, and a measure written before use; a proposal for the Composer to judge, from one example and one first use"
+description: "The Composer's rule that GE shows information the most effective way and says more in fewer words: when a choice is about layout, proportion, structure, flow or a comparison of options, draw the options with the current state as the first, then write three lines (the recommendation, why, and the one question); what counts as a drawing on each surface this estate works on, what a drawing is not (not evidence, not a replacement for the fact read), the visitors trained on the drawing tools, and a measure written before use; a proposal for the Composer to judge, from one example and one first use; its measure was not read on its date, only three choices being found"
 status: draft
 card: none
 serves: [UX Designer, Agile Facilitator, Content Designer, Design Engineer]
@@ -51,6 +51,20 @@ Draw when the choice is about **layout, proportion, structure, flow, state or a 
 The first use is the reply that carried this page's request: the study's map of which visit can run where, drawn in text with a one-line key, after his example. **One use is not a measure.**
 
 **A measure, written before use, which he may change.** *We'll know it worked when, over the next five layout or proportion choices put to him, he answers the first question without asking for a restatement, read on 2026-12-22.* A restatement request counts as a miss. **The loop closes only if the five are counted from the record, not remembered** (`method/build-measure-learn.md`), and **five choices on one scorer is a pattern, not a rate.**
+
+## The reading of 2026-12-22: not read, only three choices found
+
+**Three clear layout choices were found since this page was written, not five, so the measure cannot be read.** Counted from the session transcripts on the Composer's machine: the button questions since 2026-12-08, filtered by layout words. Choices asked in plain prose, or on another surface, were not searched.
+
+All three were about the home dashboard, on 2026-12-11, in the session of the instance that looks after the Composer's server:
+
+| Choice | Drawn | Restatement asked | What happened |
+|---|---|---|---|
+| Browser zoom, or cut the board to five rows | No | No | He picked zoom, then showed that zoom did not fit the board: the options were wrong |
+| Move one section beside another, or accept the scroll | No | No | He did not pick; he proposed a new board instead |
+| One flat grid, or four section frames | No | No | He picked at once |
+
+**No restatement was asked, and nothing was drawn, so these three say nothing about drawing.** What they do show is narrower: in these three, the choice was put without a drawing. This page is fetched, not resident, and whether that session had read it was not checked. A fourth question, whether to start a clean board, was left out as a go-ahead and not a layout choice.
 
 ## What this page does not do
 
