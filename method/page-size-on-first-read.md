@@ -1,7 +1,7 @@
 ---
 type: Method
 title: "Page size on first read: what the Library measures, what no surface has yet been measured to cut, and the budget it will not set until one is"
-description: "The index grew from 78,136 to 93,992 bytes in fifteen days, and the Quick page reader, the open case, is untested on it. This page records the sizes, states that no cut point is measured, and proposes a budget set from a measured cut and a warning check, not a guessed number"
+description: "The index grew from 78,136 to 94,385 bytes in seventeen days, and the Quick page reader, the open case, is untested on it. This page records the sizes, states that no cut point is measured, and proposes a budget set from a measured cut and a warning check, not a guessed number"
 status: draft
 serves: [Software Architect, Reliability Engineer, Agile Facilitator]
 card: none
@@ -11,12 +11,13 @@ sources:
     title: "The manifest: per page, bytes, characters, lines, the last 48 characters and sha256, read on 2026-12-20"
   - resource: https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/method/what-a-ge-loses-on-a-surface.md
     title: "What a GE loses on each kind of surface, the Library page the reader contract relies on"
-card: none
+  - resource: https://git.jkosvr.fr/jkornobis/GE-Workshop/issues/445
+    title: "GE-Workshop#445, the card that names the Quick page reader on the index as the open case, read on 2026-12-20"
 ---
 
 # Page size on first read
 
-Audited 2026-12-20 against https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/manifest.json (**partial**: the sizes were read from the manifest and checked with `wc -c`; no surface was run against them; the 2026-12-05 figure is quoted from the Workshop's card, not re-measured).
+Audited 2026-12-20, `index.md` re-measured 2026-12-22, against https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/manifest.json (**partial**: the sizes were read from the manifest and checked with `wc -c`; no surface was run against them; the 2026-12-05 figure is quoted from the Workshop's card, not re-measured).
 
 Re-audit: 30 days — chosen short on purpose: the index grows with every merged page, and the one measurement this page waits for has not been made.
 
@@ -28,18 +29,18 @@ The first page a surface reaches is the one it cannot skip. `index.md` line 84 s
 
 ## What is measured
 
-Sizes on 2026-12-20, from `manifest.json`, in bytes.
+Sizes in bytes. `index.md` is measured at head 6d47ef2 on 2026-12-22, once this page's own row was added; the other rows are from `manifest.json` on 2026-12-20.
 
 | Page | Bytes | Why listed |
 |---|---|---|
-| `index.md` | 93,992 | The index says it is the only route in |
+| `index.md` | 94,385 | The index says it is the only route in |
 | `mandalas/border-chairs-protocols.md` | 76,881 | Large; a map |
 | `tools/figma-method.md` | 56,631 | Large; a tool page |
 | `principles/core-principles.md` | 52,842 | Large; a principles page |
 | `mandalas/border-protocols-principles.md` | 51,379 | Large; a map |
 | `start.md` | 14,569 | The routing card the detection step fetches |
 
-On 2026-12-05 the index was 78,136 bytes, the figure on the Workshop's card GE-Workshop#445, which calls the Quick page reader on the index the open case. It is 15,856 bytes larger today, 20 per cent more in fifteen days.
+On 2026-12-05 the index was 78,136 bytes, the figure on the Workshop's card GE-Workshop#445, which calls the Quick page reader on the index the open case. It is 16,249 bytes larger at head 6d47ef2, 20.8 per cent more in seventeen days.
 
 ## What is not measured
 
