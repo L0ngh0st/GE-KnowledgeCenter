@@ -50,7 +50,7 @@ On 2026-12-05 the index was 78,136 bytes, the figure on the Workshop's card GE-W
 
 1. **No byte threshold is written until one is measured.** A threshold from a guess is the kind of number this library marks as unsourced.
 2. **The measurement is one hand step.** Read `index.md` on the Quick surface and report where the text stops. The smallest stop seen on any surface becomes the first read budget, with a margin the Composer rules.
-3. **Once there is a budget, a check reports pages over it as warnings, never as failures.** Warnings stay warnings in the gate (Composer, 2026-12-12, card #364, untraced), so a page over budget reads as a recommendation.
+3. **Once there is a budget, a check reports pages over it as warnings, never as failures.** Warnings stay warnings in the gate (Composer, 2026-12-12, card #364, ADR-421), so a page over budget reads as a recommendation.
 4. **The detection step probes the index, not only the card.** `start.md` is fourteen kilobytes, and a surface that reads it whole can still cut the index.
 
 ## What this does not do
