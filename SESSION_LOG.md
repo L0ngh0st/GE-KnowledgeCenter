@@ -3423,3 +3423,7 @@ He asked to continue the Knowledge Center's epic; this session took that as E7. 
 ## 2026-12-22 — The when-to-draw measure, read on its date (#346)
 
 He chose this subject over the epic. The measure asked for five layout choices put to him since 2026-12-08; three were found in the button questions of the local transcripts, all on the home dashboard on 2026-12-11. None was drawn and none drew a restatement request, so the measure is not read and says nothing about drawing. The result is on `method/when-to-draw.md`. What happens to the card is his.
+
+## 2026-12-23 — check_okf.mjs gets its tests and loses its reported defects (#364)
+
+The card held eleven items reported on 2026-12-10 and not all reproduced. `check_okf.test.mjs` runs the gate as a child process on a small bundle: before the change 12 of its first 16 tests failed; after it, with those the strong review asked for, all pass, and the gate prints the same report on this library as it did before. Warnings still never turn it red (ADR-421), and a test now says so. The card had been waiting for the Workshop's build; the Composer chose the fix in the Library's session, and no Workshop pull request on it was open.

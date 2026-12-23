@@ -32,7 +32,12 @@ const ACTOR = /^(human:[A-Za-z0-9._-]+|agent:ge-[a-z0-9-]+|process:[A-Za-z0-9._-
 // page is not recoverable from git, the API or the text, and assigning one from a guess
 // is the failure the whole convention exists to prevent. Untagged is the honest state.
 const ACTOR_LEGACY = new Set(["agent:agile-facilitator"]);
-const walk = (d) => readdirSync(d).flatMap((n) => {
+const unreadable = [];
+const list = (d) => {
+  try { return readdirSync(d); }
+  catch (e) { unreadable.push(`${relative(ROOT, d) || "."}: unreadable directory (${e.code}), so its pages were not checked`); return []; }
+};
+const walk = (d) => list(d).flatMap((n) => {
   if (n === ".git" || n === "node_modules") return [];
   const p = join(d, n);
   let st;
@@ -46,8 +51,19 @@ const walk = (d) => readdirSync(d).flatMap((n) => {
   return st.isDirectory() ? walk(p) : p.endsWith(".md") ? [p] : [];
 });
 
-const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** A day that exists: month 13 and 30 February are shaped like dates and are not one. */
+const realDay = (y, m, d) => {
+  const t = new Date(Date.UTC(+y, +m - 1, +d));
+  return t.getUTCMonth() === +m - 1 && t.getUTCDate() === +d;
+};
+const isDate = (s) => {
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return !!m && realDay(m[1], m[2], m[3]);
+};
+const isTimestamp = (s) => {
+  const m = s.match(/^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(Z|[+-](0\d|1[0-4]):[0-5]\d)$/);
+  return !!m && isDate(m[1]);
+};
 const fails = [], warns = [];
 let concepts = 0, reserved = 0;
 
@@ -58,19 +74,76 @@ let concepts = 0, reserved = 0;
 // to every reader. Measured 2026-08-28: this checker failed two files whose
 // published bytes were correct. A check that fails on the platform rather than
 // on the artifact teaches its operator to ignore it.
-const read = (p) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
+const read = (p) => {
+  try { return readFileSync(p, "utf8").replace(/\r\n/g, "\n"); }
+  catch (e) {
+    const what = `${relative(ROOT, p)}: unreadable file (${e.code}), so it was not checked`;
+    if (!unreadable.includes(what)) unreadable.push(what);
+    return null;
+  }
+};
+
+/** The closing line is `---` and nothing else: `----` is a rule in the text, not the end. */
+const FENCE = /\n---[ \t]*(?=\n|$)/g;
+const fence = (src) => { FENCE.lastIndex = 3; return FENCE.exec(src); };
 
 /** Frontmatter body of a source string, or null when there is no parseable block. */
 const frontmatter = (src) => {
   if (!src.startsWith("---\n")) return null;
-  const end = src.indexOf("\n---", 4);
-  return end === -1 ? null : src.slice(4, end);
+  const end = fence(src);
+  return end ? src.slice(4, end.index) : null;
+};
+
+/** A top-level key: what follows it on its line, and the indented lines under it. */
+const block = (fm, key) => {
+  const lines = fm.split("\n");
+  const i = lines.findIndex((l) => l.startsWith(`${key}:`));
+  if (i === -1) return null;
+  const under = [];
+  for (const l of lines.slice(i + 1)) {
+    if (l.trim() && !/^[ \t]/.test(l)) break;
+    under.push(l);
+  }
+  return { inline: lines[i].slice(key.length + 1).trim(), under };
+};
+
+/** A top-level text value, folded or not; null when empty. It never borrows the next key's line. */
+const scalar = (fm, key) => {
+  const b = block(fm, key);
+  if (!b) return null;
+  const folded = /^[>|][+-]?\d*$/.test(b.inline);
+  const rest = b.under.map((l) => l.trim()).filter(Boolean);
+  if (!folded && !b.inline && rest.length && /^(- |[\w-]+:(\s|$))/.test(rest[0])) return null;
+  return [folded ? "" : b.inline, ...rest].join(" ").trim() || null;
+};
+
+/** Every value of a KEY named `key`, at any depth: block lines and flow maps, never text inside a value. */
+const keyed = (fm, key) => {
+  const out = [];
+  const named = (k) => k === key || k.endsWith(`-${key}`);   // `updated-at:` is a time too
+  const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
+  let folded = -1;                                        // indent of the key that opened a block scalar
+  for (const l of fm.split("\n")) {
+    // The key's own column: under `- note: |`, a sibling `at:` sits there and is not part of the text.
+    const indent = l.match(/^\s*(?:-\s+)?/)[0].length;
+    if (folded >= 0 && (!l.trim() || indent > folded)) continue;
+    folded = -1;
+    if (/:\s*[>|][+-]?\d*\s*$/.test(l)) { folded = indent; continue; }
+    const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
+    const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
+    if (own) { const v = bare(own[1].replace(/\s*[,}]+$/, "")); if (v) out.push(v); }
+    else if (/^[[{]/.test(value)) {
+      // One pattern walks the map key by key, so a quoted value is consumed whole and never searched.
+      for (const m of value.matchAll(/[{,]\s*([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}]*)/g))
+        if (named(m[1]) && m[2].trim()) out.push(bare(m[2].replace(/\]+\s*$/, "")));
+    }
+  }
+  return out;
 };
 
 const describe = (src) => {
-  const fm = frontmatter(src);
-  const m = fm && fm.match(/^description:\s*(.+)$/m);
-  return m ? m[1] : null;
+  const fm = src === null ? null : frontmatter(src);
+  return fm && scalar(fm, "description");
 };
 
 const norm = (s) => s.replace(/^["']|["']$/g, "").replace(/\s+/g, " ").trim();
@@ -94,7 +167,7 @@ const checkIndex = (rel, src) => {
         if (k !== "okf_version")
           fails.push(`${rel}: bundle-root index.md may carry 'okf_version' and nothing else, found '${k}' (§8)`);
   }
-  const body = fm === null ? src : src.slice(src.indexOf("\n---", 4) + 4);
+  const body = fm === null ? src : src.slice(fence(src).index + 4);
   if (!/^#{1,6} \S/m.test(body))
     fails.push(`${rel}: index body has no section heading (§8)`);
 
@@ -115,6 +188,16 @@ const checkIndex = (rel, src) => {
   }
 };
 
+// A heading is "trying to be a date" when it holds a month with a number, numbers joined like a date,
+// or is a bare year. A port, an ADR number or a version is none of these.
+// Whole month names and their short forms only: `Decision 3` and `Marathon 2` are not dates.
+const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\b\\.?";
+const DAY = "(?:st|nd|rd|th)?";
+const LOOKS_DATED = new RegExp(
+  `\\b(19|20)\\d\\d[-/.]\\d{1,2}\\b|\\b\\d{1,2}[./]\\d{1,2}[./](\\d\\d){1,2}\\b|\\b\\d{1,2}/\\d{1,2}\\b` +
+  `|\\b${MONTH}\\s+\\d{1,4}${DAY}\\b|\\b\\d{1,2}${DAY}\\s+${MONTH}(\\s|,|$)` +
+  `|\\b(19|20)\\d\\d(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])\\b|(19|20)\\d\\d\\s*年|^(19|20)\\d\\d$`, "i");
+
 /** §9. A log carries no frontmatter, and its date headings MUST be ISO 8601 YYYY-MM-DD. */
 const checkLog = (rel, src) => {
   if (frontmatter(src) !== null)
@@ -123,7 +206,7 @@ const checkLog = (rel, src) => {
     const h = l.match(/^#{1,6}\s+(.+?)\s*$/);
     // Only headings that are trying to be dates are in scope; a prose heading is not
     // a malformed date. `Aug 28 2026`, `28/08/2026` and `2026-8-28` all are.
-    if (h && /\d{4}|\d{1,2}[\/.]\d{1,2}/.test(h[1]) && !DATE.test(h[1]))
+    if (h && LOOKS_DATED.test(h[1]) && !isDate(h[1]))
       fails.push(`${rel}: date heading '${h[1]}' is not ISO 8601 YYYY-MM-DD (§9)`);
   }
 };
@@ -140,6 +223,7 @@ for (const abs of pages) {
   const rel = relative(ROOT, abs).split("\\").join("/");
   const base = rel.split("/").pop();
   const src = read(abs);
+  if (src === null) continue;                             // named in `unreadable`
 
   if (RESERVED.has(base)) {                               // §3.1 reserved, §8/§9 shape
     reserved++;
@@ -154,16 +238,16 @@ for (const abs of pages) {
   const fm = frontmatter(src);
   if (fm === null) { fails.push(`${rel}: no parseable YAML frontmatter block (§4.1, conformance 1)`); continue; }
 
-  const type = fm.match(/^type:\s*(\S.*)$/m);
+  const type = scalar(fm, "type");
   if (!type) fails.push(`${rel}: no non-empty 'type' (§4.1, conformance 2)`);
-  if (!/^title:\s*\S/m.test(fm)) warns.push(`${rel}: no 'title' (§4.1 recommended)`);
-  if (!/^description:\s*\S/m.test(fm)) warns.push(`${rel}: no 'description' (§4.1 recommended)`);
+  if (!scalar(fm, "title")) warns.push(`${rel}: no 'title' (§4.1 recommended)`);
+  if (!scalar(fm, "description")) warns.push(`${rel}: no 'description' (§4.1 recommended)`);
 
-  for (const m of fm.matchAll(/\bat:\s*([^\s,}]+)/g)) {
-    if (!ISO.test(m[1]))
-      fails.push(`${rel}: timestamp '${m[1]}' is not ISO 8601 with an explicit UTC offset (§5)`);
+  for (const at of keyed(fm, "at")) {
+    if (!isTimestamp(at))
+      fails.push(`${rel}: timestamp '${at}' is not ISO 8601 with an explicit UTC offset (§5)`);
   }
-  const st = fm.match(/^status:\s*(\S+)/m);
+  const st = fm.match(/^status:[ \t]*(\S+)/m);
   if (st && !["draft", "stable", "deprecated"].includes(st[1]))
     fails.push(`${rel}: status '${st[1]}' is not draft|stable|deprecated (§5.4)`);
 
@@ -176,19 +260,20 @@ for (const abs of pages) {
   // said `human:jkornobis` and instances had written most of them. What it does catch is
   // the field drifting back out of the vocabulary into a prose name, which is how two of
   // them stayed wrong for four days.
-  if (type && /^Tool\b/.test(type[1])) toolPages++;
-  const cl = fm.match(/^claim_level:\s*(\S+)/m);
+  if (type && /^Tool\b/.test(type)) toolPages++;
+  const cl = fm.match(/^claim_level:[ \t]*(\S+)/m);
   if (cl) {
     claimed++;
     if (!CLAIM.has(cl[1]))
       fails.push(`${rel}: claim_level '${cl[1]}' is not documented|listed|run|reproduced (tools/README.md, the ladder)`);
   }
-  const by = fm.match(/\bby:\s*([^,}\n]+?)\s*[,}]/);
+  const gen = block(fm, "generated");
+  const by = gen && keyed([gen.inline, ...gen.under].join("\n"), "by")[0];
   if (!by) warns.push(`${rel}: no 'generated.by' actor (§4.1 recommended, actor vocabulary 2026-09-06)`);
-  else if (ACTOR_LEGACY.has(by[1]))
-    warns.push(`${rel}: generated.by '${by[1]}' is the pre-2026-09-06 form naming a chair, not an instance; not rewritten, because the instance is not recoverable`);
-  else if (!ACTOR.test(by[1]))
-    fails.push(`${rel}: generated.by '${by[1]}' is not human:<id> | agent:ge-<role> | process:<name> (actor vocabulary, ruled 2026-09-06)`);
+  else if (ACTOR_LEGACY.has(by))
+    warns.push(`${rel}: generated.by '${by}' is the pre-2026-09-06 form naming a chair, not an instance; not rewritten, because the instance is not recoverable`);
+  else if (!ACTOR.test(by))
+    fails.push(`${rel}: generated.by '${by}' is not human:<id> | agent:ge-<role> | process:<name> (actor vocabulary, ruled 2026-09-06)`);
 }
 
 // ── Coverage: the index against the disk ────────────────────────────────────────────
@@ -204,21 +289,22 @@ const UNLISTED = new Map([
   ["CLAUDE.md", "the leading instance's floor, loaded and never fetched; index.md says why it is not listed"],
   ["README.md", "the forge's landing page for a visitor; the index quotes it and does not route to it"],
 ]);
-const fmOf = (rel) => frontmatter(read(join(ROOT, rel))) ?? "";
-const field = (fm, k) => (fm.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, "m")) || [])[1] ?? null;
+const fmOf = (rel) => frontmatter(read(join(ROOT, rel)) ?? "") ?? "";
+const field = (fm, k) => (fm.match(new RegExp(`^${k}:[ \\t]*(\\S.*?)\\s*$`, "m")) || [])[1] ?? null;
 
-const indexSrc = existsSync(join(ROOT, "index.md")) ? read(join(ROOT, "index.md")) : "";
+const indexSrc = (existsSync(join(ROOT, "index.md")) && read(join(ROOT, "index.md"))) || "";
 const rows = new Map();                                   // path -> Published date, or null
 for (const m of indexSrc.matchAll(/^\|\s*`([^`]+)`\s*\|(.*)\|\s*$/gm)) {
   const last = m[2].split("|").pop().trim();
-  rows.set(m[1], DATE.test(last) ? last : null);
+  rows.set(m[1], isDate(last) ? last : null);
 }
 for (const t of rows.keys())
   if (!existsSync(join(ROOT, t))) fails.push(`index.md: row '${t}' names no file on disk`);
 
 for (const abs of pages) {
   const rel = relative(ROOT, abs).split("\\").join("/");
-  if (UNLISTED.has(rel) || RESERVED.has(rel.split("/").pop())) continue;
+  // A wrongly-cased 'Index.md' has already failed for its name; it is not also a page without a row.
+  if (UNLISTED.has(rel) || rel.split("/").pop().toLowerCase() === "index.md" || RESERVED.has(rel.split("/").pop())) continue;
   const retired = field(fmOf(rel), "status") === "deprecated";
   if (!rows.has(rel) && !retired)
     fails.push(`${rel}: on disk with no index row — list it, or retire it with 'status: deprecated' (library-conventions: removing a row retires a page)`);
@@ -236,7 +322,7 @@ for (const abs of pages) {
 // or its page must say `card: none` (the index is its route) or `card: <path>` (a card row
 // routes to it — the Figma router, say). Rows dated before are the card's own starting set.
 const CARD_SINCE = "2026-09-10";
-const startSrc = existsSync(join(ROOT, "start.md")) ? read(join(ROOT, "start.md")) : "";
+const startSrc = (existsSync(join(ROOT, "start.md")) && read(join(ROOT, "start.md"))) || "";
 const cardTable = startSrc.split(/^### The routing card/m)[1]?.split(/^## /m)[0] ?? "";
 const card = new Set([...cardTable.matchAll(/^\|[^|\n]+\|\s*`([^`]+\.md)`/gm)].map((m) => m[1]));
 if (!card.size) fails.push("start.md: no routing card found under '### The routing card'");
@@ -253,6 +339,7 @@ for (const [t, date] of rows) {
     fails.push(`${t}: listed ${date ?? "undated"} with no routing-card row and no 'card:' declaration — add a row to start.md keyed by the moment it is needed, or declare 'card: none' / 'card: <page whose row routes to it>'`);
 }
 
+fails.push(...unreadable);
 const line = (a) => a.forEach((s) => console.log("  " + s));
 console.log(`OKF v0.2 — ${concepts} concept documents, ${reserved} reserved`);
 console.log(`coverage — ${rows.size} index rows, ${card.size} routing-card rows`);
