@@ -25,6 +25,8 @@ Audited 2026-12-11 by User Researcher against https://scrumguides.org/scrum-guid
 
 Re-audit: 90 days — default, not measured
 
+Amended 2026-12-23 (the story check), with no source read again.
+
 Written 2026-12-11 for `GE-KnowledgeCenter#380`, in the Composer's words: *organize work like a real project* (Composer, 2026-12-11, untraced). **The levels are a convention he may change; the checks are a proposal.**
 
 ## What the sources actually say
@@ -38,7 +40,7 @@ Written 2026-12-11 for `GE-KnowledgeCenter#380`, in the Composer's words: *organ
 | Level | It is | It carries |
 |---|---|---|
 | **Epic** | An outcome too big for one cycle | Why, **the measure that would show it worked**, **the user** when its stories share one, and a **Definition of Done** for criteria they all share |
-| **Story** | One thing a person can then do, usable on its own | What and why, and who **unless inherited from the epic** (or marked *technical*), and **its own acceptance criteria** |
+| **Story** | One thing a person can then do, usable on its own | What, and why and who **unless inherited from the epic** (or marked *technical*), and **its own acceptance criteria** |
 | **Task** | One piece of work a story needs | What is done when it is done; about a day or less |
 | **Subtask** | A step inside a task | A checklist line; its own item only if someone else does it |
 
@@ -52,12 +54,14 @@ Written 2026-12-11 for `GE-KnowledgeCenter#380`, in the Composer's words: *organ
 | No orphan: no task without a parent | fails |
 | An epic states its measure | fails |
 | A story has at least one acceptance criterion of its own, beyond the epic's Definition of Done | fails |
-| A story has what and why, and a user stated on it **or inherited from its epic**, **or** is marked technical | fails |
+| A story has a what, and a why and a user each stated on it **or inherited from its epic, when that epic states it**, **or** is marked technical | fails |
 | No open child under a closed parent | fails |
 | A task estimated over one day | warns |
 | A story open longer than the agreed cycle | warns, **once a cycle length exists** |
 
-**What no script can say:** whether a story is valuable, independent or negotiable, whether the cut is good, and what comes first (`method/ranking.md`). **A check that fails on honest work is removed.**
+**A story may inherit its why from its epic** (Composer, 2026-12-17, untraced). A run on the next major version's plan failed 38 of its 47 stories on this check (`GE-Workshop#488`). Their why was their epic's, so the check failed honest work. **An epic with no why passes nothing down.** The amended check has not been run. The account is on `GE-KnowledgeCenter#455`.
+
+**What no script can say:** whether a story is valuable, independent or negotiable, whether the cut is good, and what comes first (`method/ranking.md`). **A check that fails on honest work is removed or relaxed.**
 
 ## Mapping onto a tracker, with one as the example
 
@@ -65,7 +69,7 @@ Read from OpenProject's documentation: work items have a **type** (types are con
 
 ## The first trial, by hand, 2026-12-11
 
-The epic *each chair has a shape and checks* was written in this shape (`GE-KnowledgeCenter#383`) and the checks run by hand. **Parent links, measure and criteria passed. One check failed on honest work: *a story has who, what and why, or is marked technical***: the *who* was the same person in all twelve stories, so the story form became ritual. **The cycle check could not run**: no cycle length exists. **Both changes were then made, on the Composer's choice** (Composer, 2026-12-11, untraced): an epic names its user once and stories inherit it, and criteria shared by every story go in the epic's Definition of Done. **Not re-tested** on a second epic. One epic, written by the author of the shape, so it is a weak test.
+The epic *each chair has a shape and checks* was written in this shape (`GE-KnowledgeCenter#383`) and the checks run by hand. **Parent links, measure and criteria passed. One check failed on honest work: *a story has who, what and why, or is marked technical***: the *who* was the same person in all twelve stories, so the story form became ritual. **The cycle check could not run**: no cycle length exists. **Both changes were then made, on the Composer's choice** (Composer, 2026-12-11, untraced): an epic names its user once and stories inherit it, and criteria shared by every story go in the epic's Definition of Done. **Not re-tested by hand** on a second epic; the later run on the version plan, above, is reported here for the story check only. One epic, written by the author of the shape, so it is a weak test.
 
 ## The first test
 
