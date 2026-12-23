@@ -3431,3 +3431,7 @@ The card held eleven items reported on 2026-12-10 and not all reproduced. `check
 ## 2026-12-23 — The two writings GE 2.0 was waiting on from the Library (#455, #253)
 
 On "what remains for the next version" he chose to have both written. The scope check now lets a story take its why from its epic, when the epic states one. The one unattended run the library relies on, the daily corpus comparison, has its proof, silent failure and who is told in `protocols/library-conventions.md`. Reading that job showed that its script, which is not this repository's, labels every clean run as undetermined and would label ten differences as none; that is carded with its owner (`jkosvr-tower#131`).
+
+## 2026-12-23 — The OpenProject page accepted (#422)
+
+He accepted the OpenProject tool page and the card is closed. One claim on it, that a version link is silently dropped, stays marked as the Workshop's report and not reproduced. With #455 and #253 closed the same evening, what is left of the next version on the Library's side waits on his hand or on the Workshop.
