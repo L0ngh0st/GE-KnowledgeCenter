@@ -3435,3 +3435,7 @@ On "what remains for the next version" he chose to have both written. The scope 
 ## 2026-12-23 — The OpenProject page accepted (#422)
 
 He accepted the OpenProject tool page and the card is closed. One claim on it, that a version link is silently dropped, stays marked as the Workshop's report and not reproduced. With #455 and #253 closed the same evening, what is left of the next version on the Library's side waits on his hand or on the Workshop.
+
+## 2026-12-23 — End Day: three stories could not be closed, and a standing rule on stories
+
+He asked whether End Day would close the finished stories, and ruled E1.1, E2.1 and E9.1 closed. The Library's OpenProject account reads the plan and was refused the write (403), so nothing changed there; their tasks' cards are all closed on the forge. From that he set a standing rule: each Named GE takes its story, marks it in progress and closes it when done (GE-Workshop#570). Filed also: the publish command's defaults in this clone (GE-Workshop#571), a tracing floor that timed out once (GE-Workshop#572), and three wordings of one rule (#490). Waiting on his hand: the Library account's role in OpenProject, the Amazon Quick reading test, the skill upload (GE-Workshop#243). Waiting on his ruling: the skill questions (GE-Workshop#334). #446 and #346 stay open.
