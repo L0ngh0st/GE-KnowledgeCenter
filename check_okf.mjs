@@ -74,7 +74,14 @@ let concepts = 0, reserved = 0;
 // to every reader. Measured 2026-08-28: this checker failed two files whose
 // published bytes were correct. A check that fails on the platform rather than
 // on the artifact teaches its operator to ignore it.
-const read = (p) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
+const read = (p) => {
+  try { return readFileSync(p, "utf8").replace(/\r\n/g, "\n"); }
+  catch (e) {
+    const what = `${relative(ROOT, p)}: unreadable file (${e.code}), so it was not checked`;
+    if (!unreadable.includes(what)) unreadable.push(what);
+    return null;
+  }
+};
 
 /** The closing line is `---` and nothing else: `----` is a rule in the text, not the end. */
 const FENCE = /\n---[ \t]*(?=\n|$)/g;
@@ -117,7 +124,8 @@ const keyed = (fm, key) => {
   const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
   let folded = -1;                                        // indent of the key that opened a block scalar
   for (const l of fm.split("\n")) {
-    const indent = l.length - l.trimStart().length;
+    // The key's own column: under `- note: |`, a sibling `at:` sits there and is not part of the text.
+    const indent = l.match(/^\s*(?:-\s+)?/)[0].length;
     if (folded >= 0 && (!l.trim() || indent > folded)) continue;
     folded = -1;
     if (/:\s*[>|][+-]?\d*\s*$/.test(l)) { folded = indent; continue; }
@@ -134,7 +142,7 @@ const keyed = (fm, key) => {
 };
 
 const describe = (src) => {
-  const fm = frontmatter(src);
+  const fm = src === null ? null : frontmatter(src);
   return fm && scalar(fm, "description");
 };
 
@@ -182,7 +190,8 @@ const checkIndex = (rel, src) => {
 
 // A heading is "trying to be a date" when it holds a month with a number, numbers joined like a date,
 // or is a bare year. A port, an ADR number or a version is none of these.
-const MONTH = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?";
+// Whole month names and their short forms only: `Decision 3` and `Marathon 2` are not dates.
+const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\b\\.?";
 const DAY = "(?:st|nd|rd|th)?";
 const LOOKS_DATED = new RegExp(
   `\\b(19|20)\\d\\d[-/.]\\d{1,2}\\b|\\b\\d{1,2}[./]\\d{1,2}[./](\\d\\d){1,2}\\b|\\b\\d{1,2}/\\d{1,2}\\b` +
@@ -214,6 +223,7 @@ for (const abs of pages) {
   const rel = relative(ROOT, abs).split("\\").join("/");
   const base = rel.split("/").pop();
   const src = read(abs);
+  if (src === null) continue;                             // named in `unreadable`
 
   if (RESERVED.has(base)) {                               // §3.1 reserved, §8/§9 shape
     reserved++;
@@ -279,10 +289,10 @@ const UNLISTED = new Map([
   ["CLAUDE.md", "the leading instance's floor, loaded and never fetched; index.md says why it is not listed"],
   ["README.md", "the forge's landing page for a visitor; the index quotes it and does not route to it"],
 ]);
-const fmOf = (rel) => frontmatter(read(join(ROOT, rel))) ?? "";
+const fmOf = (rel) => frontmatter(read(join(ROOT, rel)) ?? "") ?? "";
 const field = (fm, k) => (fm.match(new RegExp(`^${k}:[ \\t]*(\\S.*?)\\s*$`, "m")) || [])[1] ?? null;
 
-const indexSrc = existsSync(join(ROOT, "index.md")) ? read(join(ROOT, "index.md")) : "";
+const indexSrc = (existsSync(join(ROOT, "index.md")) && read(join(ROOT, "index.md"))) || "";
 const rows = new Map();                                   // path -> Published date, or null
 for (const m of indexSrc.matchAll(/^\|\s*`([^`]+)`\s*\|(.*)\|\s*$/gm)) {
   const last = m[2].split("|").pop().trim();
@@ -294,7 +304,7 @@ for (const t of rows.keys())
 for (const abs of pages) {
   const rel = relative(ROOT, abs).split("\\").join("/");
   // A wrongly-cased 'Index.md' has already failed for its name; it is not also a page without a row.
-  if (UNLISTED.has(rel) || RESERVED.has(rel.split("/").pop().toLowerCase())) continue;
+  if (UNLISTED.has(rel) || rel.split("/").pop().toLowerCase() === "index.md" || RESERVED.has(rel.split("/").pop())) continue;
   const retired = field(fmOf(rel), "status") === "deprecated";
   if (!rows.has(rel) && !retired)
     fails.push(`${rel}: on disk with no index row — list it, or retire it with 'status: deprecated' (library-conventions: removing a row retires a page)`);
@@ -312,7 +322,7 @@ for (const abs of pages) {
 // or its page must say `card: none` (the index is its route) or `card: <path>` (a card row
 // routes to it — the Figma router, say). Rows dated before are the card's own starting set.
 const CARD_SINCE = "2026-09-10";
-const startSrc = existsSync(join(ROOT, "start.md")) ? read(join(ROOT, "start.md")) : "";
+const startSrc = (existsSync(join(ROOT, "start.md")) && read(join(ROOT, "start.md"))) || "";
 const cardTable = startSrc.split(/^### The routing card/m)[1]?.split(/^## /m)[0] ?? "";
 const card = new Set([...cardTable.matchAll(/^\|[^|\n]+\|\s*`([^`]+\.md)`/gm)].map((m) => m[1]));
 if (!card.size) fails.push("start.md: no routing card found under '### The routing card'");
