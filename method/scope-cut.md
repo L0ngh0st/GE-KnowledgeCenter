@@ -52,14 +52,14 @@ Written 2026-12-11 for `GE-KnowledgeCenter#380`, in the Composer's words: *organ
 | No orphan: no task without a parent | fails |
 | An epic states its measure | fails |
 | A story has at least one acceptance criterion of its own, beyond the epic's Definition of Done | fails |
-| A story has a what, and a why and a user each stated on it **or inherited from an epic that states it**, **or** is marked technical | fails |
+| A story has a what, and a why and a user each stated on it **or inherited from its epic, when that epic states it**, **or** is marked technical | fails |
 | No open child under a closed parent | fails |
 | A task estimated over one day | warns |
 | A story open longer than the agreed cycle | warns, **once a cycle length exists** |
 
-**The why is inherited since 2026-12-17** (Composer, untraced, `GE-KnowledgeCenter#455`). A run on the next major version's plan failed 38 of its 47 stories on a why their epic already carried (`GE-Workshop#488`), which is a check failing on honest work. **A why is inherited only from an epic that states one**: an empty epic passes nothing down. The amended check has not been run.
+**A story may inherit its why from its epic** (Composer, 2026-12-17, untraced). A run on the next major version's plan failed 38 of its 47 stories on this check (`GE-Workshop#488`). Their why was their epic's, so the check failed honest work. **An epic with no why passes nothing down.** The amended check has not been run. The account is on `GE-KnowledgeCenter#455`.
 
-**What no script can say:** whether a story is valuable, independent or negotiable, whether the cut is good, and what comes first (`method/ranking.md`). **A check that fails on honest work is removed.**
+**What no script can say:** whether a story is valuable, independent or negotiable, whether the cut is good, and what comes first (`method/ranking.md`). **A check that fails on honest work is removed or relaxed.**
 
 ## Mapping onto a tracker, with one as the example
 

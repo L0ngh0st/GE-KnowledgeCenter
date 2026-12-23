@@ -3427,3 +3427,7 @@ He chose this subject over the epic. The measure asked for five layout choices p
 ## 2026-12-23 — check_okf.mjs gets its tests and loses its reported defects (#364)
 
 The card held eleven items reported on 2026-12-10 and not all reproduced. `check_okf.test.mjs` runs the gate as a child process on a small bundle: before the change 12 of its first 16 tests failed; after it, with those the strong review asked for, all pass, and the gate prints the same report on this library as it did before. Warnings still never turn it red (ADR-421), and a test now says so. The card had been waiting for the Workshop's build; the Composer chose the fix in the Library's session, and no Workshop pull request on it was open.
+
+## 2026-12-23 — The two writings GE 2.0 was waiting on from the Library (#455, #253)
+
+On "what remains for the next version" he chose to have both written. The scope check now lets a story take its why from its epic, when the epic states one. The one unattended run the library relies on, the daily corpus comparison, has its proof, silent failure and who is told in `protocols/library-conventions.md`. Reading that job showed that its script, which is not this repository's, labels every clean run as undetermined and would label ten differences as none; that goes to its owner.
