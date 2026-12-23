@@ -38,7 +38,7 @@ Written 2026-12-11 for `GE-KnowledgeCenter#380`, in the Composer's words: *organ
 | Level | It is | It carries |
 |---|---|---|
 | **Epic** | An outcome too big for one cycle | Why, **the measure that would show it worked**, **the user** when its stories share one, and a **Definition of Done** for criteria they all share |
-| **Story** | One thing a person can then do, usable on its own | What and why, and who **unless inherited from the epic** (or marked *technical*), and **its own acceptance criteria** |
+| **Story** | One thing a person can then do, usable on its own | What, and why and who **unless inherited from the epic** (or marked *technical*), and **its own acceptance criteria** |
 | **Task** | One piece of work a story needs | What is done when it is done; about a day or less |
 | **Subtask** | A step inside a task | A checklist line; its own item only if someone else does it |
 
@@ -52,10 +52,12 @@ Written 2026-12-11 for `GE-KnowledgeCenter#380`, in the Composer's words: *organ
 | No orphan: no task without a parent | fails |
 | An epic states its measure | fails |
 | A story has at least one acceptance criterion of its own, beyond the epic's Definition of Done | fails |
-| A story has what and why, and a user stated on it **or inherited from its epic**, **or** is marked technical | fails |
+| A story has a what, and a why and a user each stated on it **or inherited from an epic that states it**, **or** is marked technical | fails |
 | No open child under a closed parent | fails |
 | A task estimated over one day | warns |
 | A story open longer than the agreed cycle | warns, **once a cycle length exists** |
+
+**The why is inherited since 2026-12-17** (Composer, untraced, `GE-KnowledgeCenter#455`). A run on the next major version's plan failed 38 of its 47 stories on a why their epic already carried (`GE-Workshop#488`), which is a check failing on honest work. **A why is inherited only from an epic that states one**: an empty epic passes nothing down. The amended check has not been run.
 
 **What no script can say:** whether a story is valuable, independent or negotiable, whether the cut is good, and what comes first (`method/ranking.md`). **A check that fails on honest work is removed.**
 
