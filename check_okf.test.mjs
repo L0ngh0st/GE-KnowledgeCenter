@@ -1,0 +1,96 @@
+/** Tests for check_okf.mjs, run as the gate is run: a child process in a small bundle on disk (#364). */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, chmodSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const GATE = join(dirname(fileURLToPath(import.meta.url)), "check_okf.mjs");
+const FM = ['type: Method', 'title: "A page"', 'description: "What it is"', 'card: none',
+  'generated: { by: agent:ge-test, at: 2026-01-02T03:04:05+01:00 }'];
+const page = (lines = FM) => `---\n${lines.join("\n")}\n---\n\n# A page\n`;
+const swap = (key, ...lines) => page([...FM.filter((l) => !l.startsWith(`${key}:`)), ...lines]);
+
+/** Runs the gate on a bundle: one indexed page `a.md`, plus whatever `files` adds or replaces. */
+const run = (files = {}, { row = "What it is", before } = {}) => {
+  const root = mkdtempSync(join(tmpdir(), "okf-"));
+  const all = {
+    "index.md": `# Index\n\n| \`a.md\` | ${row} | 2026-01-02 |\n`,
+    "start.md": page(['type: Method', 'title: "Start"', 'description: "Entry"', 'card: none', FM[4]])
+      + "\n### The routing card\n\n| When | `a.md` |\n",
+    "a.md": page(),
+    ...files,
+  };
+  all["index.md"] += "| `start.md` | Entry | 2026-01-02 |\n";
+  for (const [name, text] of Object.entries(all)) {
+    mkdirSync(dirname(join(root, name)), { recursive: true });
+    writeFileSync(join(root, name), text);
+  }
+  before?.(root);
+  const r = spawnSync(process.execPath, [GATE], { cwd: root, encoding: "utf8" });
+  spawnSync("chmod", ["-R", "u+rwx", root]);
+  rmSync(root, { recursive: true, force: true });
+  return { code: r.status, out: r.stdout + r.stderr };
+};
+const green = (r) => { assert.equal(r.code, 0, r.out); assert.doesNotMatch(r.out, /recommendation/, r.out); };
+const red = (r, why) => { assert.equal(r.code, 1, r.out); assert.match(r.out, why); };
+
+test("the base bundle is conformant with no warning", () => green(run()));
+
+test("an unreadable directory is a named failure, not a crash", { skip: process.getuid?.() === 0 }, () => {
+  const r = run({ "shut/x.txt": "x" }, { before: (root) => chmodSync(join(root, "shut"), 0) });
+  red(r, /✗[\s\S]*shut: unreadable directory/);
+});
+
+test("'at:' inside a text value is not a timestamp", () =>
+  green(run({ "a.md": swap("title", 'title: "Looking at: things, by: hand}"') })));
+test("a quoted timestamp is read without its quotes", () =>
+  green(run({ "a.md": swap("generated", 'generated: { by: agent:ge-test, at: "2026-01-02T03:04:05+01:00" }') })));
+test("a bad timestamp still fails, in flow and block form", () => {
+  red(run({ "a.md": swap("generated", 'generated: { by: agent:ge-test, at: 2026-01-02 }') }), /not ISO 8601/);
+  red(run({ "a.md": swap("generated", "generated:", "  by: agent:ge-test", "  at: yesterday") }), /not ISO 8601/);
+});
+test("month 13 and 30 February fail", () => {
+  for (const day of ["2026-13-01", "2026-02-30"])
+    red(run({ "a.md": swap("generated", `generated: { by: agent:ge-test, at: ${day}T03:04:05+01:00 }`) }), /not ISO 8601/);
+});
+
+test("'generated.by' is read in block form, with no trailing comma", () =>
+  green(run({ "a.md": swap("generated", "generated:", "  by: agent:ge-test", "  at: 2026-01-02T03:04:05+01:00") })));
+test("another block's 'by:' does not stand in for generated.by", () => {
+  const r = run({ "a.md": swap("generated", 'verified: { by: human:someone }', 'generated: { at: 2026-01-02T03:04:05+01:00 }') });
+  assert.match(r.out, /no 'generated\.by' actor/);
+});
+test("a wrong actor still fails", () =>
+  red(run({ "a.md": swap("generated", "generated: { by: Somebody, at: 2026-01-02T03:04:05+01:00 }") }), /is not human:<id>/));
+
+test("a folded description is read whole", () =>
+  green(run({ "a.md": swap("description", "description: >", "  What", "  it is") })));
+test("'----' does not close the frontmatter", () =>
+  red(run({ "a.md": "---\ntype: Method\n----\n\n# A page\n" }), /no parseable YAML frontmatter/));
+
+test("an empty key does not borrow the next line", () => {
+  red(run({ "a.md": swap("type", "type:", "other: x") }), /no non-empty 'type'/);
+  assert.match(run({ "a.md": swap("title", "title:", "other: x") }).out, /no 'title'/);
+});
+
+test("a log heading with four digits that are no date passes", () =>
+  green(run({ "log.md": "# Log\n\n## Port 8080 and ADR-1234\n\n## Release 2.0\n\n## 2026-01-02\n" })));
+test("a log heading that tries to be a date still fails", () => {
+  for (const h of ["Aug 28 2026", "28 August 2026", "28/08/2026", "2026-8-28", "2026-13-01", "2026"])
+    red(run({ "log.md": `# Log\n\n## ${h}\n` }), /is not ISO 8601 YYYY-MM-DD/);
+});
+
+test("'Index.md' is reported once, for its case", () => {
+  const r = run({ "sub/Index.md": "# x\n" });
+  red(r, /reserved name is lowercase/);
+  assert.match(r.out, /✗ 1 conformance failure/);
+});
+
+test("warnings stay warnings: ruled 2026-12-12, ADR-421", () => {
+  const r = run({}, { row: "Another description" });
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /1 recommendation\(s\) unmet/);
+});
