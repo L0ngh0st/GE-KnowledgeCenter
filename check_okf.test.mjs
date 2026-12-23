@@ -52,6 +52,10 @@ test("a bad timestamp still fails, in flow and block form", () => {
   red(run({ "a.md": swap("generated", 'generated: { by: agent:ge-test, at: 2026-01-02 }') }), /not ISO 8601/);
   red(run({ "a.md": swap("generated", "generated:", "  by: agent:ge-test", "  at: yesterday") }), /not ISO 8601/);
 });
+test("a bad timestamp fails inside a list and under a hyphenated key", () => {
+  red(run({ "a.md": swap("card", "card: none", "sources: [{ at: yesterday }]") }), /timestamp 'yesterday'/);
+  red(run({ "a.md": swap("card", "card: none", "updated-at: yesterday") }), /timestamp 'yesterday'/);
+});
 test("month 13 and 30 February fail", () => {
   for (const day of ["2026-13-01", "2026-02-30"])
     red(run({ "a.md": swap("generated", `generated: { by: agent:ge-test, at: ${day}T03:04:05+01:00 }`) }), /not ISO 8601/);
@@ -79,7 +83,7 @@ test("an empty key does not borrow the next line", () => {
 test("a log heading with four digits that are no date passes", () =>
   green(run({ "log.md": "# Log\n\n## Port 8080 and ADR-1234\n\n## Release 2.0\n\n## 2026-01-02\n" })));
 test("a log heading that tries to be a date still fails", () => {
-  for (const h of ["Aug 28 2026", "28 August 2026", "28/08/2026", "2026-8-28", "2026-13-01", "2026"])
+  for (const h of ["Aug 28 2026", "August 28th, 2026", "28th August 2026", "20260828", "2026年8月28日", "28 August 2026", "28/08/2026", "2026-8-28", "2026-13-01", "2026"])
     red(run({ "log.md": `# Log\n\n## ${h}\n` }), /is not ISO 8601 YYYY-MM-DD/);
 });
 

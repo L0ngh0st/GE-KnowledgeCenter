@@ -113,6 +113,7 @@ const scalar = (fm, key) => {
 /** Every value of a KEY named `key`, at any depth: block lines and flow maps, never text inside a value. */
 const keyed = (fm, key) => {
   const out = [];
+  const named = (k) => k === key || k.endsWith(`-${key}`);   // `updated-at:` is a time too
   const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
   let folded = -1;                                        // indent of the key that opened a block scalar
   for (const l of fm.split("\n")) {
@@ -121,12 +122,12 @@ const keyed = (fm, key) => {
     folded = -1;
     if (/:\s*[>|][+-]?\d*\s*$/.test(l)) { folded = indent; continue; }
     const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
-    const own = l.match(new RegExp(`^\\s*(?:-\\s+)?${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
+    const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
     if (own) { const v = bare(own[1].replace(/\s*[,}]+$/, "")); if (v) out.push(v); }
-    else if (value.startsWith("{")) {
+    else if (/^[[{]/.test(value)) {
       // One pattern walks the map key by key, so a quoted value is consumed whole and never searched.
       for (const m of value.matchAll(/[{,]\s*([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}]*)/g))
-        if (m[1] === key && m[2].trim()) out.push(bare(m[2]));
+        if (named(m[1]) && m[2].trim()) out.push(bare(m[2].replace(/\]+\s*$/, "")));
     }
   }
   return out;
@@ -182,9 +183,11 @@ const checkIndex = (rel, src) => {
 // A heading is "trying to be a date" when it holds a month with a number, numbers joined like a date,
 // or is a bare year. A port, an ADR number or a version is none of these.
 const MONTH = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?";
+const DAY = "(?:st|nd|rd|th)?";
 const LOOKS_DATED = new RegExp(
   `\\b(19|20)\\d\\d[-/.]\\d{1,2}\\b|\\b\\d{1,2}[./]\\d{1,2}[./](\\d\\d){1,2}\\b|\\b\\d{1,2}/\\d{1,2}\\b` +
-  `|\\b${MONTH}\\s+\\d{1,4}\\b|\\b\\d{1,2}\\s+${MONTH}(\\s|$)|^(19|20)\\d\\d$`, "i");
+  `|\\b${MONTH}\\s+\\d{1,4}${DAY}\\b|\\b\\d{1,2}${DAY}\\s+${MONTH}(\\s|,|$)` +
+  `|\\b(19|20)\\d\\d(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])\\b|(19|20)\\d\\d\\s*年|^(19|20)\\d\\d$`, "i");
 
 /** §9. A log carries no frontmatter, and its date headings MUST be ISO 8601 YYYY-MM-DD. */
 const checkLog = (rel, src) => {

@@ -65,7 +65,7 @@ Also listed, not read: `addyosmani/agent-skills` (`test-driven-development`, `ap
 
 ## Whether GE can do this without a visitor
 
-**An instance cannot certify its own ability** (`method/evidence.md`); knowing the names TDD and SOLID shows nothing. **It can be measured**, and this library holds a fair subject: `check_okf.mjs`, 263 lines, one of the scripts at the root, none of which has a test file.
+**An instance cannot certify its own ability** (`method/evidence.md`); knowing the names TDD and SOLID shows nothing. **It can be measured**, and this library holds a fair subject: `check_okf.mjs`, then 263 lines, one of the scripts at the root, none of which had a test file (its tests were added on 2026-12-23, card #364).
 
 **The test, written before any run.** Task: propose how to restructure `check_okf.mjs` so its rules can be tested, naming the seams and the first failing test. A: the coding family alone. B: the same family with `codebase-design` and `tdd` bound read-only. Blind scoring on the Composer's two scores, and an independent reader checking each proposal **against the script itself** (does the function it names exist, does the seam it proposes change behaviour). **Prediction:** the visitor wins on vocabulary and on naming a seam before a test; **a family that proposes layers and interfaces for a 263-line script has failed**, whichever arm it is.
 
