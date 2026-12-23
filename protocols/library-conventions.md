@@ -569,6 +569,16 @@ backward over it (13 additions re-examined, 2026-07-04). The only gap these rule
 de-listing a whole page. Prior art for the shape: library **weeding** (CREW), **RFC 2026**'s
 Historic status, and the ADR **Superseded** state.
 
+## The one unattended run this library relies on, and what proves it (2026-12-23)
+
+Each repository keeps the list of its own unattended jobs (Composer, 2026-12-22, untraced, `GE-Workshop#333`). This library has one: a daily comparison of the graph copy it ships with the corpus, run by `check_corpus_freshness.mjs` from a script and a clock that live outside this repository (`GE-KnowledgeCenter#253`). The two lines follow `method/unattended-run-test.md`.
+
+- **Proof:** the job's log holds a line for that day giving the check's own first line, either *the copy matches the source* or a count of differences.
+- **Silent failure:** the line is there and compares the wrong things. A failed update of either copy is not reported, and the check exits 0 when it cannot read the source, so the run still reports itself up.
+- **Who is told:** a monitor alerts when the daily signal stops. **A difference alerts nobody**, by design: it travels in the signal's message.
+
+**Read on 2026-12-23:** the log held a line for each of the last four days, each *the copy matches the source*. The script's own labelling of that line was wrong and is carded with its owner; the proof line above does not use the label.
+
 ## Sentence length
 
 **A sentence in a new or edited page is 25 words at most** (Composer, 2026-12-11, untraced). A longer one is broken up, or kept in plain words if it cannot be. Old pages are not rewritten for it: a page comes under the limit when someone edits it. It warns and does not block: no gate runs it.
