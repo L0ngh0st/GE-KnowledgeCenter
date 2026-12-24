@@ -3447,3 +3447,7 @@ On his word to close only the Library's own, tasks 142 (#253), 153 (#412) and 18
 ## 2026-12-24 — The three gaps left in check_okf.mjs (#486)
 
 He chose this from the close of the story work. A flow map split over two lines is read for timestamps again, and the actor is `generated`'s own `by`, not a `reviewed-by` or a nested one. Status, claim_level, the card row, retired pages, a row naming no file, okf_version and CRLF now have a test; other rules of the gate still have none. The first two were reproduced by a failing test before the fix, and the gate prints the same report on this library as before.
+
+## 2026-12-24 — End Day: the skill questions ruled, and the tests to run before a publish
+
+He ruled the three open questions on the skill by button (GE-Workshop#334): no "when to use it" clause because he calls it by name; the model test starts with the small model only; the Copilot copy's name mismatch is accepted. The 18 runs are the Workshop's. He also chose to have the Library's test files run before every publish: the publish command is the Workshop's, so it is filed there (GE-Workshop#576) and #485 stays open until it lands. From the reviews of #493: the actor leftovers are #494 and the untested rules of the gate are #495. Waiting on his hand: the Amazon Quick reading test and the skill upload (GE-Workshop#243).
