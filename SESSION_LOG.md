@@ -3439,3 +3439,7 @@ He accepted the OpenProject tool page and the card is closed. One claim on it, t
 ## 2026-12-23 — End Day: three stories could not be closed, and a standing rule on stories
 
 He asked whether End Day would close the finished stories, and ruled E1.1, E2.1 and E9.1 closed. The Library's OpenProject account reads the plan and was refused the write (403), so nothing changed there; their tasks' cards are all closed on the forge. From that he set a standing rule: each Named GE takes its story, marks it in progress and closes it when done (GE-Workshop#570). Filed also: the publish command's defaults in this clone (GE-Workshop#571), a tracing floor that timed out once (GE-Workshop#572), and three wordings of one rule (#490). Waiting on his hand: the Library account's role in OpenProject, the Amazon Quick reading test, the skill upload (GE-Workshop#243). Waiting on his ruling: the skill questions (GE-Workshop#334). #446 and #346 stay open.
+
+## 2026-12-24 — The Library's three tasks closed in OpenProject
+
+On his word to close only the Library's own, tasks 142 (#253), 153 (#412) and 180 (#422) were set closed and each read back. The write that was refused on 2026-12-23 now goes through. E2.1 and E9.1 were closed through the Workshop on his button, read back here. E1.1 stays open until the Watcher's and the tower's lists exist.
