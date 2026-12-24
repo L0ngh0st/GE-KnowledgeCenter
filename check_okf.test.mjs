@@ -100,6 +100,61 @@ test("an unlisted 'Log.md' still needs an index row", () =>
 test("an unreadable page is a named failure", { skip: process.getuid?.() === 0 }, () =>
   red(run({ "shut.md": page() }, { before: (root) => chmodSync(join(root, "shut.md"), 0) }), /shut\.md: unreadable file/));
 
+test("a flow map split over two lines is still read", () => {
+  red(run({ "a.md": swap("generated", "generated: {", "  by: agent:ge-test, at: yesterday }") }), /timestamp 'yesterday'/);
+  green(run({ "a.md": swap("generated", "generated: {", "  by: agent:ge-test,", "  at: 2026-01-02T03:04:05+01:00 }") }));
+});
+test("an unbalanced brace inside a block scalar swallows nothing", () =>
+  red(run({ "a.md": swap("card", "card: none", "note: |", "  see: {", "updated-at: yesterday") }), /timestamp 'yesterday'/));
+test("a bracket in a comment or a wrapped text hides no later timestamp", () => {
+  const bad = ["generated:", "  by: agent:ge-test", "  at: yesterday"];
+  red(run({ "a.md": swap("generated", "tags: [a, b]  # see {x", ...bad) }), /timestamp 'yesterday'/);
+  red(run({ "a.md": swap("generated", "note: text", "  [to be reproduced, see", ...bad) }), /timestamp 'yesterday'/);
+});
+test("a split list, with blank and comment lines inside, is read", () =>
+  red(run({ "a.md": swap("card", "card: none", "sources: [", "  # a { comment", "", "  { at: yesterday }", "]") }), /timestamp 'yesterday'/));
+test("a comment inside a split generated map does not hide its actor", () =>
+  green(run({ "a.md": swap("generated", "generated: {  # was {", "  by: agent:ge-test, at: 2026-01-02T03:04:05+01:00", "}") })));
+test("a nested 'by:' after generated's own is not the actor", () =>
+  green(run({ "a.md": swap("generated", "generated:", "  by: agent:ge-test", "  review:", "    by: Somebody", "  at: 2026-01-02T03:04:05+01:00") })));
+test("a list item's sibling key is never pulled into its open map", () => {
+  red(run({ "a.md": swap("card", "card: none", "sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday") }), /timestamp 'yesterday'/);
+  red(run({ "a.md": swap("card", "card: none", "sources:", "  - ref: { a: 1,", "    at: yesterday") }), /timestamp 'yesterday'/);
+});
+test("a map that never closes hides none of its lines", () =>
+  red(run({ "a.md": swap("card", "card: none", "sources: {", "  at: yesterday") }), /timestamp 'yesterday'/));
+test("a '#' inside a quoted actor is kept", () =>
+  red(run({ "a.md": swap("generated", "generated:", '  by: "agent:ge # test"  # who', "  at: 2026-01-02T03:04:05+01:00") }), /'agent:ge # test' is not/));
+test("a missing comma or a confusing quote in a split map hides no line", () => {
+  red(run({ "a.md": swap("generated", "generated: {", "  by: agent:ge-test", "  at: yesterday }") }), /timestamp 'yesterday'/);
+  red(run({ "a.md": swap("card", "card: none", "sources:", "- ref: [it's]  # it's {", "    at: yesterday", "  note: ]") }), /timestamp 'yesterday'/);
+});
+test("only generated's own 'by' is the actor", () => {
+  const at = "at: 2026-01-02T03:04:05+01:00";
+  green(run({ "a.md": swap("generated", `generated: { reviewed-by: Somebody, by: agent:ge-test, ${at} }`) }));
+  green(run({ "a.md": swap("generated", "generated:", "  review:", "    by: Somebody", "  by: agent:ge-test", `  ${at}`) }));
+  green(run({ "a.md": swap("generated", `generated: { review: { by: Somebody }, by: agent:ge-test, ${at} }`) }));
+});
+
+test("status is one of three", () => red(run({ "a.md": swap("status", "status: final") }), /status 'final' is not/));
+test("claim_level is a rung of the ladder", () => red(run({ "a.md": swap("claim_level", "claim_level: verified") }), /claim_level 'verified' is not/));
+test("a listed page needs a card row or a 'card:' that leads to one", () => {
+  red(run({ "a.md": page(), "b.md": swap("card"), "index.md": "# Index\n\n| `a.md` | What it is | 2026-01-02 |\n| `b.md` | What it is | 2026-09-10 |\n" }), /b\.md: listed 2026-09-10 with no routing-card row/);
+  red(run({ "a.md": page(), "b.md": swap("card", "card: nowhere.md"), "index.md": "# Index\n\n| `a.md` | What it is | 2026-01-02 |\n| `b.md` | What it is | 2026-09-10 |\n" }), /'card: nowhere\.md' names a page with no routing-card row/);
+});
+test("a retired page needs no row, and must not keep one", () => {
+  green(run({ "old.md": swap("status", "status: deprecated") }));
+  red(run({ "a.md": swap("status", "status: deprecated") }), /says retired, and index\.md still lists it/);
+});
+test("a row naming no file fails", () =>
+  red(run({ "index.md": "# Index\n\n| `a.md` | What it is | 2026-01-02 |\n| `gone.md` | x | 2026-01-02 |\n" }), /row 'gone\.md' names no file/));
+test("a root index may carry 'okf_version' and nothing else", () => {
+  const rows = "# Index\n\n| `a.md` | What it is | 2026-01-02 |\n";
+  green(run({ "index.md": `---\nokf_version: 0.2\n---\n${rows}` }));
+  red(run({ "index.md": `---\ntitle: x\n---\n${rows}` }), /found 'title'/);
+});
+test("CRLF line endings read the same", () => green(run({ "a.md": page().replace(/\n/g, "\r\n") })));
+
 test("warnings stay warnings: ruled 2026-12-12, ADR-421", () => {
   const r = run({}, { row: "Another description" });
   assert.equal(r.code, 0, r.out);

@@ -117,25 +117,70 @@ const scalar = (fm, key) => {
   return [folded ? "" : b.inline, ...rest].join(" ").trim() || null;
 };
 
+/** A line without its `#` comment; a `#` inside quotes is text. */
+const uncommented = (l) => l.replace(/("[^"]*"|'[^']*')|(^|\s)#.*$/g, (_, quoted, space) => quoted ?? space);
+
+/** Brackets still open at the end of a line; those inside quotes or a comment do not count. */
+const open = (t) => [...uncommented(t).replace(/"[^"]*"|'[^']*'/g, "")].reduce((n, c) => n + ("[{".includes(c) ? 1 : "]}".includes(c) ? -1 : 0), 0);
+
+/** The actor is `generated`'s own `by`: not a `reviewed-by`, and not a `by` nested deeper. */
+const actorOf = (gen) => {
+  const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
+  const flow = [gen.inline, ...gen.under].map((l) => uncommented(l).trim()).join(" ").trim();
+  if (flow.startsWith("{")) {
+    let depth = 0;
+    for (const m of flow.matchAll(/"[^"]*"|'[^']*'|[{[]|[}\]]|([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}[\]]*)/g)) {
+      if (m[0] === "{" || m[0] === "[") depth++;
+      else if (m[0] === "}" || m[0] === "]") depth--;
+      else if (depth === 1 && m[1] === "by") return bare(m[2]) || undefined;
+    }
+    return undefined;
+  }
+  const lines = gen.under.filter((l) => l.trim() && !l.trim().startsWith("#"));
+  const column = Math.min(...lines.map((l) => l.length - l.trimStart().length));
+  const own = lines.find((l) => l.length - l.trimStart().length === column && /^\s*by:(\s|$)/.test(l));
+  return own && (bare(uncommented(own.replace(/^\s*by:/, ""))) || undefined);
+};
+
 /** Every value of a KEY named `key`, at any depth: block lines and flow maps, never text inside a value. */
 const keyed = (fm, key) => {
   const out = [];
   const named = (k) => k === key || k.endsWith(`-${key}`);   // `updated-at:` is a time too
   const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
   let folded = -1;                                        // indent of the key that opened a block scalar
-  for (const l of fm.split("\n")) {
+  // A joined map repeats what its lines already gave: only what is new in it is added.
+  const add = (v, joined) => { if (!joined || !out.includes(v)) out.push(v); };
+  const read = (l, joined = false) => {
+    const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
+    const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
+    if (own) { const v = bare(own[1].replace(/\s*[,}]+$/, "")); if (v) add(v, joined); }
+    else if (/^[[{]/.test(value)) {
+      // One pattern walks the map key by key, so a quoted value is consumed whole and never searched.
+      for (const m of value.matchAll(/[{,]\s*([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}]*)/g))
+        if (named(m[1]) && m[2].trim()) add(bare(m[2].replace(/\]+\s*$/, "")), joined);
+    }
+  };
+  const lines = fm.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
     // The key's own column: under `- note: |`, a sibling `at:` sits there and is not part of the text.
     const indent = l.match(/^\s*(?:-\s+)?/)[0].length;
     if (folded >= 0 && (!l.trim() || indent > folded)) continue;
     folded = -1;
     if (/:\s*[>|][+-]?\d*\s*$/.test(l)) { folded = indent; continue; }
-    const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
-    const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
-    if (own) { const v = bare(own[1].replace(/\s*[,}]+$/, "")); if (v) out.push(v); }
-    else if (/^[[{]/.test(value)) {
-      // One pattern walks the map key by key, so a quoted value is consumed whole and never searched.
-      for (const m of value.matchAll(/[{,]\s*([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}]*)/g))
-        if (named(m[1]) && m[2].trim()) out.push(bare(m[2].replace(/\]+\s*$/, "")));
+    read(l);
+    // A flow map or list split over several lines is also read whole. This only adds findings: every line is
+    // still read on its own, so a wrong join can never hide one.
+    if (/^\s*(?:-\s+)?(?:[\w-]+:\s*)?[[{]/.test(l)) {
+      let depth = open(l);
+      let whole = uncommented(l).trimEnd();
+      for (let j = i + 1; depth > 0 && j < lines.length; j++) {
+        const next = uncommented(lines[j]);
+        if (next.trim() && next.length - next.trimStart().length <= indent && !/^\s*[\]}]/.test(next)) break;
+        depth += open(next);
+        whole += ` ${next.trim()}`;
+        if (depth <= 0) read(whole, true);
+      }
     }
   }
   return out;
@@ -268,7 +313,7 @@ for (const abs of pages) {
       fails.push(`${rel}: claim_level '${cl[1]}' is not documented|listed|run|reproduced (tools/README.md, the ladder)`);
   }
   const gen = block(fm, "generated");
-  const by = gen && keyed([gen.inline, ...gen.under].join("\n"), "by")[0];
+  const by = gen && actorOf(gen);
   if (!by) warns.push(`${rel}: no 'generated.by' actor (§4.1 recommended, actor vocabulary 2026-09-06)`);
   else if (ACTOR_LEGACY.has(by))
     warns.push(`${rel}: generated.by '${by}' is the pre-2026-09-06 form naming a chair, not an instance; not rewritten, because the instance is not recoverable`);
