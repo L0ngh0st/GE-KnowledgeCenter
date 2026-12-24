@@ -106,6 +106,17 @@ test("a flow map split over two lines is still read", () => {
 });
 test("an unbalanced brace inside a block scalar swallows nothing", () =>
   red(run({ "a.md": swap("card", "card: none", "note: |", "  see: {", "updated-at: yesterday") }), /timestamp 'yesterday'/));
+test("a bracket in a comment or a wrapped text hides no later timestamp", () => {
+  const bad = ["generated:", "  by: agent:ge-test", "  at: yesterday"];
+  red(run({ "a.md": swap("generated", "tags: [a, b]  # see {x", ...bad) }), /timestamp 'yesterday'/);
+  red(run({ "a.md": swap("generated", "note: text", "  [to be reproduced, see", ...bad) }), /timestamp 'yesterday'/);
+});
+test("a split list, with blank and comment lines inside, is read", () =>
+  red(run({ "a.md": swap("card", "card: none", "sources: [", "  # a { comment", "", "  { at: yesterday }", "]") }), /timestamp 'yesterday'/));
+test("a comment inside a split generated map does not hide its actor", () =>
+  green(run({ "a.md": swap("generated", "generated: {  # was {", "  by: agent:ge-test, at: 2026-01-02T03:04:05+01:00", "}") })));
+test("a nested 'by:' after generated's own is not the actor", () =>
+  green(run({ "a.md": swap("generated", "generated:", "  by: agent:ge-test", "  review:", "    by: Somebody", "  at: 2026-01-02T03:04:05+01:00") })));
 test("only generated's own 'by' is the actor", () => {
   const at = "at: 2026-01-02T03:04:05+01:00";
   green(run({ "a.md": swap("generated", `generated: { reviewed-by: Somebody, by: agent:ge-test, ${at} }`) }));

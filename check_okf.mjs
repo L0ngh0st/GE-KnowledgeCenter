@@ -117,13 +117,16 @@ const scalar = (fm, key) => {
   return [folded ? "" : b.inline, ...rest].join(" ").trim() || null;
 };
 
-/** Brackets still open at the end of a line; those inside quotes do not count. */
-const open = (t) => [...t.replace(/"[^"]*"|'[^']*'/g, "")].reduce((n, c) => n + ("[{".includes(c) ? 1 : "]}".includes(c) ? -1 : 0), 0);
+/** A line without its `#` comment; a `#` inside quotes is text. */
+const uncommented = (l) => l.replace(/("[^"]*"|'[^']*')|(^|\s)#.*$/g, (_, quoted, space) => quoted ?? space);
+
+/** Brackets still open at the end of a line; those inside quotes or a comment do not count. */
+const open = (t) => [...uncommented(t).replace(/"[^"]*"|'[^']*'/g, "")].reduce((n, c) => n + ("[{".includes(c) ? 1 : "]}".includes(c) ? -1 : 0), 0);
 
 /** The actor is `generated`'s own `by`: not a `reviewed-by`, and not a `by` nested deeper. */
 const actorOf = (gen) => {
   const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
-  const flow = [gen.inline, ...gen.under.map((l) => l.trim())].join(" ").trim();
+  const flow = [gen.inline, ...gen.under].map((l) => uncommented(l).trim()).join(" ").trim();
   if (flow.startsWith("{")) {
     let depth = 0;
     for (const m of flow.matchAll(/"[^"]*"|'[^']*'|[{[]|[}\]]|([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}[\]]*)/g)) {
@@ -153,9 +156,20 @@ const keyed = (fm, key) => {
     if (folded >= 0 && (!l.trim() || indent > folded)) continue;
     folded = -1;
     if (/:\s*[>|][+-]?\d*\s*$/.test(l)) { folded = indent; continue; }
-    // A flow map or list split over several lines is read whole. A block scalar never gets here.
-    if (/^\s*(?:-\s+)?(?:[\w-]+:\s*)?[[{]/.test(l))
-      for (let depth = open(l); depth > 0 && i + 1 < lines.length; depth += open(lines[i])) l += ` ${lines[++i].trim()}`;
+    // A flow map or list split over several lines is read whole. A block scalar never gets here, and the
+    // joining stops where the indentation comes back to the opening line, so no later key is swallowed.
+    if (/^\s*(?:-\s+)?(?:[\w-]+:\s*)?[[{]/.test(l)) {
+      const from = l.length - l.trimStart().length;
+      let depth = open(l);
+      if (depth > 0) l = uncommented(l).trimEnd();
+      while (depth > 0 && i + 1 < lines.length) {
+        const next = uncommented(lines[i + 1]);
+        if (next.trim() && next.length - next.trimStart().length <= from && !/^\s*[\]}]/.test(next)) break;
+        i++;
+        depth += open(next);
+        l += ` ${next.trim()}`;
+      }
+    }
     const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
     const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
     if (own) { const v = bare(own[1].replace(/\s*[,}]+$/, "")); if (v) out.push(v); }
