@@ -117,18 +117,45 @@ const scalar = (fm, key) => {
   return [folded ? "" : b.inline, ...rest].join(" ").trim() || null;
 };
 
+/** Brackets still open at the end of a line; those inside quotes do not count. */
+const open = (t) => [...t.replace(/"[^"]*"|'[^']*'/g, "")].reduce((n, c) => n + ("[{".includes(c) ? 1 : "]}".includes(c) ? -1 : 0), 0);
+
+/** The actor is `generated`'s own `by`: not a `reviewed-by`, and not a `by` nested deeper. */
+const actorOf = (gen) => {
+  const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
+  const flow = [gen.inline, ...gen.under.map((l) => l.trim())].join(" ").trim();
+  if (flow.startsWith("{")) {
+    let depth = 0;
+    for (const m of flow.matchAll(/"[^"]*"|'[^']*'|[{[]|[}\]]|([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}[\]]*)/g)) {
+      if (m[0] === "{" || m[0] === "[") depth++;
+      else if (m[0] === "}" || m[0] === "]") depth--;
+      else if (depth === 1 && m[1] === "by") return bare(m[2]) || undefined;
+    }
+    return undefined;
+  }
+  const lines = gen.under.filter((l) => l.trim() && !l.trim().startsWith("#"));
+  const column = Math.min(...lines.map((l) => l.length - l.trimStart().length));
+  const own = lines.find((l) => l.length - l.trimStart().length === column && /^\s*by:(\s|$)/.test(l));
+  return own && (bare(own.replace(/^\s*by:/, "").replace(/\s#.*$/, "")) || undefined);
+};
+
 /** Every value of a KEY named `key`, at any depth: block lines and flow maps, never text inside a value. */
 const keyed = (fm, key) => {
   const out = [];
   const named = (k) => k === key || k.endsWith(`-${key}`);   // `updated-at:` is a time too
   const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
   let folded = -1;                                        // indent of the key that opened a block scalar
-  for (const l of fm.split("\n")) {
+  const lines = fm.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    let l = lines[i];
     // The key's own column: under `- note: |`, a sibling `at:` sits there and is not part of the text.
     const indent = l.match(/^\s*(?:-\s+)?/)[0].length;
     if (folded >= 0 && (!l.trim() || indent > folded)) continue;
     folded = -1;
     if (/:\s*[>|][+-]?\d*\s*$/.test(l)) { folded = indent; continue; }
+    // A flow map or list split over several lines is read whole. A block scalar never gets here.
+    if (/^\s*(?:-\s+)?(?:[\w-]+:\s*)?[[{]/.test(l))
+      for (let depth = open(l); depth > 0 && i + 1 < lines.length; depth += open(lines[i])) l += ` ${lines[++i].trim()}`;
     const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
     const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
     if (own) { const v = bare(own[1].replace(/\s*[,}]+$/, "")); if (v) out.push(v); }
@@ -268,7 +295,7 @@ for (const abs of pages) {
       fails.push(`${rel}: claim_level '${cl[1]}' is not documented|listed|run|reproduced (tools/README.md, the ladder)`);
   }
   const gen = block(fm, "generated");
-  const by = gen && keyed([gen.inline, ...gen.under].join("\n"), "by")[0];
+  const by = gen && actorOf(gen);
   if (!by) warns.push(`${rel}: no 'generated.by' actor (§4.1 recommended, actor vocabulary 2026-09-06)`);
   else if (ACTOR_LEGACY.has(by))
     warns.push(`${rel}: generated.by '${by}' is the pre-2026-09-06 form naming a chair, not an instance; not rewritten, because the instance is not recoverable`);

@@ -3443,3 +3443,7 @@ He asked whether End Day would close the finished stories, and ruled E1.1, E2.1 
 ## 2026-12-24 — The Library's three tasks closed in OpenProject
 
 On his word to close only the Library's own, tasks 142 (#253), 153 (#412) and 180 (#422) were set closed and each read back. The write that was refused on 2026-12-23 now goes through. E2.1 and E9.1 were closed through the Workshop on his button, read back here. E1.1 stays open until the Watcher's and the tower's lists exist.
+
+## 2026-12-24 — The three gaps left in check_okf.mjs (#486)
+
+He chose this from the close of the story work. A flow map split over two lines is read for timestamps again, and the actor is `generated`'s own `by`, not a `reviewed-by` or a nested one. The rules that had no test of their own now have one. The first two were reproduced by a failing test before the fix, and the gate prints the same report on this library as before.
