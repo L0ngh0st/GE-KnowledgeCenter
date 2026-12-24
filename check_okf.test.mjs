@@ -117,6 +117,14 @@ test("a comment inside a split generated map does not hide its actor", () =>
   green(run({ "a.md": swap("generated", "generated: {  # was {", "  by: agent:ge-test, at: 2026-01-02T03:04:05+01:00", "}") })));
 test("a nested 'by:' after generated's own is not the actor", () =>
   green(run({ "a.md": swap("generated", "generated:", "  by: agent:ge-test", "  review:", "    by: Somebody", "  at: 2026-01-02T03:04:05+01:00") })));
+test("a list item's sibling key is never pulled into its open map", () => {
+  red(run({ "a.md": swap("card", "card: none", "sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday") }), /timestamp 'yesterday'/);
+  red(run({ "a.md": swap("card", "card: none", "sources:", "  - ref: { a: 1,", "    at: yesterday") }), /timestamp 'yesterday'/);
+});
+test("a map that never closes hides none of its lines", () =>
+  red(run({ "a.md": swap("card", "card: none", "sources: {", "  at: yesterday") }), /timestamp 'yesterday'/));
+test("a '#' inside a quoted actor is kept", () =>
+  red(run({ "a.md": swap("generated", "generated:", '  by: "agent:ge # test"  # who', "  at: 2026-01-02T03:04:05+01:00") }), /'agent:ge # test' is not/));
 test("only generated's own 'by' is the actor", () => {
   const at = "at: 2026-01-02T03:04:05+01:00";
   green(run({ "a.md": swap("generated", `generated: { reviewed-by: Somebody, by: agent:ge-test, ${at} }`) }));

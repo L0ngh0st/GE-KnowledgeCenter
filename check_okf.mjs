@@ -139,7 +139,7 @@ const actorOf = (gen) => {
   const lines = gen.under.filter((l) => l.trim() && !l.trim().startsWith("#"));
   const column = Math.min(...lines.map((l) => l.length - l.trimStart().length));
   const own = lines.find((l) => l.length - l.trimStart().length === column && /^\s*by:(\s|$)/.test(l));
-  return own && (bare(own.replace(/^\s*by:/, "").replace(/\s#.*$/, "")) || undefined);
+  return own && (bare(uncommented(own.replace(/^\s*by:/, ""))) || undefined);
 };
 
 /** Every value of a KEY named `key`, at any depth: block lines and flow maps, never text inside a value. */
@@ -157,18 +157,21 @@ const keyed = (fm, key) => {
     folded = -1;
     if (/:\s*[>|][+-]?\d*\s*$/.test(l)) { folded = indent; continue; }
     // A flow map or list split over several lines is read whole. A block scalar never gets here, and the
-    // joining stops where the indentation comes back to the opening line, so no later key is swallowed.
+    // joining stops where the indentation comes back to the opening key's column (after any `- `), so no later
+    // key is swallowed. A map that never closes is not joined: its lines are read one by one.
     if (/^\s*(?:-\s+)?(?:[\w-]+:\s*)?[[{]/.test(l)) {
-      const from = l.length - l.trimStart().length;
+      const start = i;
       let depth = open(l);
-      if (depth > 0) l = uncommented(l).trimEnd();
+      let whole = depth > 0 ? uncommented(l).trimEnd() : l;
       while (depth > 0 && i + 1 < lines.length) {
         const next = uncommented(lines[i + 1]);
-        if (next.trim() && next.length - next.trimStart().length <= from && !/^\s*[\]}]/.test(next)) break;
+        if (next.trim() && next.length - next.trimStart().length <= indent && !/^\s*[\]}]/.test(next)) break;
         i++;
         depth += open(next);
-        l += ` ${next.trim()}`;
+        whole += ` ${next.trim()}`;
       }
+      if (depth > 0) i = start;
+      else l = whole;
     }
     const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
     const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
