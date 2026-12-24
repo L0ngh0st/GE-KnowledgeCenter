@@ -148,38 +148,39 @@ const keyed = (fm, key) => {
   const named = (k) => k === key || k.endsWith(`-${key}`);   // `updated-at:` is a time too
   const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
   let folded = -1;                                        // indent of the key that opened a block scalar
+  // A joined map repeats what its lines already gave: only what is new in it is added.
+  const add = (v, joined) => { if (!joined || !out.includes(v)) out.push(v); };
+  const read = (l, joined = false) => {
+    const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
+    const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
+    if (own) { const v = bare(own[1].replace(/\s*[,}]+$/, "")); if (v) add(v, joined); }
+    else if (/^[[{]/.test(value)) {
+      // One pattern walks the map key by key, so a quoted value is consumed whole and never searched.
+      for (const m of value.matchAll(/[{,]\s*([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}]*)/g))
+        if (named(m[1]) && m[2].trim()) add(bare(m[2].replace(/\]+\s*$/, "")), joined);
+    }
+  };
   const lines = fm.split("\n");
   for (let i = 0; i < lines.length; i++) {
-    let l = lines[i];
+    const l = lines[i];
     // The key's own column: under `- note: |`, a sibling `at:` sits there and is not part of the text.
     const indent = l.match(/^\s*(?:-\s+)?/)[0].length;
     if (folded >= 0 && (!l.trim() || indent > folded)) continue;
     folded = -1;
     if (/:\s*[>|][+-]?\d*\s*$/.test(l)) { folded = indent; continue; }
-    // A flow map or list split over several lines is read whole. A block scalar never gets here, and the
-    // joining stops where the indentation comes back to the opening key's column (after any `- `), so no later
-    // key is swallowed. A map that never closes is not joined: its lines are read one by one.
+    read(l);
+    // A flow map or list split over several lines is also read whole. This only adds findings: every line is
+    // still read on its own, so a wrong join can never hide one.
     if (/^\s*(?:-\s+)?(?:[\w-]+:\s*)?[[{]/.test(l)) {
-      const start = i;
       let depth = open(l);
-      let whole = depth > 0 ? uncommented(l).trimEnd() : l;
-      while (depth > 0 && i + 1 < lines.length) {
-        const next = uncommented(lines[i + 1]);
+      let whole = uncommented(l).trimEnd();
+      for (let j = i + 1; depth > 0 && j < lines.length; j++) {
+        const next = uncommented(lines[j]);
         if (next.trim() && next.length - next.trimStart().length <= indent && !/^\s*[\]}]/.test(next)) break;
-        i++;
         depth += open(next);
         whole += ` ${next.trim()}`;
+        if (depth <= 0) read(whole, true);
       }
-      if (depth > 0) i = start;
-      else l = whole;
-    }
-    const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
-    const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
-    if (own) { const v = bare(own[1].replace(/\s*[,}]+$/, "")); if (v) out.push(v); }
-    else if (/^[[{]/.test(value)) {
-      // One pattern walks the map key by key, so a quoted value is consumed whole and never searched.
-      for (const m of value.matchAll(/[{,]\s*([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}]*)/g))
-        if (named(m[1]) && m[2].trim()) out.push(bare(m[2].replace(/\]+\s*$/, "")));
     }
   }
   return out;

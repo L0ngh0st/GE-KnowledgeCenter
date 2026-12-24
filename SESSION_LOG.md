@@ -3446,4 +3446,4 @@ On his word to close only the Library's own, tasks 142 (#253), 153 (#412) and 18
 
 ## 2026-12-24 — The three gaps left in check_okf.mjs (#486)
 
-He chose this from the close of the story work. A flow map split over two lines is read for timestamps again, and the actor is `generated`'s own `by`, not a `reviewed-by` or a nested one. The rules that had no test of their own now have one. The first two were reproduced by a failing test before the fix, and the gate prints the same report on this library as before.
+He chose this from the close of the story work. A flow map split over two lines is read for timestamps again, and the actor is `generated`'s own `by`, not a `reviewed-by` or a nested one. Status, claim_level, the card row, retired pages, a row naming no file, okf_version and CRLF now have a test; other rules of the gate still have none. The first two were reproduced by a failing test before the fix, and the gate prints the same report on this library as before.
