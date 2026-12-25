@@ -3451,3 +3451,7 @@ He chose this from the close of the story work. A flow map split over two lines 
 ## 2026-12-24 — End Day: the skill questions ruled, and the tests to run before a publish
 
 He ruled the three open questions on the skill by button (GE-Workshop#334): no "when to use it" clause because he calls it by name; the model test starts with the small model only; the Copilot copy's name mismatch is accepted. The 18 runs are the Workshop's. He also chose to have the Library's test files run before every publish: the publish command is the Workshop's, so it is filed there (GE-Workshop#576) and #485 stays open until it lands. From the reviews of #493: the actor leftovers are #494 and the untested rules of the gate are #495. Waiting on his hand: the Amazon Quick reading test and the skill upload (GE-Workshop#243).
+
+## 2026-12-25 — The three question-box rules reach a Composer without the hooks (#497)
+
+He chose this on the new day. After judging ten real boxes on 2026-12-24 he ruled that there is no box while something is running, none that recommends waiting, and no bare "stop here"; "stop" means checkpoint. They are stated once on `protocols/endings.md`, and the pages that said a box is always owed now carry the exception. No seventh ending was added. One reading is the Library's and he merged it: a ranked table sent while work runs carries no buttons. The skill is the Workshop's to change (GE-Workshop#598).
