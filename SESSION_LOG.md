@@ -3459,3 +3459,7 @@ He chose this on the new day. After judging ten real boxes on 2026-12-24 he rule
 ## 2026-12-25 — E11.1, the Library's part: a first session without his setup (GE-Workshop#591)
 
 He chose this after the question-box rules. The Workshop had already run a first install with nothing of his and was writing the install note, so the Library wrote only the onboarding page: what a newcomer meets with the skill alone. He ruled by button that the Composer Key is offered later and not at the door; the skill still offers it at once and is the Workshop's to change. Untried: claude.ai and a clean machine. The old GitHub name in our pages now has its card (#503). The story stays open.
+
+## 2026-12-25 — The library's addresses moved to the current GitHub name (#503, GE-Workshop#597)
+
+He chose this because every page a newcomer reads still pointed at the old name. The live pages and the screening check now use the current one; the record of the move, and what stays under the old name until a re-audit, is on `protocols/library-conventions.md`. #503 stays open for those. The skill and the Workshop's scripts are the Workshop's (GE-Workshop#597, step 2).
