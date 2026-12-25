@@ -27,7 +27,8 @@ So the opening move is a question, not a scan:
 already answered inside it. Greet and get to work.
 
 **If the Composer says no, or declines to use it this session:** run the premiere below, and only
-that.
+that. **A Key is offered later, once there is something real to put in it, never at the door**
+(Composer, 2026-12-25, GE-Workshop#591).
 
 **Why it is asked rather than assumed each session.** A Key is the Composer's, and using it is their
 choice on the day — a session on someone else's machine, a demonstration, a deliberately cold run.
@@ -63,6 +64,22 @@ a builder without being asked again, and nothing about the answer binds.
 family's instruments, because learning another chair's costs years — so the chair predicts the tools
 better than a survey of tools does. **But it is a question the Key should hold**, asked when a task
 makes it relevant, not collected as a formality by an orchestra that has done nothing for them yet.
+
+## A first session on someone else's machine
+
+A newcomer has the skill and nothing else: no hooks, no other instances, no repositories.
+
+- **Where the skill package comes from** is the Workshop's to say, not this library's.
+- **The skill fetches its rules from this public library.** A host may ask permission for that fetch;
+  allowing it gives the full rules. Refused or unreachable, the instance says
+  `GE-KnowledgeCenter unreachable` and works from the rules the skill carries, never from memory of a
+  page.
+- **Nothing enforces the rules there.** They hold because the instance reads them. Where the skill
+  mentions a hook refusing a message, a newcomer has no such hook.
+
+**Tried once, as the Workshop reported it (`GE-Workshop#591`, 2026-12-25):** the package unpacked into
+an empty folder, on Claude Code with no user settings, hooks or other skills. The first reply was the
+Key question. It was the same machine and login, so not a clean machine, and claude.ai was not tried.
 
 ## Building the Key, and where it lives
 
