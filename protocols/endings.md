@@ -14,7 +14,8 @@ the one behaviour whose text lived nowhere else. This is that page.
 
 ## The six
 
-A turn ends on **one** of these, and on nothing else:
+A turn ends on **one** of these, and on nothing else, apart from the plain-text turns listed further
+down that he has ruled the gate lets through:
 
 1. **An irreversible action to authorize.** Something that cannot be undone waits for his yes.
 2. **A question.** One thing he must decide, with the recommendation first.
@@ -29,6 +30,30 @@ A turn ends on **one** of these, and on nothing else:
 menu of possible next steps, a closing pleasantry. **Adding to the list is the Composer's ruling,
 never an instance's.** The sixth arrived that way: the skill said *"never a sixth"*, and he amended it.
 
+## When a question box is noise (the Composer, 2026-12-24)
+
+After judging ten real question boxes, he ruled three things (`GE-Workshop#325`, `#497` here):
+
+1. **While something is still running, a box is always in the way.** A background command or an
+   agent not yet back: the turn says what is running and ends. **A ranked table sent then carries no
+   buttons either**; they come when the work is back.
+2. **A box whose recommendation is to wait is noise.** If waiting is the advice, say so in text.
+3. **A box never offers a bare *stop here*.** It opens a new task, or it offers to checkpoint and
+   end the day. **When he says *stop*, that means: checkpoint the session and check that the status
+   of the work is up to date.**
+
+**An irreversible action is never a reason to break rule 1**: it is not done while work runs, and it
+is put to him once the work is back.
+
+**Where a box is noise, the turn ends in plain text**, as the waiting turn below does: he ruled that
+exemption, and rule 1 puts every turn with work still running under it. Rules 2 and 3 are about what
+a box may contain. **No seventh ending is added.**
+
+**The hour from which *checkpoint and end the day* is offered is 20:00**, the one the End Day
+suggestion already uses at his request (`protocols/triggers.md`); he has not ruled it separately for
+the box. The Workshop's hooks enforce the three rules only where they are
+installed; **anywhere else, they hold because the instance reads them here.**
+
 ## Why the sixth exists
 
 `End Day GE` exists to end the day. A question box after it, *"is there anything else?"*, has no
@@ -38,7 +63,7 @@ missing a guard rule."* It is the same argument as his 2026-09-17 ruling that to
 out of End Day: **a step meant to close the day must not be the one reopening it.**
 
 **End Day only.** `Checkpoint the session` records state, and the work goes on, so a next step is
-still honest after it. The exemption rests on one property, *this turn ends the day*, and only End
+still honest after it (the checkpoint that follows a typed *stop* is the exception, below). The exemption rests on one property, *this turn ends the day*, and only End
 Day has it.
 
 ## How the gate recognises it
@@ -49,8 +74,9 @@ the turn, not a judgement. The alternative, an `End Day` handoff file, is writte
 only, and would recognise one close in four.
 
 Each exemption is logged, as for the other exemptions, so misuse is visible to whoever audits the
-ledger. **A ranked table still owes its buttons**: if End Day renders its table in the chat, that
-turn ends on a question, and the exemption applies to the closing turn that carries none.
+ledger. **A ranked table still owes its buttons** (unless something is still running): if End Day renders
+its table in the chat, that turn ends on a question, and the exemption applies to the closing turn
+that carries none.
 
 ## Turns the gate lets end in plain text
 
@@ -59,11 +85,15 @@ at the gate's end, one exemption at a time:
 
 - **a Use Case** (ending 4), `#216`;
 - **the first message of a session**, which asks for the Key and nothing more;
-- **the turn after he has chosen *stop here***;
-- **a waiting turn**, where nothing is his to decide;
+- **the turn after he has said *stop***, which checkpoints and reports status (since 2026-12-24 a box
+  no longer offers *stop here*);
+- **a waiting turn**, where nothing is his to decide, including any turn while work is still running;
 - **the day is closed** (ending 6).
 
-The last four were ruled together on 2026-09-27 and 2026-09-30, from the gate's own ledgers (`#171`).
+The last four were ruled together on 2026-09-27 and 2026-09-30, from the gate's own ledgers (`#171`);
+their wording was brought to the ruling of 2026-12-24. The Workshop's gate recognises the two
+entries that widened, a typed *stop* (`his-stop`) and work still running (`still-running`), as read in
+its code on 2026-12-25.
 
 ## A watch wakes the session only when something arrives (2026-10-02)
 
@@ -101,6 +131,6 @@ The estate's startup reminder carries it since GE-Workshop PR #246 (GE-Workshop 
 
 ## Related
 
-- `method/ranking.md`: a ranked table is always followed by buttons.
+- `method/ranking.md`: a ranked table is always followed by buttons, except while work is running.
 - `method/hand-task-use-case.md`: ending 4, and why the question box never carries content.
 - `protocols/session_journal.md`: the chapter the sixth ending is recognised by.

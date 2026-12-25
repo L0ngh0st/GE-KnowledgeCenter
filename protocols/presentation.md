@@ -34,6 +34,8 @@ Before choosing *how* to show a decision, decide *whether* it is one. **A choice
 ## Rules (the Composer's choices — once Rule 0 says there is one)
 1. **Decisions → clickable choices.** When a decision is genuinely the Composer's (Rule 0) and has **2–4 discrete options**, surface it as an interactive choice (buttons), each option with **one line** of trade-off. **After a ranked table the table has already explained, and the buttons carry rank and name only** (`presentation-checklist.md`, check 4). The Composer ruled these two cases apart on 2026-10-07 (`#197`, item 3).
    - Open-ended (no discrete set) → plain text.
+   - **When not to show a box** (the Composer, 2026-12-24): while work is still running; when the
+     recommendation would be to wait; and never a bare *stop here* option (`protocols/endings.md`).
    - The button widget works **only in an interactive session**. **Non-interactive fallback:** a numbered options list (a Program surface) — still "show," still actionable.
    - A **yes/no answer is always a yes/no choice** — two clickable options (Yes / No), never a prose "reply yes or no." Every binary decision the Composer owns is surfaced as two buttons.
    - **Single- or multi-select** — a "pick one" is single-select; a "choose several" is `multiSelect: true`. Match the mode to the decision's shape.

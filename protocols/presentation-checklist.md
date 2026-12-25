@@ -124,6 +124,9 @@ the defect.*
 text beside the buttons**, because the button UI collapses once clicked and scroll-back does not.
 Open-ended goes to plain text; ordering many items goes to a numbered list, not buttons.
 
+**Not every turn takes a box** (the Composer, 2026-12-24): none while work is still running, none that
+recommends waiting, and none offering a bare *stop here* (`protocols/endings.md`).
+
 *Derived: prose makes him do the work of choosing twice — once to parse, once to answer.*
 
 ### 4 · The table explains, the buttons only choose
