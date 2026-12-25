@@ -14,7 +14,8 @@ the one behaviour whose text lived nowhere else. This is that page.
 
 ## The six
 
-A turn ends on **one** of these, and on nothing else:
+A turn ends on **one** of these, and on nothing else, apart from the plain-text turns listed further
+down that he has ruled the gate lets through:
 
 1. **An irreversible action to authorize.** Something that cannot be undone waits for his yes.
 2. **A question.** One thing he must decide, with the recommendation first.
@@ -44,12 +45,13 @@ After judging ten real question boxes, he ruled three things (`GE-Workshop#325`,
 **An irreversible action is never a reason to break rule 1**: it is not done while work runs, and it
 is put to him once the work is back.
 
-**Where a box is noise, the turn ends in plain text**, as the waiting turn below does. Rules 2 and 3
-are about what a box may contain. **This page adds no seventh ending**: the waiting turn is a gate
-exemption and not one of the six, and whether it should become one is his to rule.
+**Where a box is noise, the turn ends in plain text**, as the waiting turn below does: he ruled that
+exemption, and rule 1 puts every turn with work still running under it. Rules 2 and 3 are about what
+a box may contain. **No seventh ending is added.**
 
-**Not ruled: the hour from which *checkpoint and end the day* may be offered.** The Workshop's guard
-uses 20:00, a proposal of the orchestra. Its hooks enforce the three rules only where they are
+**The hour from which *checkpoint and end the day* is offered is 20:00**, the one the End Day
+suggestion already uses at his request (`protocols/triggers.md`); he has not ruled it separately for
+the box. The Workshop's hooks enforce the three rules only where they are
 installed; **anywhere else, they hold because the instance reads them here.**
 
 ## Why the sixth exists
@@ -61,7 +63,7 @@ missing a guard rule."* It is the same argument as his 2026-09-17 ruling that to
 out of End Day: **a step meant to close the day must not be the one reopening it.**
 
 **End Day only.** `Checkpoint the session` records state, and the work goes on, so a next step is
-still honest after it. The exemption rests on one property, *this turn ends the day*, and only End
+still honest after it (the checkpoint that follows a typed *stop* is the exception, below). The exemption rests on one property, *this turn ends the day*, and only End
 Day has it.
 
 ## How the gate recognises it
@@ -89,9 +91,9 @@ at the gate's end, one exemption at a time:
 - **the day is closed** (ending 6).
 
 The last four were ruled together on 2026-09-27 and 2026-09-30, from the gate's own ledgers (`#171`);
-their wording was brought to the ruling of 2026-12-24. The Workshop's gate recognises both as
-changed: a typed *stop* (`his-stop`) and work still running (`still-running`), read in its code on
-2026-12-25.
+their wording was brought to the ruling of 2026-12-24. The Workshop's gate recognises the two
+entries that widened, a typed *stop* (`his-stop`) and work still running (`still-running`), as read in
+its code on 2026-12-25.
 
 ## A watch wakes the session only when something arrives (2026-10-02)
 
