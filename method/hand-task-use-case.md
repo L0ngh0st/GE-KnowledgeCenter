@@ -159,4 +159,4 @@ method rather than taste (the same split as `method/ranking.md`).
 - `protocols/presentation-surfaces.md`: which shape a thing takes, a message, a page or a table.
 - `method/evidence.md`: why *You should see…* is the step's own evidence, and not the instance's say-so.
 
-Re-audit: not applicable — the outside source names the origin of the Use Case form, not a claim about a product's current state.
+Re-audit: not applicable — this covers the outside source only, which names the origin of the Use Case form. The claims above about Forgejo Pages and about how a question box renders carry no clock.

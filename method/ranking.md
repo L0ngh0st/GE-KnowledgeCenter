@@ -293,4 +293,4 @@ the other, and they were written a day apart without either naming the first.
 the same one that protocol exists for: **the chair that decides what reaches the Composer is the
 chair best placed to hide its own errors.**
 
-Re-audit: not applicable — the outside sources name the origin of methods this page adapts, not claims about a product's current state.
+Re-audit: not applicable — the outside sources name methods this page adapts or sets aside, not claims about a product's current state.
