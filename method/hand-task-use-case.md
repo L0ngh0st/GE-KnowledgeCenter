@@ -8,6 +8,8 @@ generated: { by: agent:ge-knowledgecenter, at: 2026-09-27T11:20:00+02:00 }
 sources:
   - resource: https://en.wikipedia.org/wiki/Use_case
     title: "Use case"
+  - resource: https://forgejo.org/docs/v17.0/
+    title: "Forgejo documentation, v17.0"
 ---
 
 # A task for the Composer's hands — written as a Use Case
@@ -159,4 +161,10 @@ method rather than taste (the same split as `method/ranking.md`).
 - `protocols/presentation-surfaces.md`: which shape a thing takes, a message, a page or a table.
 - `method/evidence.md`: why *You should see…* is the step's own evidence, and not the instance's say-so.
 
-Re-audit: not applicable — this covers the outside source only, which names the origin of the Use Case form. The claims above about Forgejo Pages and about how a question box renders carry no clock.
+Audited 2026-12-25 by the Library against https://forgejo.org/docs/v17.0/.
+Re-audit: 90 days — default, not measured.
+
+What that reading covers: the documentation index of v17.0 names no built-in Pages feature (its one
+*Static pages* entry is a contributor page), and the pages endpoint of the estate's forge, now on
+17.0.4, answers 404. The release notes were not read. How a question box renders was observed in use
+and was not tried again.
