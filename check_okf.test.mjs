@@ -160,3 +160,23 @@ test("warnings stay warnings: ruled 2026-12-12, ADR-421", () => {
   assert.equal(r.code, 0, r.out);
   assert.match(r.out, /1 recommendation\(s\) unmet/);
 });
+
+test("a sub-folder index carries no frontmatter", () =>
+  red(run({ "sub/index.md": "---\nokf_version: 0.2\n---\n\n# Sub\n" }), /only a bundle-root index\.md may/));
+test("an index body needs a heading", () =>
+  red(run({ "sub/index.md": "No heading here.\n" }), /index body has no section heading/));
+test("a log carries no frontmatter", () =>
+  red(run({ "log.md": `---\n${FM.join("\n")}\n---\n\n# Log\n` }), /log files contain no frontmatter/));
+test("a start page without its routing card fails", () =>
+  red(run({ "start.md": page(['type: Method', 'title: "Start"', 'description: "Entry"', 'card: none', FM[4]]) }),
+    /no routing card found/));
+test("the old actor name warns and does not fail", () => {
+  const r = run({ "a.md": swap("generated", "generated: { by: agent:agile-facilitator, at: 2026-01-02T03:04:05+01:00 }") });
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /recommendation/);
+  assert.match(r.out, /agent:agile-facilitator/);
+});
+test("an undated row needs a routing-card row or a declaration", () =>
+  red(run({ "index.md": "# Index\n\n| `a.md` | What it is | soon |\n", "a.md": swap("card"),
+    "start.md": page(['type: Method', 'title: "Start"', 'description: "Entry"', 'card: none', FM[4]])
+      + "\n### The routing card\n\n| When | `start.md` |\n" }), /a\.md: listed undated/));
