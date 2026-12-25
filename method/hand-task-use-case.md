@@ -131,8 +131,7 @@ browser:
 
 **A tower path is never the place he is sent.** A Use Case that tells him to open a file on the tower asks something he cannot do, since he is on another computer. **Checked by the Workshop on 2026-11-29, as it reported:** Forgejo 16.0.5 had no built-in Pages (the endpoint answered 404), and the tower's documentation site
 already deploys on push by cron. **Read again on 2026-12-25 by User Researcher:** the forge reports 17.0.4 (`GET /api/v1/version`), `GET /api/v1/repos/jkornobis/GE-KnowledgeCenter/pages` still
-answers 404, and none of the 331 routes in the served `swagger.v1.json` is a pages feature (the only matches are wiki routes). The deploy by cron was not re-checked. `tools/forgejo.md` still
-reads 16.0.5 (`GE-KnowledgeCenter#502`).
+answers 404, and none of the 331 routes in the served `swagger.v1.json` is a pages feature (the only matches are wiki routes). The deploy by cron was not re-checked.
 
 ## How it sits with the presentation gates
 

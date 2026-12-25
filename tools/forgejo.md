@@ -13,13 +13,13 @@ sources:
   - resource: https://codeberg.org/forgejo/forgejo/pulls/6267
     title: "Sub-issues pull request, closed unmerged"
   - resource: https://codeberg.org/forgejo/forgejo/releases
-    title: "Releases of Forgejo, first-party: the major releases and their dates, read 2026-12-07 through the Codeberg API"
+    title: "Releases of Forgejo, first-party: the major releases and their dates, read 2026-12-07 and 2026-12-25 through the Codeberg API"
 card: none
 ---
 
 # Tool: Forgejo
 
-Audited 2026-12-07 by User Researcher against https://codeberg.org/forgejo/forgejo/releases (re-audit, partial, see the section *Re-audit 2026-12-07* below; **first pass 2026-09-05**).
+Audited 2026-12-25 by User Researcher against https://codeberg.org/forgejo/forgejo/releases (re-audit, partial, see the section *Re-audit 2026-12-25* below; **first pass 2026-09-05**).
 
 *First pass: audited 2026-09-05 by the Worker against a live self-hosted instance reporting
 `16.0.3+gitea-1.22.0`, authenticated as a dedicated **non-admin** account with a scoped token
@@ -30,13 +30,34 @@ documentation** — after the Wekan audit found a shipped spec listing routes th
 served spec is the only one worth trusting**, and it is per-version by construction. That correction
 travelled from one audit to the next inside a session, and it is the reusable half of both.
 
-Re-audit: 91 days — **measured, major-release cadence** (n=4 intervals between the `x.0.0` releases of Forgejo, which numbers each quarterly release as a major; Codeberg release dates read 2026-12-07: 91 · 91 · 91 · 91). Patch releases are frequent and the API is version-stable by design, so the clock follows the quarterly majors; the earlier line, 60 days, was set between a patch clock and a major clock (observed patch intervals of 5, 9 and 21 days in 2026-09).
+Re-audit: 91 days — **measured, major-release cadence** (n=4 intervals between the `x.0.0` releases of Forgejo, which numbers each quarterly release as a major; Codeberg release dates read 2026-12-07 and again 2026-12-25: 91 · 91 · 91 · 91). Patch releases are frequent and the API is version-stable by design, so the clock follows the quarterly majors; the earlier line, 60 days, was set between a patch clock and a major clock (observed patch intervals of 5, 9 and 21 days in 2026-09).
 
 **Companion:** `tools/git.md` covers the substrate. This page covers the **forge** — the parts that
 are not git.
 
 **The audit is the article; this page is the comment.** Route tables, the friction corpus and the
 client survey are in [issue #36](https://github.com/L0ngh0st/GE-KnowledgeCenter/issues/36).
+
+## Re-audit 2026-12-25 (partial)
+
+The instance was upgraded across a major, so the page was read again before its clock ran out. Read
+live on the same forge: the served version, three status codes and the served spec
+(`/swagger.v1.json`, 331 routes). Releases and the notes of 17.0.0 and 17.0.5 read from Codeberg.
+**Not re-probed:** the 403, dependency removal, closing by keyword, and whether this account may
+delete an issue.
+
+| What the page said | Now, 2026-12-25 |
+|---|---|
+| The instance reports `16.0.5+gitea-1.22.0`, two patches and one major behind | **`17.0.4+gitea-1.22.0`**. **`v17.0.5` (2026-12-23) carries security fixes the instance does not have yet**; updating is the tower's call |
+| 404 for a route or repository that does not exist, 401 for a malformed token | **All reproduce** |
+| No route for `project`, `board`, `kanban` | **Still none** of 331 |
+| No parent or child route | **Still none**: the `sub` routes are subscriptions |
+| One dependencies route with `get`, `post`, `delete` | **Unchanged**, and the reverse direction has its own `/blocks` route with the same three |
+| The spec lists `delete` on an issue | **Still listed**; not used |
+
+**From the 17.0.0 notes, for anyone writing pages the forge renders:** a link starting with `/` now
+resolves from the repository root, and content in a folder needs `./` to resolve from that folder.
+Only the first part of those notes was read.
 
 ## Re-audit 2026-12-07 (partial)
 
@@ -62,7 +83,7 @@ answers *where and how* in the meantime, and is the route the audit used.
 
 ## Critical — hold these before the first call
 
-**Re-read 2026-12-07, see the re-audit section above.** Items 2, 6 and 8 were re-observed; item 3 (an agent can never delete an issue) is **not re-verified**, since the served spec lists a delete route.
+**Re-read 2026-12-25, see the re-audit sections above.** Items 2 and 6 were read again that day, 1 and 4 only in part, without the 403 or a removal (8 was last seen on 2026-12-02); item 3 (an agent can never delete an issue) is **not re-verified**, since the served spec lists a delete route.
 
 ### 1. HTTP semantics are correct, which is the finding
 
@@ -116,7 +137,7 @@ unmerged** — *"good code but it has not seen any activity in a long time."*
 
 ### 7. The version string names the parent, and that is load-bearing
 
-`16.0.3+gitea-1.22.0` states which upstream applies. **Applicability is not a guess here: the product
+`16.0.3+gitea-1.22.0`, the first-pass reading, states which upstream applies. **Applicability is not a guess here: the product
 tells you**, which is what makes the parent project's issue corpus readable as evidence rather than
 as an analogy.
 
