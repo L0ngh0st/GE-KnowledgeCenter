@@ -3467,3 +3467,7 @@ He chose this because every page a newcomer reads still pointed at the old name.
 ## 2026-12-25 — The Forgejo page read again against the running version (#502)
 
 He chose this after the account name. The forge had moved to 17.0.4 and the page still said 16.0.5. It was re-read in part and dated as partial: status codes and the served spec reproduce; removal of a dependency, the 403 and issue deletion were not tried. A security patch, 17.0.5, is not installed; it is carded with the tower (jkosvr-tower#135).
+
+## 2026-12-25 — The six untested rules of the page checker have tests (#495)
+
+He chose this after launching the day-permissions script (GE-Workshop#594). Tests only, the gate is unchanged: 44 pass. #494 (the actor reading) stays open.
