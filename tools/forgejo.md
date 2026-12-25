@@ -83,7 +83,7 @@ answers *where and how* in the meantime, and is the route the audit used.
 
 ## Critical — hold these before the first call
 
-**Re-read 2026-12-25, see the re-audit sections above.** Items 1, 2, 4 and 6 were read again that day (8 was last seen on 2026-12-02); item 3 (an agent can never delete an issue) is **not re-verified**, since the served spec lists a delete route.
+**Re-read 2026-12-25, see the re-audit sections above.** Items 2 and 6 were read again that day, 1 and 4 only in part, without the 403 or a removal (8 was last seen on 2026-12-02); item 3 (an agent can never delete an issue) is **not re-verified**, since the served spec lists a delete route.
 
 ### 1. HTTP semantics are correct, which is the finding
 
