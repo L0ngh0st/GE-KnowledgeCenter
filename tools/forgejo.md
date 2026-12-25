@@ -30,7 +30,7 @@ documentation** — after the Wekan audit found a shipped spec listing routes th
 served spec is the only one worth trusting**, and it is per-version by construction. That correction
 travelled from one audit to the next inside a session, and it is the reusable half of both.
 
-Re-audit: 91 days — **measured, major-release cadence** (n=4 intervals between the `x.0.0` releases of Forgejo, which numbers each quarterly release as a major; Codeberg release dates read 2026-12-07: 91 · 91 · 91 · 91). Patch releases are frequent and the API is version-stable by design, so the clock follows the quarterly majors; the earlier line, 60 days, was set between a patch clock and a major clock (observed patch intervals of 5, 9 and 21 days in 2026-09).
+Re-audit: 91 days — **measured, major-release cadence** (n=4 intervals between the `x.0.0` releases of Forgejo, which numbers each quarterly release as a major; Codeberg release dates read 2026-12-07 and again 2026-12-25: 91 · 91 · 91 · 91). Patch releases are frequent and the API is version-stable by design, so the clock follows the quarterly majors; the earlier line, 60 days, was set between a patch clock and a major clock (observed patch intervals of 5, 9 and 21 days in 2026-09).
 
 **Companion:** `tools/git.md` covers the substrate. This page covers the **forge** — the parts that
 are not git.
@@ -83,7 +83,7 @@ answers *where and how* in the meantime, and is the route the audit used.
 
 ## Critical — hold these before the first call
 
-**Re-read 2026-12-25, see the re-audit sections above.** Items 2 and 6 were read again that day (8 last on 2026-12-07); item 3 (an agent can never delete an issue) is **not re-verified**, since the served spec lists a delete route.
+**Re-read 2026-12-25, see the re-audit sections above.** Items 1, 2, 4 and 6 were read again that day (8 was last seen on 2026-12-02); item 3 (an agent can never delete an issue) is **not re-verified**, since the served spec lists a delete route.
 
 ### 1. HTTP semantics are correct, which is the finding
 
@@ -137,7 +137,7 @@ unmerged** — *"good code but it has not seen any activity in a long time."*
 
 ### 7. The version string names the parent, and that is load-bearing
 
-`16.0.3+gitea-1.22.0` states which upstream applies. **Applicability is not a guess here: the product
+`16.0.3+gitea-1.22.0`, the first-pass reading, states which upstream applies. **Applicability is not a guess here: the product
 tells you**, which is what makes the parent project's issue corpus readable as evidence rather than
 as an analogy.
 
