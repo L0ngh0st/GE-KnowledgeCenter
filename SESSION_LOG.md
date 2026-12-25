@@ -3463,3 +3463,7 @@ He chose this after the question-box rules. The Workshop had already run a first
 ## 2026-12-25 — The library's addresses moved to the current GitHub name (#503, GE-Workshop#597)
 
 He chose this because every page a newcomer reads still pointed at the old name. The live pages and the screening check now use the current one; the record of the move, and what stays under the old name until a re-audit, is on `protocols/library-conventions.md`. #503 stays open for those. The skill and the Workshop's scripts are the Workshop's (GE-Workshop#597, step 2).
+
+## 2026-12-25 — The Forgejo page read again against the running version (#502)
+
+He chose this after the account name. The forge had moved to 17.0.4 and the page still said 16.0.5. It was re-read in part and dated as partial: status codes and the served spec reproduce; removal of a dependency, the 403 and issue deletion were not tried. A security patch, 17.0.5, is not installed; it is carded with the tower (jkosvr-tower#135).
