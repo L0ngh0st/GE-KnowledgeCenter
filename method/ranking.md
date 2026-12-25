@@ -123,6 +123,10 @@ a glyph that was chosen.**
 are genuinely the Composer's. **Ranking and sorting always end by proposing a Program of notes by default, and the prompt allows several picks at once, not one** (the Composer, 2026-11-03). **The table shows the state of the work; the buttons are where he acts
 on it.**
 
+**One exception (the Composer, 2026-12-24): while something is still running, no box is shown**, and
+the buttons come when the work is back. A box also never recommends waiting and never offers a bare
+*stop here* (`protocols/endings.md`, *When a question box is noise*).
+
 ⚠️ **A table that ends a message leaves every 👁️ row as something he must answer in prose**, which is
 the exact defect the buttons rule exists to prevent, reappearing because a ranked table *feels* like
 a finished answer. **It is not. It is the setup.**

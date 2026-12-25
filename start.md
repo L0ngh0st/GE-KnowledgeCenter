@@ -163,7 +163,8 @@ nobody reviewed.**
    How many lines and in what order is a Composer's Key, not this contract.
 3  A decision with two to four discrete options is BUTTONS, never prose.
 4  A ranked table is ALWAYS followed by buttons — the table shows the state of the work,
-   the buttons are where it is acted on.
+   the buttons are where it is acted on. One exception: while work is still running, no
+   box at all. A box never recommends waiting or offers a bare stop (protocols/endings.md).
 5  Surface only action. What the quorum drops goes to the record, recoverable.
 6  A question from the Composer is answered first, in full sentences with the reasoning;
    a card or a box is never the answer. Rules 3 and 5 compress work handed BACK, not an

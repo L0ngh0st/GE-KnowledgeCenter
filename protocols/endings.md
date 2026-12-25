@@ -29,6 +29,25 @@ A turn ends on **one** of these, and on nothing else:
 menu of possible next steps, a closing pleasantry. **Adding to the list is the Composer's ruling,
 never an instance's.** The sixth arrived that way: the skill said *"never a sixth"*, and he amended it.
 
+## When a question box is noise (the Composer, 2026-12-24)
+
+After judging ten real question boxes, he ruled three things (`GE-Workshop#325`, `#497` here):
+
+1. **While something is still running, a box is always in the way.** A background command or an
+   agent not yet back: the turn says what is running and ends. **A ranked table sent then carries no
+   buttons either**; they come when the work is back.
+2. **A box whose recommendation is to wait is noise.** If waiting is the advice, say so in text.
+3. **A box never offers a bare *stop here*.** It opens a new task, or it offers to checkpoint and
+   end the day. **When he says *stop*, that means: checkpoint the session and check that the status
+   of the work is up to date.**
+
+**Where a box is noise, the turn ends in plain text.** No seventh ending is added: this is the
+waiting turn below, and rules 2 and 3 are about what a box may contain.
+
+**Not ruled: the hour from which *checkpoint and end the day* may be offered.** The Workshop's guard
+uses 20:00, a proposal of the orchestra. Its hooks enforce the three rules only where they are
+installed; **anywhere else, they hold because the instance reads them here.**
+
 ## Why the sixth exists
 
 `End Day GE` exists to end the day. A question box after it, *"is there anything else?"*, has no
@@ -49,8 +68,9 @@ the turn, not a judgement. The alternative, an `End Day` handoff file, is writte
 only, and would recognise one close in four.
 
 Each exemption is logged, as for the other exemptions, so misuse is visible to whoever audits the
-ledger. **A ranked table still owes its buttons**: if End Day renders its table in the chat, that
-turn ends on a question, and the exemption applies to the closing turn that carries none.
+ledger. **A ranked table still owes its buttons** (unless something is still running): if End Day renders
+its table in the chat, that turn ends on a question, and the exemption applies to the closing turn
+that carries none.
 
 ## Turns the gate lets end in plain text
 
@@ -59,11 +79,13 @@ at the gate's end, one exemption at a time:
 
 - **a Use Case** (ending 4), `#216`;
 - **the first message of a session**, which asks for the Key and nothing more;
-- **the turn after he has chosen *stop here***;
-- **a waiting turn**, where nothing is his to decide;
+- **the turn after he has said *stop***, which checkpoints and reports status (since 2026-12-24 a box
+  no longer offers *stop here*);
+- **a waiting turn**, where nothing is his to decide, including any turn while work is still running;
 - **the day is closed** (ending 6).
 
-The last four were ruled together on 2026-09-27 and 2026-09-30, from the gate's own ledgers (`#171`).
+The last four were ruled together on 2026-09-27 and 2026-09-30, from the gate's own ledgers (`#171`);
+their wording was brought to the ruling of 2026-12-24.
 
 ## A watch wakes the session only when something arrives (2026-10-02)
 
