@@ -41,6 +41,9 @@ After judging ten real question boxes, he ruled three things (`GE-Workshop#325`,
    end the day. **When he says *stop*, that means: checkpoint the session and check that the status
    of the work is up to date.**
 
+**An irreversible action is never a reason to break rule 1**: it is not done while work runs, and it
+is put to him once the work is back.
+
 **Where a box is noise, the turn ends in plain text.** No seventh ending is added: this is the
 waiting turn below, and rules 2 and 3 are about what a box may contain.
 
@@ -123,6 +126,6 @@ The estate's startup reminder carries it since GE-Workshop PR #246 (GE-Workshop 
 
 ## Related
 
-- `method/ranking.md`: a ranked table is always followed by buttons.
+- `method/ranking.md`: a ranked table is always followed by buttons, except while work is running.
 - `method/hand-task-use-case.md`: ending 4, and why the question box never carries content.
 - `protocols/session_journal.md`: the chapter the sixth ending is recognised by.

@@ -143,7 +143,8 @@ records when, which instance, which hook was bypassed, and an excerpt of the mes
 else check afterwards that the message really was a Use Case. The pattern is the same as
 the retraction marker in `check_frozen_counts.mjs`, **counted and printed on every run**, because
 a silencer nobody sees is a silencer nobody audits. The audit observes only; policing it belongs to
-the hook's author and the Composer. A ranked table in the same turn still owes its buttons.
+the hook's author and the Composer. A ranked table in the same turn still owes its buttons, unless work is still running
+(`protocols/endings.md`).
 
 ## What stays in the Composer's Key
 
