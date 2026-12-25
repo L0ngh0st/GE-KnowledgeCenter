@@ -582,3 +582,9 @@ Each repository keeps the list of its own unattended jobs (Composer, 2026-12-22,
 ## Sentence length
 
 **A sentence in a new or edited page is 25 words at most** (Composer, 2026-12-11, untraced). A longer one is broken up, or kept in plain words if it cannot be. Old pages are not rewritten for it: a page comes under the limit when someone edits it. It warns and does not block: no gate runs it.
+
+## The GitHub account name changed (2026-12-25)
+
+The public copy is at `github.com/L0ngh0st/GE-KnowledgeCenter`. It was under the account name `jkornobis`; the forge keeps that name, so the two hosts differ. Read on 2026-12-25: the new address answers 200 and the old one answers 301 to it (`GE-KnowledgeCenter#503`).
+
+**An `Audited … against` line dated before that day now shows the new address for a file that was read at the old one.** The files are the same; only the account name moved. Left under the old name until their next re-audit: `tools/amazon-quick.md`, `tools/figma-surface.md` and `tutorial/first-contribution.md`, plus the generated graph copy and the session log.
