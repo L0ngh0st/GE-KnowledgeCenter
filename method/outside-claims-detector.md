@@ -7,7 +7,7 @@ card: none
 serves: [Reliability Engineer, Software Architect, QA Engineer, Agile Auditor, Product Owner]
 generated: { by: agent:ge-knowledgecenter, at: 2026-11-23T17:30:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/keeping-pages-true.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/keeping-pages-true.md
     title: "Keeping a page true, which names the clock tool pages carry and the gap this page designs for"
 ---
 

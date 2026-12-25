@@ -5,7 +5,7 @@ description: "What an orchestra already holds before its first answer, what it f
 status: draft
 generated: { by: agent:ge-knowledgecenter, at: 2026-09-06T14:20:00+02:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/index.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/index.md
     title: "GE-KnowledgeCenter — index"
 ---
 

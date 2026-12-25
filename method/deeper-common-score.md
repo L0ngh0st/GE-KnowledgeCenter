@@ -7,13 +7,13 @@ serves: [Agile Facilitator, Agile Auditor, Software Engineer, Product Owner, UX 
 card: none
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-12T12:00:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/common_score_matrix.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/common_score_matrix.md
     title: "The Common Score, the matrix this page goes one level below"
 ---
 
 # The deeper common score
 
-Audited 2026-12-12 by User Researcher against https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/common_score_matrix.md (**partial**: the readings come from passages of books given that day and from this library's pages, read once). They are readings, not tests.
+Audited 2026-12-12 by User Researcher against https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/common_score_matrix.md (**partial**: the readings come from passages of books given that day and from this library's pages, read once). They are readings, not tests.
 
 Re-audit: 90 days — default, not measured
 

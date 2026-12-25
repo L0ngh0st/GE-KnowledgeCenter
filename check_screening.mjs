@@ -36,6 +36,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const OWNER = "jkornobis", REPO = "GE-KnowledgeCenter";
+const GITHUB_OWNER = "L0ngh0st";                 // the account name differs between the two hosts
 const FORGEJO = "https://git.jkosvr.fr/api/v1";
 const GITHUB = "https://api.github.com";
 const LOCAL_ONLY = process.argv.includes("--local");
@@ -89,7 +90,7 @@ async function pages(url, headers, pageParam, sizeParam, size) {
 }
 
 async function host(name, base, headers, pageSize) {
-  const repo = `${base}/repos/${OWNER}/${REPO}`;
+  const repo = `${base}/repos/${name === "github" ? GITHUB_OWNER : OWNER}/${REPO}`;
   const get = async (u) => { const r = await fetch(u, { headers }); if (!r.ok) throw new Error(`${r.status}`); return r.json(); };
   const step = async (what, fn) => { try { await fn(); } catch (e) { unread.push(`${name}  ${what}  (${e.message})`); } };
   const size = pageSize, list = (u) => pages(u, headers, "page", name === "github" ? "per_page" : "limit", size);

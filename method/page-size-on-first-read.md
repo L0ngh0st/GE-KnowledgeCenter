@@ -7,9 +7,9 @@ serves: [Software Architect, Reliability Engineer, Agile Facilitator]
 card: none
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-20T14:30:00+01:00 }
 sources:
-  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/manifest.json
+  - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/blob/main/manifest.json
     title: "The manifest: per page, bytes, characters, lines, the last 48 characters and sha256, read on 2026-12-20"
-  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/method/what-a-ge-loses-on-a-surface.md
+  - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/blob/main/method/what-a-ge-loses-on-a-surface.md
     title: "What a GE loses on each kind of surface, the Library page the reader contract relies on"
   - resource: https://git.jkosvr.fr/jkornobis/GE-Workshop/issues/445
     title: "GE-Workshop#445, the card that names the Quick page reader on the index as the open case, read on 2026-12-20"
@@ -17,7 +17,7 @@ sources:
 
 # Page size on first read
 
-Audited 2026-12-20, `index.md` re-measured 2026-12-22, against https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/manifest.json (**partial**: the sizes were read from the manifest and checked with `wc -c`; no surface was run against them; the 2026-12-05 figure is quoted from the Workshop's card, not re-measured).
+Audited 2026-12-20, `index.md` re-measured 2026-12-22, against https://github.com/L0ngh0st/GE-KnowledgeCenter/blob/main/manifest.json (**partial**: the sizes were read from the manifest and checked with `wc -c`; no surface was run against them; the 2026-12-05 figure is quoted from the Workshop's card, not re-measured).
 
 Re-audit: 30 days — chosen short on purpose: the index grows with every merged page, and the one measurement this page waits for has not been made.
 

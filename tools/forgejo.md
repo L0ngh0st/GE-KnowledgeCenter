@@ -6,7 +6,7 @@ status: draft
 serves: [Software Engineer, Software Architect, Product Owner, Agile Facilitator, User Researcher]
 generated: { by: agent:ge-knowledgecenter, at: 2026-09-06T09:35:00+02:00 }
 sources:
-  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/issues/36
+  - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/issues/36
     title: "Tool Audit: Forgejo — the full audit this page comments on"
   - resource: https://codeberg.org/forgejo/forgejo
     title: "Forgejo"
@@ -36,7 +36,7 @@ Re-audit: 91 days — **measured, major-release cadence** (n=4 intervals between
 are not git.
 
 **The audit is the article; this page is the comment.** Route tables, the friction corpus and the
-client survey are in [issue #36](https://github.com/jkornobis/GE-KnowledgeCenter/issues/36).
+client survey are in [issue #36](https://github.com/L0ngh0st/GE-KnowledgeCenter/issues/36).
 
 ## Re-audit 2026-12-07 (partial)
 

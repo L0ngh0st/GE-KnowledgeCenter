@@ -7,9 +7,9 @@ card: none
 serves: [Agile Auditor, User Researcher, QA Engineer, Product Owner, Agile Facilitator]
 generated: { by: agent:ge-knowledgecenter, at: 2026-11-23T16:00:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/double-diamond.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/double-diamond.md
     title: "The Grand Auditorium, whose pilot section holds the first run this page makes repeatable"
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/pilot_questions.json
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/pilot_questions.json
     title: "pilot_questions.json, the questions file this page describes; the harness reads its shape"
 ---
 

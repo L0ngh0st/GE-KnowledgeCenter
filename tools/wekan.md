@@ -6,7 +6,7 @@ status: draft
 serves: [Product Owner, Agile Facilitator, Software Engineer, User Researcher]
 generated: { by: agent:ge-knowledgecenter, at: 2026-09-06T09:20:00+02:00 }
 sources:
-  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/issues/35
+  - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/issues/35
     title: "Tool Audit: Wekan — the full audit this page comments on"
   - resource: https://github.com/wekan/wekan
     title: "Wekan"
@@ -27,7 +27,7 @@ item to a chair) and the Software Engineer (the promotion path to a forge).
 
 **The audit is the article; this page is the comment.** It carries what a musician must know *before*
 calling it. Everything else — route tables, the friction corpus, the webhook walls — is in
-[issue #35](https://github.com/jkornobis/GE-KnowledgeCenter/issues/35).
+[issue #35](https://github.com/L0ngh0st/GE-KnowledgeCenter/issues/35).
 
 ## Context7
 

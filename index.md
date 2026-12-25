@@ -69,7 +69,7 @@ kept home because it named an employer's systems. It was adopted on 2026-10-02 a
 
 Fetch a page with — a live address, and the shape for any other:
 
-    curl -s https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/start.md
+    curl -s https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/start.md
                                                                             ^^^^^^^^ any `Page` from the tables below
 
 *It was written with a `<Page>` placeholder until 2026-09-07, which made it the only address

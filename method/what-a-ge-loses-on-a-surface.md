@@ -7,7 +7,7 @@ card: none
 serves: [Agile Facilitator, Software Architect, Reliability Engineer, Product Owner, Agile Auditor]
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-05T12:00:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/tools/figma-surface.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/tools/figma-surface.md
     title: "The Figma surface, whose probes of 2026-08-28 measured fetch, shell and buttons"
 ---
 

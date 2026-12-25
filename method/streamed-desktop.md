@@ -7,7 +7,7 @@ card: none
 serves: [QA Engineer, Accessibility Specialist, Software Architect, Reliability Engineer, Product Owner]
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-03T14:00:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/tools/amazon-quick.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/tools/amazon-quick.md
     title: "Tool: Amazon Quick, the product whose custom agent made the observation, read from four vantage points"
 ---
 

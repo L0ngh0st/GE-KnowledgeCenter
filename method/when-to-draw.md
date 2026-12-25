@@ -7,7 +7,7 @@ card: none
 serves: [UX Designer, Agile Facilitator, Content Designer, Design Engineer]
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-08T17:20:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/chairs/tool-gaps.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/chairs/tool-gaps.md
     title: "The study of tool gaps by chair, whose UX Designer section lists the drawing tools and their visitors"
 ---
 

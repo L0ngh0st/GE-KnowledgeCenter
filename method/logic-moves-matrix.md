@@ -7,11 +7,11 @@ serves: [Agile Facilitator, Content Designer, Product Owner]
 card: none
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-18T18:45:00+01:00 }
 sources:
-  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/protocols/presentation-checklist.md
+  - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/blob/main/protocols/presentation-checklist.md
     title: "The pre-send gate, as this library holds it"
-  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/chairs/the-twelve-chairs.md
+  - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/blob/main/chairs/the-twelve-chairs.md
     title: "The twelve chairs, as this library holds them"
-  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/blob/main/method/agile_auditor_catalog.md
+  - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/blob/main/method/agile_auditor_catalog.md
     title: "The Agile Auditor's detection catalog, which names the breaches of two moves"
 card: none
 ---

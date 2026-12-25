@@ -7,7 +7,7 @@ card: none
 serves_all: true
 generated: { by: agent:ge-knowledgecenter, at: 2026-11-29T15:30:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/chairs/skills-candidates.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/chairs/skills-candidates.md
     title: "The 2026-11-20 ratings this directory is seeded from, whose reading and audit notes it does not repeat"
   - resource: https://github.com/anthropics/skills
     title: "anthropics/skills — repository head read through the GitHub API on 2026-11-29"

@@ -7,15 +7,15 @@ card: none
 serves: [Agile Facilitator, User Researcher, Product Owner, Agile Auditor]
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-07T13:50:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/chairs/skill-directory.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/chairs/skill-directory.md
     title: "The visitor directory, read on 2026-12-07"
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/tools/chair-levers.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/tools/chair-levers.md
     title: "The chair levers, which chairs require which lever, read on 2026-12-07"
 ---
 
 # What each chair knows, uses and can call
 
-Audited 2026-12-07 by User Researcher against https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/chairs/skill-directory.md (**partial**: the library's own pages, plus the first lines of the Workshop's auditor scripts for the last section; no tool, skill or vendor page was fetched, and the library holds no roster, so who occupies each seat is not here).
+Audited 2026-12-07 by User Researcher against https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/chairs/skill-directory.md (**partial**: the library's own pages, plus the first lines of the Workshop's auditor scripts for the last section; no tool, skill or vendor page was fetched, and the library holds no roster, so who occupies each seat is not here).
 
 Re-audit: 90 days — default, not measured (it moves when the directory, a lever ruling or a visit moves)
 

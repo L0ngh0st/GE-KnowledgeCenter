@@ -6,7 +6,7 @@ status: draft
 serves_all: true
 generated: { by: agent:ge-knowledgecenter, at: 2026-09-10T21:35:00+02:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/index.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/index.md
     title: "GE-KnowledgeCenter — index"
 ---
 
@@ -61,7 +61,7 @@ two heads before trusting a fetch that matters**, and treat a gap as the mirror 
 than as history:
 
     git ls-remote <forgejo>/GE-KnowledgeCenter.git main
-    curl -s https://api.github.com/repos/jkornobis/GE-KnowledgeCenter/commits/main
+    curl -s https://api.github.com/repos/L0ngh0st/GE-KnowledgeCenter/commits/main
 
 **When a page's description changes, run `node index_fill.mjs --write` before the gates** (ruled by the Composer 2026-11-03): it copies each page's own description into its index row, so the text is typed once, and it touches only the Covers cell, never the grouping, the rows or the Published date. A dry run (no flag) lists what would change. `check_okf.mjs` stays the gate.
 

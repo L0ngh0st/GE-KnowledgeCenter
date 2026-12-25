@@ -7,7 +7,7 @@ card: none
 serves: [Agile Facilitator, Agile Auditor, Product Owner, QA Engineer, User Researcher]
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-01T14:00:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/when-to-call-a-visitor.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/when-to-call-a-visitor.md
     title: "When to call a visitor, whose rerun of the fifth visit is a second small case of the same guard"
 ---
 

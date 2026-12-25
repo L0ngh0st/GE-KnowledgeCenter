@@ -6,14 +6,14 @@ status: draft
 serves_all: true
 generated: { by: human:jkornobis, at: 2026-08-26T00:01:38+02:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/tools/register.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/tools/register.md
     title: "The lever register, the page this model's levers are named in, read on 2026-12-07"
 card: none
 ---
 
 # The chair levers — what a seat requires, and the bar it must clear
 
-Audited 2026-12-07 by User Researcher against https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/tools/register.md (re-audit, **partial: the library holds no roster, so occupancy and any ruling made in an estate's own Chair Review could not be read**; first pass 2026-08-26). *First pass: audited 2026-08-26 by User Researcher. Derived from `roster.md` by splitting it along the line that file already draws: **what a chair requires is the seat's canon; who occupies it and what they carry is one estate's record.** The second half stays home.*
+Audited 2026-12-07 by User Researcher against https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/tools/register.md (re-audit, **partial: the library holds no roster, so occupancy and any ruling made in an estate's own Chair Review could not be read**; first pass 2026-08-26). *First pass: audited 2026-08-26 by User Researcher. Derived from `roster.md` by splitting it along the line that file already draws: **what a chair requires is the seat's canon; who occupies it and what they carry is one estate's record.** The second half stays home.*
 
 Re-audit: 90 days — default, not measured (this is a model plus four rulings; it moves when a Chair Review moves it, not on a vendor's clock)
 
