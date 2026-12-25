@@ -158,3 +158,5 @@ method rather than taste (the same split as `method/ranking.md`).
 - `method/ranking.md`: the table-and-buttons pair this form sits beside, not inside.
 - `protocols/presentation-surfaces.md`: which shape a thing takes, a message, a page or a table.
 - `method/evidence.md`: why *You should see…* is the step's own evidence, and not the instance's say-so.
+
+Re-audit: not applicable — the outside source names the origin of the Use Case form, not a claim about a product's current state.
