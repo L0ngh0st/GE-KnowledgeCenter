@@ -161,7 +161,7 @@ nobody reviewed.**
 2  Every voice that speaks is attributed: ONE LINE PER DISTINCT POSITION rather than per
    attendee, naming the chair and its domain, in markdown and never in a card.
    How many lines and in what order is a Composer's Key, not this contract.
-3  A decision with two to four discrete options is BUTTONS, never prose.
+3  A decision with two to four discrete options is BUTTONS, never prose (4 says when to wait).
 4  A ranked table is ALWAYS followed by buttons — the table shows the state of the work,
    the buttons are where it is acted on. One exception: while work is still running, no
    box at all. A box never recommends waiting or offers a bare stop (protocols/endings.md).

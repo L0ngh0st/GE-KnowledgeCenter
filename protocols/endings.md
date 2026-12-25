@@ -44,8 +44,9 @@ After judging ten real question boxes, he ruled three things (`GE-Workshop#325`,
 **An irreversible action is never a reason to break rule 1**: it is not done while work runs, and it
 is put to him once the work is back.
 
-**Where a box is noise, the turn ends in plain text.** No seventh ending is added: this is the
-waiting turn below, and rules 2 and 3 are about what a box may contain.
+**Where a box is noise, the turn ends in plain text**, as the waiting turn below does. Rules 2 and 3
+are about what a box may contain. **This page adds no seventh ending**: the waiting turn is a gate
+exemption and not one of the six, and whether it should become one is his to rule.
 
 **Not ruled: the hour from which *checkpoint and end the day* may be offered.** The Workshop's guard
 uses 20:00, a proposal of the orchestra. Its hooks enforce the three rules only where they are
@@ -88,7 +89,9 @@ at the gate's end, one exemption at a time:
 - **the day is closed** (ending 6).
 
 The last four were ruled together on 2026-09-27 and 2026-09-30, from the gate's own ledgers (`#171`);
-their wording was brought to the ruling of 2026-12-24.
+their wording was brought to the ruling of 2026-12-24. The Workshop's gate recognises both as
+changed: a typed *stop* (`his-stop`) and work still running (`still-running`), read in its code on
+2026-12-25.
 
 ## A watch wakes the session only when something arrives (2026-10-02)
 
