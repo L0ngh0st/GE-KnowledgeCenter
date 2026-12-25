@@ -6,9 +6,9 @@ status: draft
 serves_all: true
 generated: { by: agent:ge-knowledgecenter, at: 2026-09-11T00:08:00+02:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/the-floor.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/the-floor.md
     title: "The floor and the arrival"
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/start.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/start.md
     title: "start — the first fetch of any instance"
   - resource: https://www.ernestchiang.com/en/posts/2025/niklas-luhmann-original-zettelkasten-method/
     title: "Luhmann's original Zettelkasten — two slip boxes, fixed numbering"
@@ -65,7 +65,7 @@ defect**, because two of the three are dead weight for whoever fetched it.
 
 **The index did not stop being the authority. It stopped being the first thing read.**
 
-**Moves 2 and 3 need the Library's own clone.** `node card.mjs` and `--structure` run only from a checkout of this repository, so a session in **any other repository, which is most of them, has moves 1 and 4**: the routing card it already fetched, and `index.md` fetched from the public copy at `https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/index.md`, read as a table and followed to the page. A 404 there means the path was wrong, not that the knowledge is absent. Found by a fresh reader: on the standing measure's first run an answer recommended `node card.mjs` to a session that could not run it, and the Composer scored it 0 (`GE-KnowledgeCenter#280`, `GE-Workshop#350`).
+**Moves 2 and 3 need the Library's own clone.** `node card.mjs` and `--structure` run only from a checkout of this repository, so a session in **any other repository, which is most of them, has moves 1 and 4**: the routing card it already fetched, and `index.md` fetched from the public copy at `https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/index.md`, read as a table and followed to the page. A 404 there means the path was wrong, not that the knowledge is absent. Found by a fresh reader: on the standing measure's first run an answer recommended `node card.mjs` to a session that could not run it, and the Composer scored it 0 (`GE-KnowledgeCenter#280`, `GE-Workshop#350`).
 
 ## The card, and what Luhmann added
 

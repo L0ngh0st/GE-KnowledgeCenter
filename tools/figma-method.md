@@ -8,9 +8,9 @@ generated: { by: human:jkornobis, at: 2026-08-28T16:46:45+02:00 }
 sources:
   - resource: https://www.figma.com/plugin-docs/api/Annotation/
     title: "Annotation — the namespaced category surface rule 20 said did not exist; the page carries getAnnotationCategoriesAsync and AnnotationCategory, and is no longer named AnnotationsAPI"
-  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/issues/34
+  - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/issues/34
     title: "Three corrections to rule 20, measured on a live FigJam board"
-  - resource: https://github.com/jkornobis/GE-KnowledgeCenter/issues/66
+  - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/issues/66
     title: "Plugin API against REST: three reading differences and one trap, measured on two files (reported, not reproduced)"
   - resource: https://gregrobison.medium.com/drawing-conclusions-the-rise-of-visual-reasoning-in-ai-with-multimodal-visualization-of-thought-042856fd50af
     title: "Multimodal Visualization-of-Thought"

@@ -4,8 +4,8 @@ title: "GE-KnowledgeCenter"
 description: "What this bundle is, how to read it, what it will never carry, and how a page gets added"
 status: draft
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/index.md
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/tools/axe-core.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/index.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/tools/axe-core.md
 ---
 
 # GE-KnowledgeCenter
@@ -27,13 +27,13 @@ Today every team audits every surface it touches from scratch, hits the same wal
 **Always [`index.md`](index.md) first.** It declares the set. A reader may inherit what the index covers and may not exceed it.
 
 ```bash
-curl -s https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/index.md
+curl -s https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/index.md
 ```
 
 Then the page the task actually needs — same call, different path:
 
 ```bash
-curl -s https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/tools/axe-core.md
+curl -s https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/tools/axe-core.md
 ```
 
 **Read what the index names, not what you guess.** A path invented from a plausible name returns 404, and **a 404 is never evidence that the knowledge is absent** — only that you asked for the wrong thing. If the index does not list it, the library does not cover it: say so rather than improvising a path.

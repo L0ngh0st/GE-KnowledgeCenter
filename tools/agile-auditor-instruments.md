@@ -7,13 +7,13 @@ serves: [Agile Auditor, Agile Facilitator, User Researcher, Product Owner]
 card: none
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-09T11:50:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/chairs/chair-tools-and-visitors.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/chairs/chair-tools-and-visitors.md
     title: "The chair study whose last section read this seat and asked the Workshop for these facts"
 ---
 
 # Tool: the Agile Auditor's instruments
 
-Audited 2026-12-09 by User Researcher against https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/chairs/chair-tools-and-visitors.md (**partial, and second-hand**: every fact below is the Workshop's own account of its scripts, posted on `GE-Workshop#448` (comment 9218) after it ran each script's tests on 2026-12-09; **the Library did not run, read or test any of them**, and this library carries none of the scripts).
+Audited 2026-12-09 by User Researcher against https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/chairs/chair-tools-and-visitors.md (**partial, and second-hand**: every fact below is the Workshop's own account of its scripts, posted on `GE-Workshop#448` (comment 9218) after it ran each script's tests on 2026-12-09; **the Library did not run, read or test any of them**, and this library carries none of the scripts).
 
 Re-audit: 90 days — default, not measured (these are the Workshop's scripts and move when it changes them; the first two were last changed 2026-08-16)
 

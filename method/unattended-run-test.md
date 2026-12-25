@@ -7,7 +7,7 @@ card: none
 serves: [Reliability Engineer, QA Engineer, Agile Auditor, Software Architect, Product Owner]
 generated: { by: agent:ge-knowledgecenter, at: 2026-11-23T18:30:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/agentic-experience-design.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/agentic-experience-design.md
     title: "Agentic experience design, whose section on the test this page makes a rule a check can cite"
 ---
 

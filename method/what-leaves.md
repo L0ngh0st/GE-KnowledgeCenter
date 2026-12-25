@@ -7,9 +7,9 @@ card: none
 serves: [Reliability Engineer, Software Architect, Content Designer, Agile Auditor, Product Owner]
 generated: { by: agent:ge-knowledgecenter, at: 2026-11-23T14:30:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/screening.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/screening.md
     title: "Screening, the page that holds the September counts this one classes"
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/check_screening.mjs
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/check_screening.mjs
     title: "check_screening.mjs, read in full 2026-11-23 for the list of surfaces it reads; run once the same day, 850 texts, nothing found"
 ---
 

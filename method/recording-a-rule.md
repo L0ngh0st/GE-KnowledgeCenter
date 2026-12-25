@@ -6,7 +6,7 @@ status: draft
 serves_all: true
 generated: { by: agent:ge-knowledgecenter, at: 2026-09-09T17:26:00+02:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/index.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/index.md
     title: "GE-KnowledgeCenter — index, and the record: convention"
 ---
 

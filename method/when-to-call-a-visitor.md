@@ -7,7 +7,7 @@ card: none
 serves: [Agile Facilitator, User Researcher, Product Owner, Agile Auditor, Software Architect]
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-01T12:00:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/chairs/skill-directory.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/chairs/skill-directory.md
     title: "The directory, where each visit's result lives; this page is the method that decides which visit to make"
 ---
 

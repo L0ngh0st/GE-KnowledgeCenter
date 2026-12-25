@@ -7,7 +7,7 @@ card: none
 serves: [Reliability Engineer, QA Engineer, Agile Auditor, Software Engineer, Agile Facilitator]
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-02T18:30:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/the-fourth-verdict.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/the-fourth-verdict.md
     title: "The fourth verdict, the idea this page applies to one runner: a classifier that can fail to look must be able to say so"
 ---
 

@@ -7,7 +7,7 @@ card: none
 serves: [Agile Auditor, Software Architect, Content Designer, Agile Facilitator, Product Owner]
 generated: { by: agent:ge-knowledgecenter, at: 2026-11-23T09:30:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/method/recording-a-rule.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/method/recording-a-rule.md
     title: "Recording a rule, the page this one sits beside: it levels a rule, this one addresses it"
 ---
 

@@ -6,7 +6,7 @@ status: draft
 serves_all: true
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-07T11:00:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/introduction.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/introduction.md
     title: "What GrandEnsemble is, in two minutes, the page this tutorial follows"
 ---
 

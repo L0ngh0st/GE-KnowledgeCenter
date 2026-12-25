@@ -6,7 +6,7 @@ status: draft
 serves_all: true
 generated: { by: agent:ge-knowledgecenter, at: 2026-09-10T21:35:00+02:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/index.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/index.md
     title: "GE-KnowledgeCenter — index"
 ---
 
@@ -61,7 +61,7 @@ two heads before trusting a fetch that matters**, and treat a gap as the mirror 
 than as history:
 
     git ls-remote <forgejo>/GE-KnowledgeCenter.git main
-    curl -s https://api.github.com/repos/jkornobis/GE-KnowledgeCenter/commits/main
+    curl -s https://api.github.com/repos/L0ngh0st/GE-KnowledgeCenter/commits/main
 
 **When a page's description changes, run `node index_fill.mjs --write` before the gates** (ruled by the Composer 2026-11-03): it copies each page's own description into its index row, so the text is typed once, and it touches only the Covers cell, never the grouping, the rows or the Published date. A dry run (no flag) lists what would change. `check_okf.mjs` stays the gate.
 
@@ -582,3 +582,9 @@ Each repository keeps the list of its own unattended jobs (Composer, 2026-12-22,
 ## Sentence length
 
 **A sentence in a new or edited page is 25 words at most** (Composer, 2026-12-11, untraced). A longer one is broken up, or kept in plain words if it cannot be. Old pages are not rewritten for it: a page comes under the limit when someone edits it. It warns and does not block: no gate runs it.
+
+## The GitHub account name changed (2026-12-25)
+
+The public copy is at `github.com/L0ngh0st/GE-KnowledgeCenter`. It was under the account name `jkornobis`; the forge keeps that name, so the two hosts differ. Read on 2026-12-25: the new address answers 200 and the old one answers 301 to it (`GE-KnowledgeCenter#503`).
+
+**An `Audited … against` line dated before that day now shows the new address for a file that was read at the old one.** The files are the same; only the account name moved. Left under the old name until their next re-audit: `tools/amazon-quick.md`, `tools/figma-surface.md` and `tutorial/first-contribution.md`, plus the generated graph copy and the session log.

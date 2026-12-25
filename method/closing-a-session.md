@@ -7,7 +7,7 @@ card: none
 serves: [Agile Facilitator, Agile Auditor, Product Owner, Software Engineer, Reliability Engineer]
 generated: { by: agent:ge-knowledgecenter, at: 2026-12-02T19:00:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/protocols/triggers.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/protocols/triggers.md
     title: "The typed triggers, whose Checkpoint and End Day GE sections this page routes to and does not restate"
 ---
 

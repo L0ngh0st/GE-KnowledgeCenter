@@ -7,7 +7,7 @@ card: none
 serves: [Agile Facilitator, Agile Auditor, Software Architect, Product Owner, User Researcher]
 generated: { by: agent:ge-knowledgecenter, at: 2026-11-29T15:00:00+01:00 }
 sources:
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/chairs/skill-directory.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/chairs/skill-directory.md
     title: "The directory at the building's door, the second page of the pair"
 ---
 
