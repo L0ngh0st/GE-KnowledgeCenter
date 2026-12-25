@@ -3455,3 +3455,7 @@ He ruled the three open questions on the skill by button (GE-Workshop#334): no "
 ## 2026-12-25 — The three question-box rules reach a Composer without the hooks (#497)
 
 He chose this on the new day. After judging ten real boxes on 2026-12-24 he ruled that there is no box while something is running, none that recommends waiting, and no bare "stop here"; "stop" means checkpoint. They are stated once on `protocols/endings.md`, and the pages that said a box is always owed now carry the exception. No seventh ending was added. One reading is the Library's and he merged it: a ranked table sent while work runs carries no buttons. The skill is the Workshop's to change (GE-Workshop#598).
+
+## 2026-12-25 — E11.1, the Library's part: a first session without his setup (GE-Workshop#591)
+
+He chose this after the question-box rules. The Workshop had already run a first install with nothing of his and was writing the install note, so the Library wrote only the onboarding page: what a newcomer meets with the skill alone. He ruled by button that the Composer Key is offered later and not at the door; the skill still offers it at once and is the Workshop's to change. Untried: claude.ai and a clean machine. The old GitHub name in our pages now has its card (#503). The story stays open.
