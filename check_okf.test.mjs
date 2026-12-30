@@ -136,6 +136,27 @@ test("a quoted 'by' key is read, in flow and block form", () => {
 });
 test("in flow form a key with a space before 'by' is not 'by'", () =>
   green(run({ "a.md": swap("generated", "generated: { x by: Somebody, by: agent:ge-test, at: 2026-01-02T03:04:05+01:00 }") })));
+test("a quoted key is read like a plain one, at any depth", () => {
+  for (const q of ['"', "'"]) {
+    const k = (name) => `${q}${name}${q}`;
+    red(run({ "a.md": swap("generated", "generated:", "  by: agent:ge-test", `  ${k("at")}: yesterday`) }), /timestamp 'yesterday'/);
+    red(run({ "a.md": swap("card", "card: none", `sources: [{ ${k("at")}: yesterday }]`) }), /timestamp 'yesterday'/);
+    red(run({ "a.md": swap("card", "card: none", `${k("status")}: finished`) }), /status 'finished'/);
+    green(run({ "a.md": swap("type", `${k("type")}: Method`) }));
+  }
+});
+test("a quoted word inside a value is not a key", () =>
+  green(run({ "a.md": swap("title", `title: "x, 'at': yesterday"`) })));
+test("a quoted key is read in a list item, for card and claim_level, and in the root index", () => {
+  red(run({ "a.md": swap("card", "card: none", "sources:", '  - "at": yesterday') }), /timestamp 'yesterday'/);
+  red(run({ "a.md": swap("card", "card: none", '"claim_level": guessed') }), /claim_level 'guessed'/);
+  green(run({ "a.md": swap("card", '"card": none') }));
+  red(run({ "index.md": '---\n"other": 1\n---\n\n# Index\n\n| `a.md` | What it is | 2026-01-02 |\n| `start.md` | Entry | 2026-01-02 |\n' }), /found 'other'/);
+});
+test("a description's own quoted words are compared as written", () =>
+  green(run({ "a.md": swap("description", "description: >", '  "Why": because') }, { row: '"Why": because' })));
+test("an escaped quote does not end a value", () =>
+  green(run({ "a.md": swap("card", "card: none", 'sources: [{ note: "x \\", \\"at\\": yesterday" }]') })));
 test("a list item's sibling key is never pulled into its open map", () => {
   red(run({ "a.md": swap("card", "card: none", "sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday") }), /timestamp 'yesterday'/);
   red(run({ "a.md": swap("card", "card: none", "sources:", "  - ref: { a: 1,", "    at: yesterday") }), /timestamp 'yesterday'/);

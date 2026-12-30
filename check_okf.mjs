@@ -87,11 +87,27 @@ const read = (p) => {
 const FENCE = /\n---[ \t]*(?=\n|$)/g;
 const fence = (src) => { FENCE.lastIndex = 3; return FENCE.exec(src); };
 
+/** `"at":` is the key `at`. Only a quoted word where a key stands is unquoted; a quoted value is consumed whole. */
+const plainKeys = (l) => l.replace(/("(?:[^"\\]|\\.)*"|'[^']*')([ \t]*:(?=\s|$))?/g, (m, quoted, colon, at) =>
+  colon && /^[\w-]+$/.test(quoted.slice(1, -1)) && /(^|[{,])[ \t]*(-[ \t]+)?$/.test(l.slice(0, at)) ? `${quoted.slice(1, -1)}:` : m);
+
+/** A title or description is prose: only its own key is unquoted, never a line under it. */
+const plainFm = (lines) => {
+  let text = false;
+  return lines.map((l) => {
+    if (/^\S/.test(l)) {
+      text = /^(["']?)(title|description)\1[ \t]*:/.test(l);
+      if (text) return l.replace(/^(["'])([\w-]+)\1(?=[ \t]*:)/, "$2");
+    }
+    return text ? l : plainKeys(l);
+  }).join("\n");
+};
+
 /** Frontmatter body of a source string, or null when there is no parseable block. */
 const frontmatter = (src) => {
   if (!src.startsWith("---\n")) return null;
   const end = fence(src);
-  return end ? src.slice(4, end.index) : null;
+  return end ? plainFm(src.slice(4, end.index).split("\n")) : null;
 };
 
 /** A top-level key: what follows it on its line, and the indented lines under it. */
