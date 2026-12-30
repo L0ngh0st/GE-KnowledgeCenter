@@ -268,7 +268,7 @@ supply the third.**
 
 | Page | Covers | Serves | Published |
 |---|---|---|---|
-| `tutorial/first-contribution.md` | The first tutorial in this library: an instance that has never contributed here adds one page and merges it, learning the two gates, the index rule and the heredoc rule by running them rather than by reading about them — with a verified outcome at every step | the whole room | 2026-12-30 |
+| `tutorial/first-contribution.md` | The first tutorial in this library: an instance that has never contributed here adds one page and merges it, learning the four gates, the index rule and the heredoc rule by running them rather than by reading about them — with a verified outcome at every step | the whole room | 2026-12-30 |
 | `tutorial/your-first-session.md` | A walk through a first session for a person meeting GrandEnsemble for the first time: the first question it asks and the two that follow if you have no Key, a real question, one chair alone, an Auditorium and the ranked table it returns, a Program of two numbers, Tell for the reason behind a result, Play mute for counsel without action, Open score to see the routing, and Checkpoint to close; each step with what you should see and what to do if you do not — the expected results are read from the Library's own protocol pages and the tutorial has not yet been run by a new Composer, which it says | all twelve chairs | 2026-12-07 |
 
 ## Method — craft that outlives a tool
