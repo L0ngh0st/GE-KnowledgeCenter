@@ -125,21 +125,22 @@ const open = (t) => [...uncommented(t).replace(/"[^"]*"|'[^']*'/g, "")].reduce((
 
 /** The actor is `generated`'s own `by`: not a `reviewed-by`, and not a `by` nested deeper. */
 const actorOf = (gen) => {
+  const BY = /^\s*(?:by|"by"|'by')\s*:(?=\s|$)/;
   const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
   const flow = [gen.inline, ...gen.under].map((l) => uncommented(l).trim()).join(" ").trim();
   if (flow.startsWith("{")) {
     let depth = 0;
-    for (const m of flow.matchAll(/"[^"]*"|'[^']*'|[{[]|[}\]]|([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}[\]]*)/g)) {
+    for (const m of flow.matchAll(/("[^"]*"|'[^']*'|[^\s,{}[\]:"'][^,{}[\]:]*)[ \t]*:[ \t]*("[^"]*"|'[^']*'|[^,{}[\]]*)|"[^"]*"|'[^']*'|[{[]|[}\]]/g)) {
       if (m[0] === "{" || m[0] === "[") depth++;
       else if (m[0] === "}" || m[0] === "]") depth--;
-      else if (depth === 1 && m[1] === "by") return bare(m[2]) || undefined;
+      else if (depth === 1 && m[1] && bare(m[1]) === "by") return bare(m[2]) || undefined;
     }
     return undefined;
   }
   const lines = gen.under.filter((l) => l.trim() && !l.trim().startsWith("#"));
   const column = Math.min(...lines.map((l) => l.length - l.trimStart().length));
-  const own = lines.find((l) => l.length - l.trimStart().length === column && /^\s*by:(\s|$)/.test(l));
-  return own && (bare(uncommented(own.replace(/^\s*by:/, ""))) || undefined);
+  const own = lines.find((l) => l.length - l.trimStart().length === column && BY.test(l));
+  return own && (bare(uncommented(own.replace(BY, ""))) || undefined);
 };
 
 /** Every value of a KEY named `key`, at any depth: block lines and flow maps, never text inside a value. */
