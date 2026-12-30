@@ -99,12 +99,13 @@ const frontmatter = (src) => {
   return end ? src.slice(4, end.index) : null;
 };
 
+// `failsafe` keeps every value as the text written, so `~` or `null` is checked like any other word.
 /** The header as data: `{ data }`, `{ error }` when it is not a YAML mapping, null when there is none. */
 const header = (src) => {
   const fm = frontmatter(src);
   if (fm === null) return null;
   let data;
-  try { data = YAML.parse(fm, { logLevel: "error" }) ?? {}; }
+  try { data = YAML.parse(fm, { schema: "failsafe", logLevel: "error" }) ?? {}; }
   catch (e) { return { error: e.message.split("\n")[0].replace(/:$/, "") }; }
   return typeof data === "object" && !Array.isArray(data) ? { data } : { error: "not a list of keys" };
 };
