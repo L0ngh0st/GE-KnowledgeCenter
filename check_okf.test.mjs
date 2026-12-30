@@ -126,6 +126,16 @@ test("in flow form a longer key ending in 'by' is not 'by'", () => {
   for (const key of ["x.by", "x/by", "x+by", "reviewed-by"])
     green(run({ "a.md": swap("generated", `generated: { ${key}: Somebody, by: agent:ge-test, at: 2026-01-02T03:04:05+01:00 }`) }));
 });
+test("a quoted 'by' key is read, in flow and block form", () => {
+  const at = "2026-01-02T03:04:05+01:00";
+  for (const key of ['"by"', "'by'"]) {
+    red(run({ "a.md": swap("generated", `generated: { ${key}: Somebody, at: ${at} }`) }), /'Somebody' is not human:<id>/);
+    red(run({ "a.md": swap("generated", "generated:", `  ${key}: Somebody`, `  at: ${at}`) }), /'Somebody' is not human:<id>/);
+    green(run({ "a.md": swap("generated", `generated: { ${key}: agent:ge-test, at: ${at} }`) }));
+  }
+});
+test("in flow form a key with a space before 'by' is not 'by'", () =>
+  green(run({ "a.md": swap("generated", "generated: { x by: Somebody, by: agent:ge-test, at: 2026-01-02T03:04:05+01:00 }") })));
 test("a list item's sibling key is never pulled into its open map", () => {
   red(run({ "a.md": swap("card", "card: none", "sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday") }), /timestamp 'yesterday'/);
   red(run({ "a.md": swap("card", "card: none", "sources:", "  - ref: { a: 1,", "    at: yesterday") }), /timestamp 'yesterday'/);
