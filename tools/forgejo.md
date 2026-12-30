@@ -55,6 +55,9 @@ delete an issue.
 | One dependencies route with `get`, `post`, `delete` | **Unchanged**, and the reverse direction has its own `/blocks` route with the same three |
 | The spec lists `delete` on an issue | **Still listed**; not used |
 
+**Since, 2026-12-30:** the instance reports `17.0.5+gitea-1.22.0`, so the security fixes named above are
+installed. Only the version string was read again.
+
 **From the 17.0.0 notes, for anyone writing pages the forge renders:** a link starting with `/` now
 resolves from the repository root, and content in a folder needs `./` to resolve from that folder.
 Only the first part of those notes was read.

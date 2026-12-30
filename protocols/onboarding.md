@@ -27,8 +27,9 @@ So the opening move is a question, not a scan:
 already answered inside it. Greet and get to work.
 
 **If the Composer says no, or declines to use it this session:** run the premiere below, and only
-that. **A Key is offered later, once there is something real to put in it, never at the door**
-(Composer, 2026-12-25, GE-Workshop#591).
+that. **A Key is offered after the first finished piece of work, never at the door** (Composer, 2026-12-25,
+GE-Workshop#591). The offer is for someone who has no Key at all, not for someone who leaves theirs
+out for a session.
 
 **Why it is asked rather than assumed each session.** A Key is the Composer's, and using it is their
 choice on the day — a session on someone else's machine, a demonstration, a deliberately cold run.
