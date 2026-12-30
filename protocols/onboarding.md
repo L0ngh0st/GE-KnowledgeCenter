@@ -3,6 +3,7 @@ type: Protocol
 title: "Onboarding — the premiere, and minting a Composer Key"
 description: "One move before anything else — ask the Composer to call their Key, because the orchestra can detect one and never open it — then, only if none is in play, two questions and no more"
 status: draft
+card: none
 generated: { by: human:jkornobis, at: 2026-08-28T20:10:00+02:00 }
 ---
 
