@@ -3,6 +3,7 @@ type: Tool
 title: "Tool: Jira — the logic, and the route to its documentation"
 description: "Jira at logic level rather than project level: the fetch route that works and the two that fail, the primitives a work item and a board actually are, and the craft slots left deliberately empty until an orchestra has experimented with a real instance"
 status: draft
+card: none
 serves: [Product Owner, Software Architect, the whole room]
 generated: { by: agent:agile-facilitator, at: 2026-09-01T16:20:23+02:00 }
 sources:
@@ -22,7 +23,19 @@ sources:
 
 # Tool: Jira — the logic, and the route to its documentation
 
-Audited 2026-09-01 by User Researcher. **Documentation, then one live read.** The logic below was first taken from Atlassian's Cloud documentation and then checked against a running **Server / Data Center** instance the same day — see *Cloud and Server are two products at logic level*, which is the correction that read forced. The connector remains unauthorized; the live read was made through a browser on an already-authenticated session, read-only. No Jira instance has been reached from this deployment: the Atlassian connector requires an authorization a non-interactive session cannot run. **Nothing below is a capability claim about a running instance**, and the sections that would carry one are empty and dated rather than filled.
+Audited 2026-12-30 by User Researcher against https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/ (re-audit, partial, see *Re-audit 2026-12-30* below; first pass 2026-09-01).
+
+## Re-audit 2026-12-30 — the Cloud documentation only
+
+**Atlassian has renamed two words.** The pages now say **work type** where this page says *issue type*, and **space** where it says *project* (seen on the filter pages). Read the sections below with that in mind.
+
+- **Still says it:** the three hierarchy levels and their quoted descriptions, and extra levels for Premium and Enterprise. **One correction:** the documentation says three levels **by default**, not *by definition*.
+- **Still says it:** *"A custom filter is a saved and reusable search term"*, queries *"written using JQL"*, and a fix version searchable by name or version ID. These were testimony on 2026-09-01 and are now read from the page bodies.
+- **Weaker than written below:** the board page says *"you can create a board using filters based on a JQL query"*. It does not define a board that way in so many words.
+- **Still true:** the `jira-software-cloud` address for the issue types page returns 404 while the administration one loads.
+- **Not re-read:** the Server / Data Center instance, the marketing tree and search routes, Context7 and the connector.
+
+**First pass, 2026-09-01. Documentation, then one live read.** The logic below was first taken from Atlassian's Cloud documentation and then checked against a running **Server / Data Center** instance the same day — see *Cloud and Server are two products at logic level*, which is the correction that read forced. The connector remains unauthorized; the live read was made through a browser on an already-authenticated session, read-only. No Jira instance has been reached from this deployment: the Atlassian connector requires an authorization a non-interactive session cannot run. **Nothing below is a capability claim about a running instance**, and the sections that would carry one are empty and dated rather than filled.
 
 Re-audit: 90 days — default, not measured. Jira Cloud ships continuously and publishes no release interval this audit could measure.
 
@@ -65,7 +78,7 @@ Re-audit: 90 days — default, not measured. Jira Cloud ships continuously and p
 
 **Only what is true of Jira as a product.** Anything that varies per project — which statuses a workflow has, which fields are required, which hierarchy a plan uses — is configuration and belongs in a Composer's own `project/` tree, per `index.md`: *"It carries **no project**."*
 
-- **Three hierarchy levels by definition.** Epic-level items *"represent high-level initiatives or bigger pieces of work"*; standard items *"represent regular business tasks"* where *"daily work is discussed and carried out"*; subtasks *"help your team break a standard work item into smaller chunks"*. Premium and Enterprise *"can also create additional levels"*. Fetched 2026-09-01 from [what-are-issue-types](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/) and [configure-the-issue-type-hierarchy](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/).
+- **Three hierarchy levels by default.** Epic-level items *"represent high-level initiatives or bigger pieces of work"*; standard items *"represent regular business tasks"* where *"daily work is discussed and carried out"*; subtasks *"help your team break a standard work item into smaller chunks"*. Premium and Enterprise *"can also create additional levels"*. Fetched 2026-09-01 from [what-are-issue-types](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/) and [configure-the-issue-type-hierarchy](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/).
 - **The work item is the atom that carries state.** Everything else — hierarchy, board, filter, version — is a relation over work items, not a container of them.
 - **A board is a view over a query, not a container.** A board is defined by a JQL filter; work items are not *in* a board, they *match* it. [What are board filters](https://support.atlassian.com/jira-software-cloud/docs/configure-filters/) · [Example JQL queries for board filters](https://support.atlassian.com/jira-software-cloud/docs/example-jql-queries-for-board-filters/). **This is the single most load-bearing logic fact on the page**, because almost every "the item disappeared from the board" question is a query that stopped matching.
 - **A saved filter is a named query, and JQL is the language.** *"A custom filter is a saved and reusable search term"*, defined by queries *"written using JQL"*. [Manage custom filters](https://support.atlassian.com/jira-software-cloud/docs/manage-custom-filters-in-team-managed-projects/) · [JQL fields](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/). Reported from a search result rather than a fetched body — *testimony, not transcript* (`tools/web-research.md`), and marked as such.

@@ -3507,3 +3507,7 @@ One mistake to keep: #513 was merged with the page checker red because the later
 ## 2026-12-30 — The checker reads page headers with a YAML library (#525)
 
 He chose to copy the library into the repository over an install step, so Node is still all a clone needs: `yaml` 2.9.1 in `vendor/yaml/`. Measured before building: it refused three pages with a doubled `card:` line that the hand-written reading passed, and it read the three open edge cases correctly. A header that is not valid YAML now fails by name. PR #529, merged on his word. Untested empty and list headers are on #530.
+
+## 2026-12-30 — Jira re-read; the other four overdue pages need more than a read
+
+The Jira page is re-audited against the Cloud documentation, in part (PR #532): Atlassian now says work type and space, and three hierarchy levels are a default. The Amazon Quick guide has changed enough (chat chapter reorganised, one web and desktop experience) that its page needs a rewrite, noted on #202; its audit date is not moved. The two Figma pages need his Figma (#451). Claude Desktop needs his Windows machine.
