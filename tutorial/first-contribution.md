@@ -145,15 +145,14 @@ external link in your page is checked by hand or it is unchecked.**
 ## 4 · Rebuild the manifest, then commit the three files together
 
 `manifest.json` records every page, so that a reader can tell a page arrived whole. Rebuild it after
-any page change:
+any page change. **It reads only the files git already knows, so add the page first**: built before
+that, it leaves your new page out and still reports itself current.
 
 ```
+git add method/scratch-YOURS.md index.md
 node build_manifest.mjs
 node build_manifest.mjs --check
-```
-
-```
-git add method/scratch-YOURS.md index.md manifest.json
+git add manifest.json
 git commit
 ```
 
