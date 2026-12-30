@@ -3491,3 +3491,7 @@ The first-contribution tutorial and the graph page now fetch from the current ac
 ## 2026-12-30 — The first tutorial teaches the four gates (#522)
 
 It taught two. It now runs all four and rebuilds the manifest after the page is added to git; built before that, the manifest leaves the page out and still reports itself current. Run as written in a throwaway worktree, apart from the pull request and merge steps.
+
+## 2026-12-30 — The checker reads quoted keys (#519)
+
+A quoted key is now read like a plain one; description text is left as written. 53 tests pass, merged on his word (PR #524). Three rare edge cases from the review are on #525, with the question of using a standard YAML library instead of the hand-written reading.
