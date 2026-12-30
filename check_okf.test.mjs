@@ -227,3 +227,7 @@ test("an undated row needs a routing-card row or a declaration", () =>
   red(run({ "index.md": "# Index\n\n| `a.md` | What it is | soon |\n", "a.md": swap("card"),
     "start.md": page(['type: Method', 'title: "Start"', 'description: "Entry"', 'card: none', FM[4]])
       + "\n### The routing card\n\n| When | `start.md` |\n" }), /a\.md: listed undated/));
+test("an empty header fails for its missing type, and a list header as not a list of keys", () => {
+  red(run({ "a.md": "---\n\n---\n\n# A page\n" }), /a\.md: no non-empty 'type'/);
+  red(run({ "a.md": "---\n- a\n---\n\n# A page\n" }), /a\.md: header is not valid YAML \(not a list of keys\)/);
+});
