@@ -3495,3 +3495,11 @@ It taught two. It now runs all four and rebuilds the manifest after the page is 
 ## 2026-12-30 — The checker reads quoted keys (#519)
 
 A quoted key is now read like a plain one; description text is left as written. 53 tests pass, merged on his word (PR #524). Three rare edge cases from the review are on #525, with the question of using a standard YAML library instead of the hand-written reading.
+
+## 2026-12-30 — Checkpoint, midday
+
+Closed today: #501, #509, #515, #517, #518, #519, #522, and #494. All merged and published; forge and public copy matched after the last publish.
+
+Left, each on its card: #503 (two tool pages wait for their re-audit, the graph data file for its rebuild), #512 (his Amazon Quick check), #525 (a YAML library or more hand-written fixes in the page checker), #527 (the manifest check misses a page not yet added to git).
+
+One mistake to keep: #513 was merged with the page checker red because the later commands were not chained to it. The publish refused; #514 fixed it. Merge commands now stop on a red gate.
