@@ -15,6 +15,10 @@
  * Reserved files were skipped until 2026-08-28, so `conformant` meant the concept
  * documents only — silent about the one file every consumer reads first.
  *
+ * Page headers are read by a standard YAML parser (#525), copied into `vendor/yaml/` so that
+ * Node is still all a clone needs: `yaml` 2.9.1, ISC, unmodified `dist/`. To update it, replace
+ * that folder from the published package.
+ *
  * COVERAGE, beyond OKF (2026-09-23, GE-KnowledgeCenter#145). Two library rules no spec
  * states, checked here because this is the gate that already reads the index:
  *   · the index and the disk agree — every row names a file, and every page on disk is
@@ -23,6 +27,7 @@
  */
 import { readdirSync, readFileSync, statSync, lstatSync, existsSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
+import YAML from "./vendor/yaml/dist/index.js";
 
 const ROOT = process.cwd();
 const RESERVED = new Set(["index.md", "log.md"]);
@@ -87,125 +92,42 @@ const read = (p) => {
 const FENCE = /\n---[ \t]*(?=\n|$)/g;
 const fence = (src) => { FENCE.lastIndex = 3; return FENCE.exec(src); };
 
-/** `"at":` is the key `at`. Only a quoted word where a key stands is unquoted; a quoted value is consumed whole. */
-const plainKeys = (l) => l.replace(/("(?:[^"\\]|\\.)*"|'[^']*')([ \t]*:(?=\s|$))?/g, (m, quoted, colon, at) =>
-  colon && /^[\w-]+$/.test(quoted.slice(1, -1)) && /(^|[{,])[ \t]*(-[ \t]+)?$/.test(l.slice(0, at)) ? `${quoted.slice(1, -1)}:` : m);
-
-/** A title or description is prose: only its own key is unquoted, never a line under it. */
-const plainFm = (lines) => {
-  let text = false;
-  return lines.map((l) => {
-    if (/^\S/.test(l)) {
-      text = /^(["']?)(title|description)\1[ \t]*:/.test(l);
-      if (text) return l.replace(/^(["'])([\w-]+)\1(?=[ \t]*:)/, "$2");
-    }
-    return text ? l : plainKeys(l);
-  }).join("\n");
-};
-
-/** Frontmatter body of a source string, or null when there is no parseable block. */
+/** Frontmatter text of a source string, or null when there is no fenced block. */
 const frontmatter = (src) => {
   if (!src.startsWith("---\n")) return null;
   const end = fence(src);
-  return end ? plainFm(src.slice(4, end.index).split("\n")) : null;
+  return end ? src.slice(4, end.index) : null;
 };
 
-/** A top-level key: what follows it on its line, and the indented lines under it. */
-const block = (fm, key) => {
-  const lines = fm.split("\n");
-  const i = lines.findIndex((l) => l.startsWith(`${key}:`));
-  if (i === -1) return null;
-  const under = [];
-  for (const l of lines.slice(i + 1)) {
-    if (l.trim() && !/^[ \t]/.test(l)) break;
-    under.push(l);
-  }
-  return { inline: lines[i].slice(key.length + 1).trim(), under };
+/** The header as data: `{ data }`, `{ error }` when it is not a YAML mapping, null when there is none. */
+const header = (src) => {
+  const fm = frontmatter(src);
+  if (fm === null) return null;
+  let data;
+  try { data = YAML.parse(fm, { logLevel: "error" }) ?? {}; }
+  catch (e) { return { error: e.message.split("\n")[0].replace(/:$/, "") }; }
+  return typeof data === "object" && !Array.isArray(data) ? { data } : { error: "not a list of keys" };
 };
 
-/** A top-level text value, folded or not; null when empty. It never borrows the next key's line. */
-const scalar = (fm, key) => {
-  const b = block(fm, key);
-  if (!b) return null;
-  const folded = /^[>|][+-]?\d*$/.test(b.inline);
-  const rest = b.under.map((l) => l.trim()).filter(Boolean);
-  if (!folded && !b.inline && rest.length && /^(- |[\w-]+:(\s|$))/.test(rest[0])) return null;
-  return [folded ? "" : b.inline, ...rest].join(" ").trim() || null;
-};
+const given = (v) => v !== undefined && v !== null && v !== "";
+const shown = (v) => (typeof v === "object" ? JSON.stringify(v) : String(v));
 
-/** A line without its `#` comment; a `#` inside quotes is text. */
-const uncommented = (l) => l.replace(/("[^"]*"|'[^']*')|(^|\s)#.*$/g, (_, quoted, space) => quoted ?? space);
+/** A top-level text value; null when empty or when it holds a list or keys of its own. */
+const scalar = (data, key) => (given(data[key]) && typeof data[key] !== "object" ? String(data[key]).trim() || null : null);
 
-/** Brackets still open at the end of a line; those inside quotes or a comment do not count. */
-const open = (t) => [...uncommented(t).replace(/"[^"]*"|'[^']*'/g, "")].reduce((n, c) => n + ("[{".includes(c) ? 1 : "]}".includes(c) ? -1 : 0), 0);
-
-/** The actor is `generated`'s own `by`: not a `reviewed-by`, and not a `by` nested deeper. */
-const actorOf = (gen) => {
-  const BY = /^\s*(?:by|"by"|'by')\s*:(?=\s|$)/;
-  const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
-  const flow = [gen.inline, ...gen.under].map((l) => uncommented(l).trim()).join(" ").trim();
-  if (flow.startsWith("{")) {
-    let depth = 0;
-    for (const m of flow.matchAll(/("[^"]*"|'[^']*'|[^\s,{}[\]:"'][^,{}[\]:]*)[ \t]*:[ \t]*("[^"]*"|'[^']*'|[^,{}[\]]*)|"[^"]*"|'[^']*'|[{[]|[}\]]/g)) {
-      if (m[0] === "{" || m[0] === "[") depth++;
-      else if (m[0] === "}" || m[0] === "]") depth--;
-      else if (depth === 1 && m[1] && bare(m[1]) === "by") return bare(m[2]) || undefined;
-    }
-    return undefined;
-  }
-  const lines = gen.under.filter((l) => l.trim() && !l.trim().startsWith("#"));
-  const column = Math.min(...lines.map((l) => l.length - l.trimStart().length));
-  const own = lines.find((l) => l.length - l.trimStart().length === column && BY.test(l));
-  return own && (bare(uncommented(own.replace(BY, ""))) || undefined);
-};
-
-/** Every value of a KEY named `key`, at any depth: block lines and flow maps, never text inside a value. */
-const keyed = (fm, key) => {
-  const out = [];
-  const named = (k) => k === key || k.endsWith(`-${key}`);   // `updated-at:` is a time too
-  const bare = (v) => v.trim().replace(/^(["'])(.*)\1$/, "$2");
-  let folded = -1;                                        // indent of the key that opened a block scalar
-  // A joined map repeats what its lines already gave: only what is new in it is added.
-  const add = (v, joined) => { if (!joined || !out.includes(v)) out.push(v); };
-  const read = (l, joined = false) => {
-    const value = l.replace(/^\s*(?:-\s+)?(?:[\w-]+:(?=\s|$))?\s*/, "");
-    const own = l.match(new RegExp(`^\\s*(?:-\\s+)?(?:\\w+-)*${key}:(?=\\s|$)\\s*(.*?)\\s*(?:\\s#.*)?$`));
-    if (own) { const v = bare(own[1].replace(/\s*[,}]+$/, "")); if (v) add(v, joined); }
-    else if (/^[[{]/.test(value)) {
-      // One pattern walks the map key by key, so a quoted value is consumed whole and never searched.
-      for (const m of value.matchAll(/[{,]\s*([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}]*)/g))
-        if (named(m[1]) && m[2].trim()) add(bare(m[2].replace(/\]+\s*$/, "")), joined);
-    }
-  };
-  const lines = fm.split("\n");
-  for (let i = 0; i < lines.length; i++) {
-    const l = lines[i];
-    // The key's own column: under `- note: |`, a sibling `at:` sits there and is not part of the text.
-    const indent = l.match(/^\s*(?:-\s+)?/)[0].length;
-    if (folded >= 0 && (!l.trim() || indent > folded)) continue;
-    folded = -1;
-    if (/:\s*[>|][+-]?\d*\s*$/.test(l)) { folded = indent; continue; }
-    read(l);
-    // A flow map or list split over several lines is also read whole. This only adds findings: every line is
-    // still read on its own, so a wrong join can never hide one.
-    if (/^\s*(?:-\s+)?(?:[\w-]+:\s*)?[[{]/.test(l)) {
-      let depth = open(l);
-      let whole = uncommented(l).trimEnd();
-      for (let j = i + 1; depth > 0 && j < lines.length; j++) {
-        const next = uncommented(lines[j]);
-        if (next.trim() && next.length - next.trimStart().length <= indent && !/^\s*[\]}]/.test(next)) break;
-        depth += open(next);
-        whole += ` ${next.trim()}`;
-        if (depth <= 0) read(whole, true);
-      }
-    }
-  }
-  return out;
+/** Every value of a key named `at` or `…-at`, at any depth. */
+const times = (node, seen = new Set()) => {
+  if (!node || typeof node !== "object" || seen.has(node)) return [];
+  seen.add(node);
+  return Object.entries(node).flatMap(([k, v]) => [
+    ...(!Array.isArray(node) && (k === "at" || k.endsWith("-at")) && given(v) ? [shown(v)] : []),
+    ...times(v, seen),
+  ]);
 };
 
 const describe = (src) => {
-  const fm = src === null ? null : frontmatter(src);
-  return fm && scalar(fm, "description");
+  const h = src === null ? null : header(src);
+  return h?.data ? scalar(h.data, "description") : null;
 };
 
 const norm = (s) => s.replace(/^["']|["']$/g, "").replace(/\s+/g, " ").trim();
@@ -221,7 +143,9 @@ const checkIndex = (rel, src) => {
   const isRoot = rel === "index.md";
   const fm = frontmatter(src);
   if (fm !== null) {
-    const keys = fm.split("\n").map((l) => l.match(/^([A-Za-z_][\w-]*):/)).filter(Boolean).map((m) => m[1]);
+    const h = header(src);
+    if (h.error) fails.push(`${rel}: header is not valid YAML (${h.error})`);
+    const keys = Object.keys(h.data ?? {});
     if (!isRoot)
       fails.push(`${rel}: index files contain no frontmatter; only a bundle-root index.md may (§8)`);
     else
@@ -297,21 +221,22 @@ for (const abs of pages) {
     continue;
   }
   concepts++;
-  const fm = frontmatter(src);
-  if (fm === null) { fails.push(`${rel}: no parseable YAML frontmatter block (§4.1, conformance 1)`); continue; }
+  const h = header(src);
+  if (h === null) { fails.push(`${rel}: no parseable YAML frontmatter block (§4.1, conformance 1)`); continue; }
+  if (h.error) { fails.push(`${rel}: header is not valid YAML (${h.error}) (§4.1, conformance 1)`); continue; }
+  const fm = h.data;
 
   const type = scalar(fm, "type");
   if (!type) fails.push(`${rel}: no non-empty 'type' (§4.1, conformance 2)`);
   if (!scalar(fm, "title")) warns.push(`${rel}: no 'title' (§4.1 recommended)`);
   if (!scalar(fm, "description")) warns.push(`${rel}: no 'description' (§4.1 recommended)`);
 
-  for (const at of keyed(fm, "at")) {
+  for (const at of times(fm)) {
     if (!isTimestamp(at))
       fails.push(`${rel}: timestamp '${at}' is not ISO 8601 with an explicit UTC offset (§5)`);
   }
-  const st = fm.match(/^status:[ \t]*(\S+)/m);
-  if (st && !["draft", "stable", "deprecated"].includes(st[1]))
-    fails.push(`${rel}: status '${st[1]}' is not draft|stable|deprecated (§5.4)`);
+  if (given(fm.status) && !["draft", "stable", "deprecated"].includes(fm.status))
+    fails.push(`${rel}: status '${shown(fm.status)}' is not draft|stable|deprecated (§5.4)`);
 
   // Actor vocabulary, ruled 2026-09-06: generated.by names WHOEVER PRODUCED THE TEXT —
   // `agent:ge-<role>` where an instance wrote it, `human:<id>` only where the Composer
@@ -323,14 +248,12 @@ for (const abs of pages) {
   // the field drifting back out of the vocabulary into a prose name, which is how two of
   // them stayed wrong for four days.
   if (type && /^Tool\b/.test(type)) toolPages++;
-  const cl = fm.match(/^claim_level:[ \t]*(\S+)/m);
-  if (cl) {
+  if (given(fm.claim_level)) {
     claimed++;
-    if (!CLAIM.has(cl[1]))
-      fails.push(`${rel}: claim_level '${cl[1]}' is not documented|listed|run|reproduced (tools/README.md, the ladder)`);
+    if (!CLAIM.has(fm.claim_level))
+      fails.push(`${rel}: claim_level '${shown(fm.claim_level)}' is not documented|listed|run|reproduced (tools/README.md, the ladder)`);
   }
-  const gen = block(fm, "generated");
-  const by = gen && actorOf(gen);
+  const by = given(fm.generated?.by) ? shown(fm.generated.by) : null;
   if (!by) warns.push(`${rel}: no 'generated.by' actor (§4.1 recommended, actor vocabulary 2026-09-06)`);
   else if (ACTOR_LEGACY.has(by))
     warns.push(`${rel}: generated.by '${by}' is the pre-2026-09-06 form naming a chair, not an instance; not rewritten, because the instance is not recoverable`);
@@ -351,8 +274,8 @@ const UNLISTED = new Map([
   ["CLAUDE.md", "the leading instance's floor, loaded and never fetched; index.md says why it is not listed"],
   ["README.md", "the forge's landing page for a visitor; the index quotes it and does not route to it"],
 ]);
-const fmOf = (rel) => frontmatter(read(join(ROOT, rel)) ?? "") ?? "";
-const field = (fm, k) => (fm.match(new RegExp(`^${k}:[ \\t]*(\\S.*?)\\s*$`, "m")) || [])[1] ?? null;
+/** A page's header as data; empty when it cannot be read, which has already failed above. */
+const dataOf = (rel) => header(read(join(ROOT, rel)) ?? "")?.data ?? {};
 
 const indexSrc = (existsSync(join(ROOT, "index.md")) && read(join(ROOT, "index.md"))) || "";
 const rows = new Map();                                   // path -> Published date, or null
@@ -367,7 +290,7 @@ for (const abs of pages) {
   const rel = relative(ROOT, abs).split("\\").join("/");
   // A wrongly-cased 'Index.md' has already failed for its name; it is not also a page without a row.
   if (UNLISTED.has(rel) || rel.split("/").pop().toLowerCase() === "index.md" || RESERVED.has(rel.split("/").pop())) continue;
-  const retired = field(fmOf(rel), "status") === "deprecated";
+  const retired = dataOf(rel).status === "deprecated";
   if (!rows.has(rel) && !retired)
     fails.push(`${rel}: on disk with no index row — list it, or retire it with 'status: deprecated' (library-conventions: removing a row retires a page)`);
   if (rows.has(rel) && retired)
@@ -391,7 +314,7 @@ if (!card.size) fails.push("start.md: no routing card found under '### The routi
 
 for (const [t, date] of rows) {
   if (!t.endsWith(".md") || card.has(t) || !existsSync(join(ROOT, t))) continue;
-  const decl = field(fmOf(t), "card");
+  const decl = given(dataOf(t).card) ? shown(dataOf(t).card) : null;
   if (decl === "none") continue;
   if (decl !== null) {
     if (!card.has(decl)) fails.push(`${t}: 'card: ${decl}' names a page with no routing-card row`);
