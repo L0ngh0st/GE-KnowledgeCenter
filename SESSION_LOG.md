@@ -3503,3 +3503,7 @@ Closed today: #501, #509, #515, #517, #518, #519, #522, and #494. All merged and
 Left, each on its card: #503 (two tool pages wait for their re-audit, the graph data file for its rebuild), #512 (his Amazon Quick check), #525 (a YAML library or more hand-written fixes in the page checker), #527 (the manifest check misses a page not yet added to git).
 
 One mistake to keep: #513 was merged with the page checker red because the later commands were not chained to it. The publish refused; #514 fixed it. Merge commands now stop on a red gate.
+
+## 2026-12-30 — The checker reads page headers with a YAML library (#525)
+
+He chose to copy the library into the repository over an install step, so Node is still all a clone needs: `yaml` 2.9.1 in `vendor/yaml/`. Measured before building: it refused three pages with a doubled `card:` line that the hand-written reading passed, and it read the three open edge cases correctly. A header that is not valid YAML now fails by name. PR #529, merged on his word. Untested empty and list headers are on #530.
