@@ -3471,3 +3471,9 @@ He chose this after the account name. The forge had moved to 17.0.4 and the page
 ## 2026-12-25 — The six untested rules of the page checker have tests (#495)
 
 He chose this after launching the day-permissions script (GE-Workshop#594). Tests only, the gate is unchanged: 44 pass. #494 (the actor reading) stays open.
+
+## 2026-12-30 — The Key's moment, and the Forgejo line caught up (#509)
+
+Onboarding now says the Composer Key is offered after the first finished piece of work, never at the door (his ruling of 2026-12-25). The Forgejo page records that the instance reports 17.0.5; only the version was read again. #501 closed as a duplicate of #503. The same day he postponed the Amazon Quick test, now #512.
+
+#513 was merged with the page checker red: the commands after the check were not chained to it, so the failure did not stop them. The publish refused. The page now declares that it has no routing-card row.
