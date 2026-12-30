@@ -129,7 +129,7 @@ const actorOf = (gen) => {
   const flow = [gen.inline, ...gen.under].map((l) => uncommented(l).trim()).join(" ").trim();
   if (flow.startsWith("{")) {
     let depth = 0;
-    for (const m of flow.matchAll(/"[^"]*"|'[^']*'|[{[]|[}\]]|([\w-]+):[ \t]*("[^"]*"|'[^']*'|[^,{}[\]]*)/g)) {
+    for (const m of flow.matchAll(/"[^"]*"|'[^']*'|[{[]|[}\]]|([^\s,{}[\]:"']+):[ \t]*("[^"]*"|'[^']*'|[^,{}[\]]*)/g)) {
       if (m[0] === "{" || m[0] === "[") depth++;
       else if (m[0] === "}" || m[0] === "]") depth--;
       else if (depth === 1 && m[1] === "by") return bare(m[2]) || undefined;
