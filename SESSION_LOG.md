@@ -3521,3 +3521,9 @@ The Jira page is re-audited against the Cloud documentation, in part (PR #532): 
 Two tests only; the page checker is unchanged.
 
 Correction to the entry above (#530): it is one test with two cases, merged as PR #535.
+
+## 2026-12-30 — Checkpoint, 17:00
+
+Since the midday checkpoint, closed: #525 (a YAML library in the page checker), #527 (the manifest check), #530 (two header cases tested); the Jira page re-audited in part. All merged and published, no pull request open.
+
+Left, each on its card: #202 (Amazon Quick needs a rewrite), #451 (the two Figma pages need his Figma), #533 (Claude Desktop needs his Windows machine), #503 (old account name, waits on those), #512 (his Amazon Quick check).
