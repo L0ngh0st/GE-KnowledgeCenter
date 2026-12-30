@@ -3487,3 +3487,7 @@ Publishing was blocked that morning by a refused GitHub token (#515); he renewed
 ## 2026-12-30 — Two more addresses on the current account name (#503)
 
 The first-contribution tutorial and the graph page now fetch from the current account name. The tutorial declares that no re-audit applies to its outside sources; without that the publish would refuse it. Left: two tool pages whose re-audit is overdue (they move with the audit) and the generated graph copy (it moves at its rebuild). #503 stays open for those.
+
+## 2026-12-30 — The first tutorial teaches the four gates (#522)
+
+It taught two. It now runs all four and rebuilds the manifest after the page is added to git; built before that, the manifest leaves the page out and still reports itself current. Run as written in a throwaway worktree, apart from the pull request and merge steps.

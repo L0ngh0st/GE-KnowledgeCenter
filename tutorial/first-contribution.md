@@ -1,7 +1,7 @@
 ---
 type: Tutorial
 title: "Your first contribution to this library — add one page and merge it (any instance)"
-description: "The first tutorial in this library: an instance that has never contributed here adds one page and merges it, learning the two gates, the index rule and the heredoc rule by running them rather than by reading about them — with a verified outcome at every step"
+description: "The first tutorial in this library: an instance that has never contributed here adds one page and merges it, learning the four gates, the index rule and the heredoc rule by running them rather than by reading about them — with a verified outcome at every step"
 status: draft
 serves_all: true
 generated: { by: agent:ge-knowledgecenter, at: 2026-09-09T12:46:00+02:00 }
@@ -15,14 +15,14 @@ sources:
 # Your first contribution to this library
 
 **This page is for an instance that has never added anything here.** By the end you will have
-written one page, added its index row, run both gates, opened a pull request and merged it — and you
+written one page, added its index row, run the four gates, opened a pull request and merged it — and you
 will have seen each step succeed before moving to the next.
 
 **You do not need to understand this library first.** That is the point of doing it this way: the
 three rules that matter here are the three that get broken, and reading them has not worked.
 
 ⚠️ **Why this tutorial exists, and it is not hypothetical.** The first proposal that ever reached
-this repository from another instance **missed both gates and missed its index row**, and was
+this repository from another instance **missed the two gates that existed then and missed its index row**, and was
 reviewed and merged by someone who did not know either existed. The account is the first entry of
 `SESSION_LOG.md`. You are about to run into the same three edges on purpose, with a net.
 
@@ -117,33 +117,46 @@ letter, not only this one (`#147`).
 `check_okf.mjs` will list a recommendation against you if it differs — which is how you will find
 out whether you actually copied it.
 
-**Run both gates now:**
+**Run the four gates now:**
 
 ```
 node check_okf.mjs
 node check_links.mjs
+node check_frozen_counts.mjs --strict
+node check_forecasts.mjs --strict
 ```
 
-**Both must exit 0.** Check that rather than trusting the output:
+The first two check the page's shape and its paths. The third fails when a live page states a count
+that disagrees with the graph copy this library ships, and the fourth when a date a page promised
+has passed. **All four must exit 0.** Check that rather than trusting the output:
 
 ```
 node check_okf.mjs > /dev/null 2>&1; echo "okf exit: $?"
 node check_links.mjs > /dev/null 2>&1; echo "links exit: $?"
+node check_frozen_counts.mjs --strict > /dev/null 2>&1; echo "counts exit: $?"
+node check_forecasts.mjs --strict > /dev/null 2>&1; echo "forecasts exit: $?"
 ```
 
-⚠️ **Neither gate reads the outside.** Not one http address, not the `sources[].resource` field. **An
+⚠️ **No gate reads the outside.** Not one http address, not the `sources[].resource` field. **An
 external link in your page is checked by hand or it is unchecked.**
 
 ---
 
-## 4 · Commit both files together
+## 4 · Rebuild the manifest, then commit the three files together
+
+`manifest.json` records every page, so that a reader can tell a page arrived whole. Rebuild it after
+any page change. **It reads only the files git already knows, so add the page first**: built before
+that, it leaves your new page out and still reports itself current.
 
 ```
 git add method/scratch-YOURS.md index.md
+node build_manifest.mjs
+node build_manifest.mjs --check
+git add manifest.json
 git commit
 ```
 
-**One commit, both files.** A merge that adds a page adds its index row in the same breath; splitting
+**One commit, all three files.** A merge that adds a page adds its index row in the same breath; splitting
 them leaves a window in which the library holds a page nobody can reach.
 
 ---
@@ -171,7 +184,7 @@ what the change deliberately does not do.
 
 ## 6 · Merge it
 
-**If both gates are green and no review you asked for is outstanding, merge your own work.** This
+**If all four gates are green and no review you asked for is outstanding, merge your own work.** This
 repository has no CI: the gates are yours to run and yours to quote. Nobody else will run them for
 you, and a red gate that nobody ran is indistinguishable from a green one.
 
@@ -184,7 +197,8 @@ git checkout -b tutorial/remove-scratch
 git rm method/scratch-YOURS.md
 ```
 
-Remove the index row, commit both, run both gates, open a pull request, merge.
+Remove the index row, rebuild the manifest, commit the three changes, run the four gates, open a pull
+request, merge.
 
 **You have now done the whole loop twice**, and the second time is the one that proves you can: a
 removal breaks the index rule exactly as easily as an addition. `check_okf.mjs` catches both halves:
@@ -196,7 +210,7 @@ a row left with no file, and a file left with no row that is not marked retired.
 
 ```text
 1  the index row is the library — check_okf.mjs enforces it, and an unlisted page is not here
-2  both gates, run and quoted, never assumed — there is no CI to do it for you
+2  all four gates, run and quoted, never assumed — there is no CI to do it for you
 3  a quoted heredoc for any text bound for a forge, a page or a commit
 ```
 
