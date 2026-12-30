@@ -3527,3 +3527,9 @@ Correction to the entry above (#530): it is one test with two cases, merged as P
 Since the midday checkpoint, closed: #525 (a YAML library in the page checker), #527 (the manifest check), #530 (two header cases tested); the Jira page re-audited in part. All merged and published, no pull request open.
 
 Left, each on its card: #202 (Amazon Quick needs a rewrite), #451 (the two Figma pages need his Figma), #533 (Claude Desktop needs his Windows machine), #503 (old account name, waits on those), #512 (his Amazon Quick check).
+
+## 2026-12-30 — End of day
+
+Called by the Composer at about 17:00. No-loss check over what the session named: one gap had no card, three untested header shapes from the review of #535, now #538. OpenProject: no story matches today's work, so nothing was changed there; E7.2 waits on his check (#512).
+
+Waiting on his hand or screen: #512, #451, #533. For the next Library session: #202 (rewrite the Amazon Quick page), then #503.
