@@ -3483,3 +3483,7 @@ Onboarding now says the Composer Key is offered after the first finished piece o
 The page checker now reads a quoted `by` key and no longer takes a longer or spaced key for it; 48 tests pass (PR #516, merged on his word). Quoted keys other than `by` are still not read (#519). He chose to fix #517 and #518 in the same pull request.
 
 Publishing was blocked that morning by a refused GitHub token (#515); he renewed it the same day.
+
+## 2026-12-30 — Two more addresses on the current account name (#503)
+
+The first-contribution tutorial and the graph page now fetch from the current account name. The tutorial declares that no re-audit applies to its outside sources; without that the publish would refuse it. Left: two tool pages whose re-audit is overdue (they move with the audit) and the generated graph copy (it moves at its rebuild). #503 stays open for those.
