@@ -87,11 +87,15 @@ const read = (p) => {
 const FENCE = /\n---[ \t]*(?=\n|$)/g;
 const fence = (src) => { FENCE.lastIndex = 3; return FENCE.exec(src); };
 
+/** `"at":` is the key `at`. Only a quoted word where a key stands is unquoted; a quoted value is consumed whole. */
+const plainKeys = (l) => l.replace(/("[^"]*"|'[^']*')([ \t]*:(?=\s|$))?/g, (m, quoted, colon, at) =>
+  colon && /^[\w-]+$/.test(quoted.slice(1, -1)) && /(^|[{,])[ \t]*(-[ \t]+)?$/.test(l.slice(0, at)) ? `${quoted.slice(1, -1)}:` : m);
+
 /** Frontmatter body of a source string, or null when there is no parseable block. */
 const frontmatter = (src) => {
   if (!src.startsWith("---\n")) return null;
   const end = fence(src);
-  return end ? src.slice(4, end.index) : null;
+  return end ? src.slice(4, end.index).split("\n").map(plainKeys).join("\n") : null;
 };
 
 /** A top-level key: what follows it on its line, and the indented lines under it. */

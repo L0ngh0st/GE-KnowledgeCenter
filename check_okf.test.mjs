@@ -136,6 +136,17 @@ test("a quoted 'by' key is read, in flow and block form", () => {
 });
 test("in flow form a key with a space before 'by' is not 'by'", () =>
   green(run({ "a.md": swap("generated", "generated: { x by: Somebody, by: agent:ge-test, at: 2026-01-02T03:04:05+01:00 }") })));
+test("a quoted key is read like a plain one, at any depth", () => {
+  for (const q of ['"', "'"]) {
+    const k = (name) => `${q}${name}${q}`;
+    red(run({ "a.md": swap("generated", "generated:", "  by: agent:ge-test", `  ${k("at")}: yesterday`) }), /timestamp 'yesterday'/);
+    red(run({ "a.md": swap("card", "card: none", `sources: [{ ${k("at")}: yesterday }]`) }), /timestamp 'yesterday'/);
+    red(run({ "a.md": swap("card", "card: none", `${k("status")}: finished`) }), /status 'finished'/);
+    green(run({ "a.md": swap("type", `${k("type")}: Method`) }));
+  }
+});
+test("a quoted word inside a value is not a key", () =>
+  green(run({ "a.md": swap("title", `title: "x, 'at': yesterday"`) })));
 test("a list item's sibling key is never pulled into its open map", () => {
   red(run({ "a.md": swap("card", "card: none", "sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday") }), /timestamp 'yesterday'/);
   red(run({ "a.md": swap("card", "card: none", "sources:", "  - ref: { a: 1,", "    at: yesterday") }), /timestamp 'yesterday'/);
