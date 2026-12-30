@@ -3511,3 +3511,7 @@ He chose to copy the library into the repository over an install step, so Node i
 ## 2026-12-30 — Jira re-read; the other four overdue pages need more than a read
 
 The Jira page is re-audited against the Cloud documentation, in part (PR #532): Atlassian now says work type and space, and three hierarchy levels are a default. The Amazon Quick guide has changed enough (chat chapter reorganised, one web and desktop experience) that its page needs a rewrite, noted on #202; its audit date is not moved. The two Figma pages need his Figma (#451). Claude Desktop needs his Windows machine.
+
+## 2026-12-30 — The manifest check names a page not yet added to git (#527)
+
+`build_manifest.mjs --check` passed while a new page was missing from the manifest. It now names it and fails; a build warns the same way (PR #534).
