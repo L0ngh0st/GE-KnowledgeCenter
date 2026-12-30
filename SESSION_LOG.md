@@ -3515,3 +3515,7 @@ The Jira page is re-audited against the Cloud documentation, in part (PR #532): 
 ## 2026-12-30 — The manifest check names a page not yet added to git (#527)
 
 `build_manifest.mjs --check` passed while a new page was missing from the manifest. It now names it and fails; a build warns the same way (PR #534).
+
+## 2026-12-30 — The empty and list headers are tested (#530)
+
+Two tests only; the page checker is unchanged.
