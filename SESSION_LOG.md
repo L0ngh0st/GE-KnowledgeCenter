@@ -3477,3 +3477,9 @@ He chose this after launching the day-permissions script (GE-Workshop#594). Test
 Onboarding now says the Composer Key is offered after the first finished piece of work, never at the door (his ruling of 2026-12-25). The Forgejo page records that the instance reports 17.0.5; only the version was read again. #501 closed as a duplicate of #503. The same day he postponed the Amazon Quick test, now #512.
 
 #513 was merged with the page checker red: the commands after the check were not chained to it, so the failure did not stop them. The publish refused. The page now declares that it has no routing-card row.
+
+## 2026-12-30 — The checker reads the actor properly (#494, #517, #518)
+
+The page checker now reads a quoted `by` key and no longer takes a longer or spaced key for it; 48 tests pass (PR #516, merged on his word). Quoted keys other than `by` are still not read (#519). He chose to fix #517 and #518 in the same pull request.
+
+Publishing was blocked that morning by a refused GitHub token (#515); he renewed it the same day.
