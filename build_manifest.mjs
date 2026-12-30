@@ -24,6 +24,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const OUT = "manifest.json";
+const PAGE = /\.(md|svg|html)$/;
 const EXCLUDE = new Set(["SESSION_LOG.md", OUT]);
 const check = process.argv.includes("--check");
 
@@ -31,7 +32,7 @@ let tracked;
 try { tracked = execSync("git ls-files", { encoding: "utf8" }).split("\n").filter(Boolean); }
 catch { console.log("✗ COULD NOT LOOK: git ls-files failed. This is not a clean result."); process.exit(2); }
 // `.svg` and `.html` joined on 2026-12-14 (#432): the read-only server serves them, and a file with no entry can only answer "cannot say".
-const pages = tracked.filter((f) => /\.(md|svg|html)$/.test(f) && !EXCLUDE.has(f)).sort();
+const pages = tracked.filter((f) => PAGE.test(f) && !EXCLUDE.has(f)).sort();
 if (!pages.length) { console.log("✗ COULD NOT LOOK: no file found. This is not a clean result."); process.exit(2); }
 
 const files = pages.map((path) => {
@@ -58,6 +59,12 @@ const body = {
 };
 const out = JSON.stringify(body, null, 1) + "\n";
 
+// A page git does not know yet is in no manifest: name it, or a build made before `git add` reads as current (#527).
+let untracked = [];
+try { untracked = execSync("git ls-files --others --exclude-standard", { encoding: "utf8" }).split("\n").filter((f) => PAGE.test(f)); }
+catch { console.log("✗ COULD NOT LOOK: git ls-files failed. This is not a clean result."); process.exit(2); }
+const unadded = () => untracked.forEach((p) => console.log(`  ✗ ${p} (not added to git, so not in the manifest: \`git add\` it, then rebuild)`));
+
 if (check) {
   if (!existsSync(OUT)) { console.log(`✗ COULD NOT LOOK: ${OUT} does not exist. This is not a clean result.`); process.exit(2); }
   const have = JSON.parse(readFileSync(OUT, "utf8"));
@@ -67,9 +74,12 @@ if (check) {
   console.log(`manifest: ${files.length} files read · ${stale.length} stale or missing · ${gone.length} listed but absent`);
   for (const p of stale.slice(0, 20)) console.log(`  ✗ ${p}`);
   for (const p of gone.slice(0, 20)) console.log(`  ✗ ${p} (listed, no longer a tracked file)`);
+  unadded();
+  if (untracked.length && !stale.length && !gone.length) process.exit(1);
   if (stale.length || gone.length) { console.log("✗ the manifest is out of date: run `node build_manifest.mjs`"); process.exit(1); }
   console.log("✓ the manifest matches every file it names");
   process.exit(0);
 }
 writeFileSync(OUT, out);
 console.log(`written ${OUT}: ${files.length} files, ${out.length} bytes, from ${head}`);
+unadded();
