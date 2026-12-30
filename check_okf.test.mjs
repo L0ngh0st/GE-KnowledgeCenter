@@ -147,6 +147,16 @@ test("a quoted key is read like a plain one, at any depth", () => {
 });
 test("a quoted word inside a value is not a key", () =>
   green(run({ "a.md": swap("title", `title: "x, 'at': yesterday"`) })));
+test("a quoted key is read in a list item, for card and claim_level, and in the root index", () => {
+  red(run({ "a.md": swap("card", "card: none", "sources:", '  - "at": yesterday') }), /timestamp 'yesterday'/);
+  red(run({ "a.md": swap("card", "card: none", '"claim_level": guessed') }), /claim_level 'guessed'/);
+  green(run({ "a.md": swap("card", '"card": none') }));
+  red(run({ "index.md": '---\n"other": 1\n---\n\n# Index\n\n| `a.md` | What it is | 2026-01-02 |\n| `start.md` | Entry | 2026-01-02 |\n' }), /found 'other'/);
+});
+test("a description's own quoted words are compared as written", () =>
+  green(run({ "a.md": swap("description", "description: >", '  "Why": because') }, { row: '"Why": because' })));
+test("an escaped quote does not end a value", () =>
+  green(run({ "a.md": swap("card", "card: none", 'sources: [{ note: "x \\", \\"at\\": yesterday" }]') })));
 test("a list item's sibling key is never pulled into its open map", () => {
   red(run({ "a.md": swap("card", "card: none", "sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday") }), /timestamp 'yesterday'/);
   red(run({ "a.md": swap("card", "card: none", "sources:", "  - ref: { a: 1,", "    at: yesterday") }), /timestamp 'yesterday'/);
