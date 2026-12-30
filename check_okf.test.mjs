@@ -157,9 +157,10 @@ test("a description's own quoted words are compared as written", () =>
   green(run({ "a.md": swap("description", "description: >", '  "Why": because') }, { row: '"Why": because' })));
 test("an escaped quote does not end a value", () =>
   green(run({ "a.md": swap("card", "card: none", 'sources: [{ note: "x \\", \\"at\\": yesterday" }]') })));
+test("a list item's sibling key is read after a map with a wrapped text", () =>
+  red(run({ "a.md": swap("sources", "sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday") }), /timestamp 'yesterday'/));
 test("a header that is not valid YAML fails by name, whatever it hides", () => {
   for (const lines of [
-    ["sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday"],
     ["sources: {", "  at: yesterday"],
     ["sources:", "- ref: [it's]  # it's {", "    at: yesterday", "  note: ]"],
     ["card: none"],                                       // the same key twice
