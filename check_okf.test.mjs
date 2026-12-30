@@ -157,18 +157,25 @@ test("a description's own quoted words are compared as written", () =>
   green(run({ "a.md": swap("description", "description: >", '  "Why": because') }, { row: '"Why": because' })));
 test("an escaped quote does not end a value", () =>
   green(run({ "a.md": swap("card", "card: none", 'sources: [{ note: "x \\", \\"at\\": yesterday" }]') })));
-test("a list item's sibling key is never pulled into its open map", () => {
-  red(run({ "a.md": swap("card", "card: none", "sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday") }), /timestamp 'yesterday'/);
-  red(run({ "a.md": swap("card", "card: none", "sources:", "  - ref: { a: 1,", "    at: yesterday") }), /timestamp 'yesterday'/);
+test("'~' and 'null' are words to check, not nothing", () => {
+  red(run({ "a.md": swap("card", "card: none", "updated-at: ~") }), /timestamp '~'/);
+  red(run({ "a.md": swap("status", "status: null") }), /status 'null'/);
+  green(run({ "a.md": swap("status", "status:") }));
 });
-test("a map that never closes hides none of its lines", () =>
-  red(run({ "a.md": swap("card", "card: none", "sources: {", "  at: yesterday") }), /timestamp 'yesterday'/));
+test("a list item's sibling key is read after a map with a wrapped text", () =>
+  red(run({ "a.md": swap("sources", "sources:", '  - ref: { note: "a {', '      b" }', "    at: yesterday") }), /timestamp 'yesterday'/));
+test("a header that is not valid YAML fails by name, whatever it hides", () => {
+  for (const lines of [
+    ["sources: {", "  at: yesterday"],
+    ["sources:", "- ref: [it's]  # it's {", "    at: yesterday", "  note: ]"],
+    ["card: none"],                                       // the same key twice
+    ["updated: {", "  by: agent:ge-test", "  at: yesterday }"],   // a missing comma
+  ])
+    red(run({ "a.md": swap("sources", ...lines) }), /a\.md: header is not valid YAML/);
+  red(run({ "index.md": '---\nokf_version: [\n---\n\n# Index\n\n| `a.md` | What it is | 2026-01-02 |\n| `start.md` | Entry | 2026-01-02 |\n' }), /index\.md: header is not valid YAML/);
+});
 test("a '#' inside a quoted actor is kept", () =>
   red(run({ "a.md": swap("generated", "generated:", '  by: "agent:ge # test"  # who', "  at: 2026-01-02T03:04:05+01:00") }), /'agent:ge # test' is not/));
-test("a missing comma or a confusing quote in a split map hides no line", () => {
-  red(run({ "a.md": swap("generated", "generated: {", "  by: agent:ge-test", "  at: yesterday }") }), /timestamp 'yesterday'/);
-  red(run({ "a.md": swap("card", "card: none", "sources:", "- ref: [it's]  # it's {", "    at: yesterday", "  note: ]") }), /timestamp 'yesterday'/);
-});
 test("only generated's own 'by' is the actor", () => {
   const at = "at: 2026-01-02T03:04:05+01:00";
   green(run({ "a.md": swap("generated", `generated: { reviewed-by: Somebody, by: agent:ge-test, ${at} }`) }));

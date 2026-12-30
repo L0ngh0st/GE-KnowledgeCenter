@@ -9,7 +9,6 @@ generated: { by: agent:ge-knowledgecenter, at: 2026-12-18T15:30:00+01:00 }
 sources:
   - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/blob/main/chairs/the-twelve-chairs.md
     title: "The twelve chairs, as this library holds them: the three definitions read for this draft"
-card: none
 ---
 
 # Chair presentation cards, first pass

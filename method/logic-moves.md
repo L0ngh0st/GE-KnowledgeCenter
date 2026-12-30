@@ -11,7 +11,6 @@ sources:
     title: "The pre-send gate, as this library holds it: the three acts, the determinable-or-his check, recycle never drop"
   - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/blob/main/chairs/the-twelve-chairs.md
     title: "The twelve chairs, as this library holds them"
-card: none
 ---
 
 # Logic moves

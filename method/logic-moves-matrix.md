@@ -13,7 +13,6 @@ sources:
     title: "The twelve chairs, as this library holds them"
   - resource: https://github.com/L0ngh0st/GE-KnowledgeCenter/blob/main/method/agile_auditor_catalog.md
     title: "The Agile Auditor's detection catalog, which names the breaches of two moves"
-card: none
 ---
 
 # Logic moves matrix
