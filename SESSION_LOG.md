@@ -3519,3 +3519,5 @@ The Jira page is re-audited against the Cloud documentation, in part (PR #532): 
 ## 2026-12-30 — The empty and list headers are tested (#530)
 
 Two tests only; the page checker is unchanged.
+
+Correction to the entry above (#530): it is one test with two cases, merged as PR #535.
