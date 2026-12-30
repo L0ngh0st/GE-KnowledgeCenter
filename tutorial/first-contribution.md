@@ -8,7 +8,7 @@ generated: { by: agent:ge-knowledgecenter, at: 2026-09-09T12:46:00+02:00 }
 sources:
   - resource: https://diataxis.fr/tutorials/
     title: "Diátaxis — tutorials"
-  - resource: https://raw.githubusercontent.com/jkornobis/GE-KnowledgeCenter/main/start.md
+  - resource: https://raw.githubusercontent.com/L0ngh0st/GE-KnowledgeCenter/main/start.md
     title: "start — the first fetch of any instance"
 ---
 
@@ -209,3 +209,5 @@ first time you write a page that matters.
 
 **`start.md`** if you have not read it — it carries the routing card, which is the fastest way to
 find out this library holds something about the problem in front of you.
+
+Re-audit: not applicable — the outside sources are a named reference for the tutorial form and the address of this library's own start page, not claims about a product's current state.
